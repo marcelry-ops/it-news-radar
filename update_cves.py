@@ -15,6 +15,7 @@ import urllib.error
 import email.utils
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from asset_relevance import load_profiles, make_asset_view
 from radar_guard import guard_dataset
 from radar_quality import (load_kev, load_epss, enrich_risks, merge_kev_records,
                            rank_risk, eligible_risk, risk_score, select_operational_top, select_legacy_top, _current_threat, _legacy_cve, attack_prerequisites)
@@ -866,6 +867,8 @@ def build():
     for item in legacy_top:
         item['selectionReason']='historical_legacy_view'
         item['exploitationEvidence']='CISA_KEV' if item.get('knownExploited') else 'not_confirmed_by_kev' 
+    asset_profiles = load_profiles(Path(__file__).with_name('asset_profiles.json'))
+    asset_items, asset_diagnostics = make_asset_view(selected, asset_profiles, TOP_CVES)
     product_pools = {name: rank_risk([x for x in selected if name in x.get('priorityProducts', [])])[:TOP_CVES]
                      for name in PRIORITY_TERMS}
     unique = {x['id']: x for x in global_top}
@@ -873,6 +876,7 @@ def build():
     unique.update((x['id'], x) for x in exploited)
     for pool in product_pools.values():
         unique.update((x['id'], x) for x in pool)
+    unique.update((x['id'], x) for x in asset_items)
     translate_descriptions(list(unique.values()))
     selected = global_top
     for cid in (TARGETED_CVE_IDS if 'cveorg' in enabled_sources else []):
@@ -904,6 +908,7 @@ def build():
                'warning': ' | '.join(warnings) if warnings else None,
                'items': selected, 'legacyItems': legacy_top,
                'exploitedItems': exploited, 'exploitedCount':len(exploited),
+               'assetItems': asset_items, 'assetDiagnostics': asset_diagnostics,
                'kevBacklog':kev_stats.get('backlog',prior.get('kevBacklog',[])),
                'deltaReport':delta, 'confirmedExploitationScope':'aufgeloeste_und_geeignete_KEV_Kandidaten', 'priorityItems': product_pools, 'priorityNames': list(PRIORITY_TERMS),
                'vendorDiscovery': discovery_stats, 'vendorSourceDiagnostics': vendor_diagnostics, 'targetedDiagnostics': targeted_status,
