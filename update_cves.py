@@ -15,7 +15,7 @@ import urllib.error
 import email.utils
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from asset_relevance import load_profiles, make_asset_view
+from asset_relevance import load_profiles, make_asset_view, assess, load_product_aliases
 from radar_guard import guard_dataset
 from radar_quality import (load_kev, load_epss, enrich_risks, merge_kev_records,
                            rank_risk, eligible_risk, risk_score, select_operational_top, select_legacy_top, _current_threat, _legacy_cve, attack_prerequisites)
@@ -41,6 +41,11 @@ VENDOR_DISCOVERY_LIMIT = max(0, min(int(os.getenv("CVE_VENDOR_DISCOVERY_LIMIT", 
 TARGETED_CVE_IDS = tuple(x.strip().upper() for x in os.getenv('CVE_TARGETED_IDS', 'CVE-2026-44756,CVE-2026-58240,CVE-2026-19707').split(',') if re.fullmatch(r'CVE-\d{4}-\d{4,}', x.strip(), re.I))
 # Gemeinsame Konfiguration fuer Frontend und Datenerzeugung.
 CONFIG_FILE = Path(__file__).with_name('priority_products.json')
+# Single user-maintained product registry. Query budget is bounded and rotates per run.
+ASSET_FILE = Path(__file__).with_name('asset_profiles.json')
+ASSET_NVD_QUERY_BUDGET = max(0, min(int(os.getenv('CVE_ASSET_NVD_BUDGET', '8')), 30))
+ASSET_NVD_RESULTS_PER_QUERY = 100
+
 
 def valid_advisory_domain(domain):
     """Nur DNS-Hostnamen, keine URL, Pfade, Wildcards oder lokalen Hosts."""
@@ -628,7 +633,73 @@ def rank(items):
     return sorted(items, key=lambda x: (x.get('modified') or '', x['score'] if x.get('score') is not None else -1, x['id']), reverse=True)
 
 
+def asset_search_terms(profiles):
+    """Specific product names from the sole user-maintained registry, no broad vendor-only terms."""
+    generic = {'windows','vmware','sap','oracle','php','gitlab','fortigate','fortios','relion',
+               'fl switch','controlLogix'.lower(),'adobe commerce','microsoft 365'}
+    terms=[]
+    for profile in profiles:
+        for name in profile['products']:
+            term=name.strip()
+            if ' / ' in term:
+                # NVD keyword search is natural-language; CPE slash syntax is not a search term.
+                term=term.split(' / ',1)[1]
+            if len(term) < 5 or term.casefold() in generic:
+                continue
+            if term.casefold() not in {x.casefold() for x in terms}:
+                terms.append(term)
+    return sorted(terms, key=str.casefold)
+
+
+def discover_asset_cves(profiles, previous=None, *, fetch=None, budget=None):
+    """Rotate bounded NVD keyword lookups; accept only explicitly matched product/CPE labels.
+
+    No arbitrary user URLs are fetched, no description substring acceptance, no automatic
+    claim that an installed version is affected. Previous cursor persists in cves.json.
+    """
+    from asset_relevance import _product_hits
+    terms=asset_search_terms(profiles)
+    cap=ASSET_NVD_QUERY_BUDGET if budget is None else max(0,min(int(budget),30))
+    prior=previous if isinstance(previous,dict) else {}
+    cursor=prior.get('nextIndex',0)
+    if not isinstance(cursor,int) or cursor < 0: cursor=0
+    cursor=cursor % max(1,len(terms))
+    state={'configuredProfiles':len(profiles),'searchableProducts':len(terms),
+           'attempted':0,'accepted':0,'rejected':0,'failures':0,'nextIndex':cursor,
+           'queriedTerms':[],'errors':[],'bounded':True}
+    if not terms or not cap:return [],state
+    getter=fetch or get_json
+    aliases=load_product_aliases()
+    found={}
+    for offset in range(min(len(terms),cap)):
+        index=(cursor+offset)%len(terms)
+        term=terms[index]
+        state['attempted']+=1
+        state['queriedTerms'].append(term)
+        state['nextIndex']=(index+1)%len(terms)
+        try:
+            url=NVD+'?'+urllib.parse.urlencode({'keywordSearch':term,
+                'resultsPerPage':ASSET_NVD_RESULTS_PER_QUERY,'startIndex':0})
+            data=getter(url)
+            for wrap in data.get('vulnerabilities',[]):
+                cve=wrap.get('cve') or {}
+                if not re.fullmatch(r'CVE-\d{4}-\d{4,}',str(cve.get('id',''))) or cve.get('vulnStatus')=='Rejected':
+                    continue
+                row=nvd_item(cve)
+                if not any(_product_hits(row,profile,aliases)[0] for profile in profiles):
+                    state['rejected']+=1
+                    continue
+                if row['id'] in found:merge(found[row['id']],row)
+                else:found[row['id']]=row
+        except Exception as exc:
+            state['failures']+=1
+            state['errors'].append(term+': '+type(exc).__name__)
+    state['accepted']=len(found)
+    return list(found.values()),state
+
+
 def build():
+    asset_profiles = load_profiles(ASSET_FILE)
     source_rows = load_sources()
     enabled_sources = active_sources(source_rows)
     if not enabled_sources.intersection({'nvd', 'cveorg', 'euvd', 'cvenow'}):
@@ -889,6 +960,18 @@ def build():
             pass
 
     prior = prior_payload()
+    # Dedicated rotation over configured IT/OT products, separate from global
+    # priority products; validated against structured NVD product labels.
+    asset_found=[]
+    asset_search_diag={'configuredProfiles':len(asset_profiles),'searchableProducts':0,
+                       'attempted':0,'accepted':0,'rejected':0,'failures':0,'nextIndex':0,'bounded':True}
+    if 'nvd' in enabled_sources and asset_profiles:
+        asset_found,asset_search_diag=discover_asset_cves(asset_profiles,prior.get('assetSearchDiagnostics'))
+        for row in asset_found:
+            if row['id'] in entries:merge(entries[row['id']],row)
+            else:entries[row['id']]=row
+        if asset_search_diag['failures']:
+            warnings.append(f'IT-/OT-Produktsuche: {asset_search_diag["failures"]} NVD-Abfragen fehlgeschlagen')
     # Public threat intelligence: active exploitation and exploit probability.
     # A source failure never silently turns existing records into confirmed negatives.
     kev = {}
@@ -920,7 +1003,8 @@ def build():
     # Include historical matches only for the explicitly prioritised products.
     selected_ids = {x['id'] for x in selected}
     selected.extend(x for x in entries.values() if x['id'] not in selected_ids and
-                    (x.get('knownExploited') or (x.get('score') is not None and x['score'] >= 7 and priority_products(x))))
+                    (x.get('knownExploited') or (x.get('score') is not None and x['score'] >= 7 and priority_products(x)) or
+                     x['id'] in {r['id'] for r in asset_found}))
     selected = dedupe_aliases(selected)
     for item in selected:
         backfill_products_from_evidence(item)
@@ -953,8 +1037,7 @@ def build():
     for item in legacy_top:
         item['selectionReason']='historical_legacy_view'
         item['exploitationEvidence']='CISA_KEV' if item.get('knownExploited') else 'not_confirmed_by_kev' 
-    asset_profiles = load_profiles(Path(__file__).with_name('asset_profiles.json'))
-    asset_items, asset_diagnostics = make_asset_view(selected, asset_profiles, TOP_CVES)
+    asset_items, asset_diagnostics = make_asset_view(selected, asset_profiles, 1000)
     product_pools = {name: rank_risk([x for x in selected if name in x.get('priorityProducts', [])])[:TOP_CVES]
                      for name in PRIORITY_TERMS}
     unique = {x['id']: x for x in global_top}
@@ -995,6 +1078,7 @@ def build():
                'items': selected, 'legacyItems': legacy_top,
                'exploitedItems': exploited, 'exploitedCount':len(exploited),
                'assetItems': asset_items, 'assetDiagnostics': asset_diagnostics,
+               'assetSearchDiagnostics': asset_search_diag,
                'kevBacklog':kev_stats.get('backlog',prior.get('kevBacklog',[])),
                'deltaReport':delta, 'confirmedExploitationScope':'aufgeloeste_und_geeignete_KEV_Kandidaten', 'priorityItems': product_pools, 'priorityNames': list(PRIORITY_TERMS),
                'vendorDiscovery': discovery_stats, 'vendorSourceDiagnostics': vendor_diagnostics,
