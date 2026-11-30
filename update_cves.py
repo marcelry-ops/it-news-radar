@@ -381,9 +381,9 @@ def products(cve):
             walk(node.get('children'))
     for config in cve.get('configurations') or []:
         walk(config.get('nodes'))
-        if len(names) >= 5:
+        if len(names) >= 12:
             break
-    return names[:5]
+    return names[:12]
 
 
 def base(cve_id):
@@ -420,7 +420,7 @@ def merge(target, candidate):
     if target['description'] == 'Keine Beschreibung vorhanden.' and candidate.get('description') and candidate['description'] != 'Keine Beschreibung vorhanden.':
         target['description'] = candidate['description'][:5000]
     target['aliases'] = list(dict.fromkeys(target.get('aliases', []) + candidate.get('aliases', [])))
-    target['products'] = list(dict.fromkeys(target['products'] + candidate.get('products', [])))[:5]
+    target['products'] = list(dict.fromkeys(target['products'] + candidate.get('products', [])))[:12]
     target['references'] = list(dict.fromkeys(target['references'] + candidate.get('references', [])))[:12]
     target['sources'] = list(dict.fromkeys(target['sources'] + candidate.get('sources', [])))
     return target
@@ -545,7 +545,7 @@ def lookup_official_cve(cve_id, fetch=None):
                           if str(x.get('url', '')).startswith('https://')][:8]
     item['products'] = list(dict.fromkeys(
         str(x.get('product', '')).strip() for x in cna.get('affected', [])
-        if isinstance(x, dict) and x.get('product')))[:5]
+        if isinstance(x, dict) and x.get('product')))[:12]
     score, severity, version, source = cna_cvss(record)
     item.update(score=score, severity=severity, cvssVersion=version, scoreSource=source)
     return item
@@ -667,6 +667,12 @@ def build():
     if 'nvd' in enabled_sources and os.getenv('CVE_VENDOR_DISCOVERY', '1') == '1':
         vendor_hits, vendor_errors = discover_official_cve_ids(
             json.loads(CONFIG_FILE.read_text(encoding='utf-8')))
+        # Additional explicitly configured OT vendor domains (including ICS
+        # advisories) are discovery-only: CVE.org validates CVE IDs afterwards.
+        extra_hits, extra_errors = discover_extra_sources(source_rows)
+        for name, ids in extra_hits.items():
+            vendor_hits[name] = sorted(set(vendor_hits.get(name, [])) | set(ids))
+        vendor_errors.extend(extra_errors)
     # Separate missing configuration from failed lookups; neither category
     # proves that an official advisory feed itself is unavailable.
     vendor_missing = [x for x in vendor_errors if 'keine verifizierte offizielle Advisory-Domain konfiguriert' in x]
