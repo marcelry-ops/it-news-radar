@@ -10,8 +10,8 @@
         "Microsoft Office LTSC 2024",
         "microsoft / exchange server"
       ],
-      "exposure": "unknown",
-      "criticality": "unknown",
+      "exposure": "internet",
+      "criticality": "high",
       "confirmedCves": [],
       "excludedCves": []
     },
@@ -23,8 +23,8 @@
         "vmware / esxi",
         "vmware / vsphere foundation"
       ],
-      "exposure": "unknown",
-      "criticality": "unknown",
+      "exposure": "internal",
+      "criticality": "critical",
       "confirmedCves": [],
       "excludedCves": []
     },
@@ -35,8 +35,8 @@
         "SAP NetWeaver Enterprise Portal",
         "sap / netweaver"
       ],
-      "exposure": "unknown",
-      "criticality": "unknown",
+      "exposure": "internet",
+      "criticality": "high",
       "confirmedCves": [],
       "excludedCves": []
     },
@@ -47,8 +47,8 @@
         "oracle / jdk",
         "oracle / mysql"
       ],
-      "exposure": "unknown",
-      "criticality": "unknown",
+      "exposure": "internal",
+      "criticality": "high",
       "confirmedCves": [],
       "excludedCves": []
     },
@@ -58,8 +58,8 @@
         "PHP",
         "php / php"
       ],
-      "exposure": "unknown",
-      "criticality": "unknown",
+      "exposure": "internet",
+      "criticality": "high",
       "confirmedCves": [],
       "excludedCves": []
     },
@@ -68,19 +68,8 @@
       "products": [
         "GitLab"
       ],
-      "exposure": "unknown",
-      "criticality": "unknown",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
-      "name": "Synology Storage",
-      "products": [
-        "DiskStation Manager (DSM)",
-        "BeeStation OS (BSM)"
-      ],
-      "exposure": "unknown",
-      "criticality": "unknown",
+      "exposure": "internet",
+      "criticality": "normal",
       "confirmedCves": [],
       "excludedCves": []
     },
@@ -88,20 +77,22 @@
       "name": "Adobe Commerce",
       "products": [
         "Adobe Commerce",
-        "Magento Open Source"
+        "Magento Open Source",
+        "Adobe Acrobat",
+        "Adobe Cloud Suite"
       ],
-      "exposure": "unknown",
-      "criticality": "unknown",
+      "exposure": "internal",
+      "criticality": "normal",
       "confirmedCves": [],
       "excludedCves": []
     },
     {
-      "name": "Barracuda Email Security",
+      "name": "Email Security",
       "products": [
-        "Barracuda Email Security Gateway (ESG)"
+        "SEPPMail"
       ],
-      "exposure": "unknown",
-      "criticality": "unknown",
+      "exposure": "internet",
+      "criticality": "critical",
       "confirmedCves": [],
       "excludedCves": []
     },
@@ -110,8 +101,8 @@
       "products": [
         "mitel / micollab"
       ],
-      "exposure": "unknown",
-      "criticality": "unknown",
+      "exposure": "internal",
+      "criticality": "high",
       "confirmedCves": [],
       "excludedCves": []
     },
