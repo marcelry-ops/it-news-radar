@@ -162,12 +162,75 @@ def discover_official_cve_ids(config, fetch=None):
             errors.append(name + ': ' + str(exc)[:100])
     return result, errors
 
+# V6.5: Direkte, fest erlaubte Advisory-Feeds. Keine frei konfigurierbaren URLs
+# und kein Zugriff auf interne Netze via cve_sources.json.
+OT_DIRECT_FEEDS = {
+    'ot_siemens': 'https://cert-portal.siemens.com/productcert/rss/advisories_industrial_products.atom',
+    'ot_cisa_ics': 'https://www.cisa.gov/cybersecurity-advisories/ics-advisories.xml',
+}
+
+def discover_ot_direct_feeds(rows, fetch=None):
+    """IDs aus offiziellen Atom/RSS-Feeds, ohne sie als valide CVEs einzustufen."""
+    fetch = fetch or get_xml
+    results = {}
+    status = {}
+    for entry in rows:
+        ident = entry['id']
+        if not entry['enabled'] or ident not in OT_DIRECT_FEEDS:
+            continue
+        name = entry['name']
+        url = OT_DIRECT_FEEDS[ident]
+        try:
+            root = ET.fromstring(fetch(url))
+            ids = set()
+            for node in list(root.findall('.//item')) + list(root.findall('.//{http://www.w3.org/2005/Atom}entry')):
+                text = ' '.join(node.itertext())
+                # Auch Link-Attribute in Atom erfassen.
+                text += ' ' + ' '.join(n.get('href', '') for n in node.iter() if n.tag.endswith('link'))
+                ids.update(x.upper() for x in ID_RE.findall(html.unescape(text)))
+            results[name] = sorted(ids)
+            status[name] = {'method': 'official_rss_atom', 'feed': url, 'discovered': len(ids), 'status': 'ok'}
+        except Exception as exc:
+            status[name] = {'method': 'official_rss_atom', 'feed': url, 'discovered': 0,
+                            'status': 'failed', 'reason': str(exc)[:120]}
+    return results, status
+
+
+def vendor_source_summary(vendor_hits, discovery_status, verified_ids, failed_ids, deferred_ids):
+    """Zuordnung pro Quelle. Ein CVE kann von mehreren Quellen gemeldet werden."""
+    result = {}
+    for name, ids in vendor_hits.items():
+        found = set(ids)
+        result[name] = {'discovered': len(found),
+                        'validated': len(found & verified_ids),
+                        'notFoundOrUnrated': len(found & failed_ids),
+                        'deferred': len(found & deferred_ids),
+                        'discovery': discovery_status.get(name, {'status': 'ok', 'method': 'google_news'})}
+    for name, info in discovery_status.items():
+        result.setdefault(name, {'discovered': 0, 'validated': 0, 'notFoundOrUnrated': 0,
+                                 'deferred': 0, 'discovery': info})
+    return result
+
 def get_xml(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'ITNewsDashboard/1.0', 'Accept': 'application/rss+xml, application/xml'})
     with urllib.request.urlopen(req, timeout=25) as response:
         return response.read(1_500_000)
 
 
+
+def backfill_products_from_evidence(item):
+    """Only high-confidence official reference patterns; no general keyword guessing.
+
+    A product identification is NOT evidence of an affected installed version.
+    """
+    if item.get('products'):
+        return item
+    refs = [str(x).lower() for x in (item.get('references') or [])]
+    desc = str(item.get('descriptionOriginal') or item.get('description') or '').lower()
+    if any(x.startswith('https://github.com/php/php-src/security/advisories/') for x in refs) and 'php' in desc:
+        item['products'] = ['PHP']
+        item['productEvidence'] = 'official_vendor_advisory_url'
+    return item
 
 def priority_products(item):
     text = ' '.join(str(x) for x in (item.get('products') or [])).casefold()
@@ -664,15 +727,25 @@ def build():
     # ausschliesslich ueber NVD validieren. Keine unbestaetigten Treffer anzeigen.
     vendor_hits = {}
     vendor_errors = []
+    direct_status = {}
     if 'nvd' in enabled_sources and os.getenv('CVE_VENDOR_DISCOVERY', '1') == '1':
         vendor_hits, vendor_errors = discover_official_cve_ids(
             json.loads(CONFIG_FILE.read_text(encoding='utf-8')))
         # Additional explicitly configured OT vendor domains (including ICS
         # advisories) are discovery-only: CVE.org validates CVE IDs afterwards.
-        extra_hits, extra_errors = discover_extra_sources(source_rows)
+        # Offizielle Feeds statt Google-News-Limits für unterstützte OT-Quellen.
+        # Für diese IDs keine redundante News-Suche anstossen.
+        direct_hits, direct_status = discover_ot_direct_feeds(source_rows)
+        google_rows = [r for r in source_rows if r['id'] not in OT_DIRECT_FEEDS]
+        extra_hits, extra_errors = discover_extra_sources(google_rows)
         for name, ids in extra_hits.items():
             vendor_hits[name] = sorted(set(vendor_hits.get(name, [])) | set(ids))
+        for name, ids in direct_hits.items():
+            vendor_hits[name] = sorted(set(vendor_hits.get(name, [])) | set(ids))
         vendor_errors.extend(extra_errors)
+        for name, info in direct_status.items():
+            if info['status'] == 'failed':
+                vendor_errors.append(name + ': Direkter Feed fehlgeschlagen: ' + info['reason'])
     # Separate missing configuration from failed lookups; neither category
     # proves that an official advisory feed itself is unavailable.
     vendor_missing = [x for x in vendor_errors if 'keine verifizierte offizielle Advisory-Domain konfiguriert' in x]
@@ -692,7 +765,7 @@ def build():
     if vendor_invalid:
         warnings.append(f'Herstellerrecherche: {len(vendor_invalid)} ungueltige Advisory-Domains')
     if vendor_failed_sources:
-        warnings.append(f'Herstellerrecherche: {len(vendor_failed_sources)} Google-News-Abfragen fehlgeschlagen')
+        warnings.append(f'Herstellerrecherche: {len(vendor_failed_sources)} Quellenabfragen fehlgeschlagen')
     # Prefer known CVEs and recent vendor discoveries. Never silently discard the
     # rest: diagnostics report how many candidates were deferred by the budget.
     discovered_ids = list(dict.fromkeys(cid for ids in vendor_hits.values() for cid in ids))
@@ -701,12 +774,15 @@ def build():
                        'notFoundOrUnrated': 0, 'deferred': 0,
                        'byProduct': {k: len(v) for k, v in vendor_hits.items()}}
     vendor_failed = 0
+    vendor_verified_ids, vendor_unrated_ids, vendor_deferred_ids = set(), set(), set()
     for cid in discovered_ids:
         if cid in entries and entries[cid].get('score') is not None:
             discovery_stats['verified'] += 1
+            vendor_verified_ids.add(cid)
             continue
         if discovery_stats['verified'] + discovery_stats['notFoundOrUnrated'] + vendor_failed >= VENDOR_DISCOVERY_LIMIT:
             discovery_stats['deferred'] += 1
+            vendor_deferred_ids.add(cid)
             continue
         try:
             # CNA-first for missing NVD scores; do not require NVD enrichment.
@@ -716,10 +792,13 @@ def build():
             row = entries.get(cid)
             if row is not None and row.get('score') is not None and row['score'] >= MIN_CVSS:
                 discovery_stats['verified'] += 1
+                vendor_verified_ids.add(cid)
             else:
                 discovery_stats['notFoundOrUnrated'] += 1
+                vendor_unrated_ids.add(cid)
         except Exception:
             vendor_failed += 1
+            vendor_unrated_ids.add(cid)
     if vendor_failed:
         warnings.append(f'Hersteller-CVE-Abfragen: {vendor_failed} fehlgeschlagen')
     if discovery_stats['deferred']:
@@ -844,6 +923,7 @@ def build():
                     (x.get('knownExploited') or (x.get('score') is not None and x['score'] >= 7 and priority_products(x))))
     selected = dedupe_aliases(selected)
     for item in selected:
+        backfill_products_from_evidence(item)
         item['priorityProducts'] = priority_products(item)
     selected = [x for x in selected if eligible_risk(x)]
     # Independent top-50 pools, not limited to the global 50.
@@ -895,7 +975,7 @@ def build():
                'truncated': bool('nvd' in enabled_sources and not nvd_complete),
                'source': ', '.join(x['name'] for x in source_rows if x['enabled']),
                'activeSources': [x['id'] for x in source_rows if x['enabled']],
-               'riskScoreMethod': 'heuristic_v2_1_cvss_version_and_recency', 'sort': 'risk_desc', 'priorityMode': 'diversified_threat_v5', 'minimumCvss': None,
+               'riskScoreMethod': 'heuristic_v2_1_cvss_version_and_recency', 'sort': 'bucket_then_risk_desc', 'priorityMode': 'diversified_threat_v5', 'minimumCvss': None,
                'selectionDiagnostics': {'method':'diversified_threat_v5','candidateCount':candidate_count,
                                         'currentCandidateCount':current_candidate_count,
                                         'legacyCandidateCount':candidate_count-current_candidate_count,
@@ -917,7 +997,10 @@ def build():
                'assetItems': asset_items, 'assetDiagnostics': asset_diagnostics,
                'kevBacklog':kev_stats.get('backlog',prior.get('kevBacklog',[])),
                'deltaReport':delta, 'confirmedExploitationScope':'aufgeloeste_und_geeignete_KEV_Kandidaten', 'priorityItems': product_pools, 'priorityNames': list(PRIORITY_TERMS),
-               'vendorDiscovery': discovery_stats, 'vendorSourceDiagnostics': vendor_diagnostics, 'targetedDiagnostics': targeted_status,
+               'vendorDiscovery': discovery_stats, 'vendorSourceDiagnostics': vendor_diagnostics,
+               'otSourceResults': vendor_source_summary(vendor_hits, direct_status,
+                   vendor_verified_ids, vendor_unrated_ids, vendor_deferred_ids),
+               'targetedDiagnostics': targeted_status,
                 'retrievalDiagnostics': {'nvdIncremental':incremental, 'nvdPagesComplete':nvd_complete,
                                          'nvdRetrieved':start_index,
                                          'historicalRequests': historical_requests,

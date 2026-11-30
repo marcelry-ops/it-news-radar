@@ -31,14 +31,26 @@ h1{margin:8px 0;font-size:32px}
   .toolbar #search{min-width:180px;width:auto}
   .toolbar-actions{width:100%;flex-wrap:wrap;justify-content:flex-end}
 }
+
+.profiles-dialog{width:min(980px,calc(100% - 24px))}
+.profile-card{border:1px solid #dce5e9;border-radius:10px;padding:13px;margin:12px 0;background:#fbfdfd}
+.profile-card summary{cursor:pointer;font-weight:650;color:#005f93;padding:4px 0;overflow-wrap:anywhere}
+.profile-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.profile-fields label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:#506b7a}
+.profile-fields input,.profile-fields textarea,.profile-fields select{width:100%;font:inherit;padding:9px;border:1px solid #c9d8de;border-radius:7px;background:white;color:#183044}
+.profile-fields textarea{min-height:105px;resize:vertical}
+.profile-wide{grid-column:1/-1}.profiles-actions{display:flex;gap:8px;flex-wrap:wrap}
+.profiles-actions button,.profile-card button{background:#005f93;color:white;border:0;border-radius:7px;padding:10px 13px;cursor:pointer}
+.profile-card .delete-profile{background:#fff;color:#a52222;border:1px solid #ce9d9d;margin-top:12px}
+@media(max-width:650px){.profile-fields{grid-template-columns:1fr}}
 </style></head><body><main class="wrap">
 <header><div><h1>CVE – Top 50</h1></div><div class="head-actions"><span class="last-updated" id="last-updated">Letzte Aktualisierung: wird geladen …</span><a class="back" href="./index.html">← Zurück zu den IT-News</a></div></header>
-<div class="toolbar"><label for="view">Ansicht</label><select id="view" aria-label="CVE-Ansicht"><option value="current">Aktuelle Top 50</option><option value="legacy">Historische CVEs / Legacy</option><option value="exploited">Bereits ausgenutzt (CISA KEV)</option><option value="assets">Meine Produktprofile</option></select><div class="product-picker"><select id="product" aria-label="Priorisierte Software und Hersteller"><option value="">Alle Produkte und Hersteller</option></select></div><input id="search" type="search" placeholder="CVE-ID, Schwachstelle oder Produkt suchen …" aria-label="CVE durchsuchen"><select id="severity" aria-label="Kritikalität"><option value="">Alle Kritikalitäten</option></select><div class="toolbar-actions"><button type="button" id="edit-products" title="Produktliste bearbeiten">Produkte verwalten</button><button type="button" id="edit-sources">Quellen verwalten</button><button id="external-search" type="button">Auf CVE.org suchen</button></div></div>
+<div class="toolbar"><label for="view">Ansicht</label><select id="view" aria-label="CVE-Ansicht"><option value="current">Aktuelle Top 50</option><option value="legacy">Historische CVEs / Legacy</option><option value="exploited">Bereits ausgenutzt (CISA KEV)</option><option value="assets">Meine Produktprofile</option></select><div class="product-picker"><select id="product" aria-label="Priorisierte Software und Hersteller"><option value="">Alle Produkte und Hersteller</option></select></div><input id="search" type="search" placeholder="CVE-ID, Schwachstelle oder Produkt suchen …" aria-label="CVE durchsuchen"><select id="severity" aria-label="Kritikalität"><option value="">Alle Kritikalitäten</option></select><div class="toolbar-actions"><button type="button" id="edit-profiles" title="Eigene IT-/OT-Produktprofile bearbeiten">Meine Produkte verwalten</button><button type="button" id="edit-products" title="Globale Priorisierungsprodukte bearbeiten">Prioritäten verwalten</button><button type="button" id="edit-sources">Quellen verwalten</button><button id="external-search" type="button">Auf CVE.org suchen</button></div></div>
 <div id="external-result" aria-live="polite"></div>
 <div id="status" class="status status-error" role="alert" hidden></div>
 <div class="tablewrap"><table class="table"><thead><tr><th>ID</th><th>Schwachstelle</th><th>Last Check</th><th>Severity</th></tr></thead><tbody id="rows"><tr><td colspan="4" class="empty">Daten werden geladen …</td></tr></tbody></table></div>
 <div class="pager"><button id="prev">← Zurück</button><span id="page" class="muted"></span><button id="next">Weiter →</button></div>
-<dialog id="product-dialog"><button class="close" id="close-products">Schliessen ×</button><h2>Priorisierte Produkte verwalten</h2><p class="config-note">Änderungen wirken als Vorschau sofort im Auswahlmenü. Dauerhaft und für die stündliche CVE-Ermittlung gelten sie erst, wenn du die exportierte priority_products.json in GitHub ersetzt und den CVE-Workflow startest. Keine Zugangsdaten nötig.</p><div id="product-rows"></div><p><button id="add-product" type="button">+ Produkt ergänzen</button> <button id="export-products" type="button">Konfiguration herunterladen</button></p><p id="config-error" class="config-note" role="alert"></p></dialog><dialog id="sources-dialog"><button class="close" id="close-sources">Schliessen ×</button><h2>CVE-Quellen verwalten</h2><p class="config-note">Änderungen gelten dauerhaft erst nach Download und Upload von cve_sources.json ins GitHub-Repository. Nur unterstützte Quellentypen sind erlaubt. Herstellerdomains werden über Google News RSS recherchiert; die gefundenen CVE-IDs werden anschliessend über NVD validiert.</p><div id="sources-rows"></div><p><button type="button" id="add-source">+ Herstellerquelle ergänzen</button> <button type="button" id="export-sources">Konfiguration herunterladen</button></p><p id="sources-error" role="alert" class="config-note"></p></dialog><dialog id="detail"><button class="close" id="close">Schliessen ×</button><div id="detail-body"></div></dialog>
+<dialog id="profiles-dialog" class="profiles-dialog"><button class="close" id="close-profiles">Schliessen ×</button><h2>Meine IT-/OT-Produkte verwalten</h2><p class="config-note">Hier verwaltest du die Produktprofile für «Meine Produktprofile». Änderungen werden erst mit dem Export von <code>asset_profiles.json</code> und dem Upload nach GitHub dauerhaft. Keine vertraulichen Geräte-, Standort- oder Versionsdaten eingeben.</p><p id="profiles-count" class="config-note"></p><div id="profile-rows"></div><p class="profiles-actions"><button id="add-profile" type="button">+ Produktfamilie ergänzen</button><button id="export-profiles" type="button">asset_profiles.json herunterladen</button></p><p id="profiles-error" class="config-note" role="alert"></p></dialog><dialog id="product-dialog"><button class="close" id="close-products">Schliessen ×</button><h2>Priorisierte Produkte verwalten</h2><p class="config-note">Änderungen wirken als Vorschau sofort im Auswahlmenü. Dauerhaft und für die stündliche CVE-Ermittlung gelten sie erst, wenn du die exportierte priority_products.json in GitHub ersetzt und den CVE-Workflow startest. Keine Zugangsdaten nötig.</p><div id="product-rows"></div><p><button id="add-product" type="button">+ Produkt ergänzen</button> <button id="export-products" type="button">Konfiguration herunterladen</button></p><p id="config-error" class="config-note" role="alert"></p></dialog><dialog id="sources-dialog"><button class="close" id="close-sources">Schliessen ×</button><h2>CVE-Quellen verwalten</h2><p class="config-note">Änderungen gelten dauerhaft erst nach Download und Upload von cve_sources.json ins GitHub-Repository. Nur unterstützte Quellentypen sind erlaubt. Herstellerdomains werden meist über Google News RSS recherchiert; für Siemens und CISA ICS gibt es direkte RSS-/Atom-Feeds. CVE-IDs werden anschliessend anhand offizieller CVE-Datensätze validiert.</p><div id="sources-rows"></div><p><button type="button" id="add-source">+ Herstellerquelle ergänzen</button> <button type="button" id="export-sources">Konfiguration herunterladen</button></p><p id="sources-error" role="alert" class="config-note"></p></dialog><dialog id="detail"><button class="close" id="close">Schliessen ×</button><div id="detail-body"></div></dialog>
 <footer>Aktuelle Top 50, ausgenutzte, historische CVEs und optionale anonymisierte Produktprofile. Produkt-Treffer allein belegen keine Versionsbetroffenheit. Keine Hostnamen oder IP-Adressen in öffentlichen Konfigurationen hinterlegen.  KEV bestätigt Ausnutzung; EPSS schätzt die Wahrscheinlichkeit künftiger Ausnutzung. Berücksichtigt werden zudem CVSS und konfiguriert relevante Produkte. Die Auswahl ist eine Heuristik und keine Prüfung deiner konkreten Exponierung. Quellenangaben vor Massnahmen prüfen.</footer>
 </main><script>
 const $=id=>document.getElementById(id);
@@ -142,6 +154,73 @@ function readEditor(){
  return {products};
 }
 function applyProductEditor(){try{state.config=readEditor();state.configChanged=true;$('config-error').textContent='Änderungen als Vorschau übernommen. Für dauerhafte Wirkung JSON herunterladen und auf GitHub ersetzen.';rebuildProducts();rebuildSeverities();render()}catch(e){$('config-error').textContent='Bitte Eingaben prüfen: '+e.message}}
+// V6.5: Eigene Produktfamilien separat von globalen priority_products.json verwalten.
+const profileState={profiles:[],loaded:false,loadError:null};
+function profileCount(){
+ const n=profileState.profiles.length,total=profileState.profiles.reduce((a,p)=>a+p.products.length,0);
+ $('profiles-count').textContent=`${n} Produktfamilien · ${total} Produktbezeichnungen. Für die Auswahl «Meine Produktprofile» ist die Datei asset_profiles.json massgeblich.`;
+}
+function profileEditorRow(prof={},expand=false){
+ const card=el('details',undefined,'profile-card');card.open=expand;
+ const heading=el('summary',prof.name||'Neue Produktfamilie');card.append(heading);
+ const fields=el('div',undefined,'profile-fields');
+ function labelled(text,control,wide=false){const label=el('label',text);if(wide)label.className='profile-wide';label.append(control);fields.append(label);return control}
+ const name=labelled('Name der Produktfamilie',el('input'));name.value=prof.name||'';name.maxLength=80;
+ const products=labelled('Produkte (eine Bezeichnung pro Zeile, maximal 25)',el('textarea'),true);
+ products.value=(prof.products||[]).join('\n').replace(/\\n/g,'\n');products.placeholder='z. B. SICAM A8000\\nSIPROTEC 5'.replace('\\n','\n');
+ const exposure=labelled('Exponierung',el('select'));
+ for(const [key,label] of [['unknown','Unbekannt'],['internet','Internet'],['internal','Intern'],['isolated','Isoliert']]){const opt=el('option',label);opt.value=key;exposure.append(opt)}exposure.value=prof.exposure||'unknown';
+ const critical=labelled('Geschäftskritikalität',el('select'));
+ for(const [key,label] of [['unknown','Unbekannt'],['critical','Kritisch'],['high','Hoch'],['normal','Normal']]){const opt=el('option',label);opt.value=key;critical.append(opt)}critical.value=prof.criticality||'unknown';
+ const confirmed=labelled('Nach Prüfung bestätigte CVE-IDs (eine pro Zeile)',el('textarea'),true);confirmed.value=(prof.confirmedCves||[]).join('\n').replace(/\\n/g,'\n');
+ const excluded=labelled('Nach Prüfung ausgeschlossene CVE-IDs (eine pro Zeile)',el('textarea'),true);excluded.value=(prof.excludedCves||[]).join('\n').replace(/\\n/g,'\n');
+ const remove=el('button','Produktfamilie löschen','delete-profile');remove.type='button';
+ remove.addEventListener('click',()=>{if(confirm('Produktfamilie «'+(name.value.trim()||'Neu')+'» aus dem Editor entfernen?')){card.remove();profileCountFromEditor()}});
+ name.addEventListener('input',()=>{heading.textContent=name.value.trim()||'Neue Produktfamilie'});
+ card.append(fields,remove);card._fields={name,products,exposure,critical,confirmed,excluded};$('profile-rows').append(card);
+}
+function readProfileEditor(){
+ const profiles=[],names=new Set(),validName=/^[A-Za-z0-9][A-Za-z0-9 _./+()-]{0,79}$/;
+ const cvre=/^CVE-\d{4}-\d{4,}$/;
+ const lines=x=>x.split(/\r?\n/).map(y=>y.trim()).filter(Boolean);
+ for(const card of $('profile-rows').children){const f=card._fields;
+  if(!f)continue;
+  const name=f.name.value.trim(),products=lines(f.products.value),confirmedCves=lines(f.confirmed.value),excludedCves=lines(f.excluded.value);
+  if(!validName.test(name)||names.has(name.toLowerCase()))throw Error('Profilnamen müssen eindeutig und gültig sein (max. 80 Zeichen): '+name);
+  names.add(name.toLowerCase());
+  if(!products.length||products.length>25||products.some(p=>!validName.test(p)))throw Error(name+': 1–25 gültige Produktnamen erforderlich.');
+  if(new Set(products.map(x=>x.toLowerCase())).size!==products.length)throw Error(name+': Doppelte Produktnamen.');
+  if([confirmedCves,excludedCves].some(ids=>ids.length>250||ids.some(id=>!cvre.test(id))))throw Error(name+': CVE-IDs ungültig.');
+  if(confirmedCves.some(id=>excludedCves.includes(id)))throw Error(name+': CVE gleichzeitig bestätigt und ausgeschlossen.');
+  profiles.push({name,products,exposure:f.exposure.value,criticality:f.critical.value,confirmedCves,excludedCves});
+ }
+ if(profiles.length>100)throw Error('Maximal 100 Produktfamilien erlaubt.');
+ return {version:1,profiles};
+}
+function profileCountFromEditor(){const cards=[...$('profile-rows').children],names=cards.map(c=>c._fields?.name.value||'');$('profiles-count').textContent=`${cards.length} Produktfamilien im Editor. Änderungen erst nach Download und GitHub-Upload aktiv.`}
+function downloadJson(filename,data){const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('edit-profiles').addEventListener('click',()=>{
+ const rows=$('profile-rows');rows.replaceChildren();
+ for(const p of profileState.profiles)profileEditorRow(p);
+ profileCount();
+ $('profiles-error').textContent=profileState.loadError?'Warnung: '+profileState.loadError:'Änderungen betreffen nur die heruntergeladene Datei; keine automatische GitHub-Speicherung.';
+ $('profiles-dialog').showModal();
+});
+$('close-profiles').addEventListener('click',()=>$('profiles-dialog').close());
+$('add-profile').addEventListener('click',()=>{profileEditorRow({},true);profileCountFromEditor()});
+$('export-profiles').addEventListener('click',()=>{
+ try{const data=readProfileEditor();downloadJson('asset_profiles.json',data);profileState.profiles=data.profiles;profileCount();$('profiles-error').textContent='Datei gespeichert. Jetzt asset_profiles.json auf GitHub ersetzen und den CVE-Workflow starten.'}
+ catch(e){$('profiles-error').textContent='Export nicht möglich: '+e.message}
+});
+(async()=>{
+ try{const r=await fetch('./asset_profiles.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
+  const data=await r.json();if(data.version!==1||!Array.isArray(data.profiles))throw Error('Ungültige Profilstruktur');
+  profileState.profiles=data.profiles;profileState.loaded=true;
+ }catch(e){profileState.loadError='asset_profiles.json konnte nicht geladen werden ('+e.message+'). Bitte Datei in GitHub bereitstellen. Ein leerer Editor ersetzt keine bestehende Konfiguration.';
+  $('export-profiles').disabled=true;
+ }
+})();
+
 $('view').addEventListener('change',()=>{state.page=0;rebuildSeverities();render()});
 $('edit-products').addEventListener('click',()=>{const rows=$('product-rows');rows.replaceChildren();for(const p of state.config?.products||[])productRow(p);$('product-dialog').showModal()});
 $('close-products').addEventListener('click',()=>$('product-dialog').close());
