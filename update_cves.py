@@ -21,8 +21,10 @@ from asset_relevance import load_profiles, make_asset_view, assess, load_product
 from radar_guard import guard_dataset
 from radar_quality import (load_kev, load_epss, enrich_risks, merge_kev_records,
                            rank_risk, eligible_risk, risk_score, select_operational_top, select_legacy_top, _current_threat, _legacy_cve, attack_prerequisites)
-from nvd_incremental import read_snapshot, modified_query_start, write_snapshot
+from nvd_incremental import read_snapshot, modified_query_start, write_snapshot, read_watermark, write_watermark
 from nvd_historical_cache import fingerprint, read_history, write_history
+from historical_resume import run as resume_history
+from radar_archive import cve_archive, atomic_write
 
 UTC = dt.timezone.utc
 MODE = os.getenv('CVE_MODE', 'fast').strip().lower()
@@ -251,8 +253,21 @@ def choose_top(items, limit=TOP_CVES):
     return rank((priority + regular)[:limit])
 
 def translate_descriptions(items):
-    # Offline, no API key, no external transmission of article content.
-    # Requires argostranslate and en->de model preinstalled by the workflow.
+    """Reuse only translations tied to the exact original text and model version.
+
+    The archive is committed to GitHub; failure to access the translator does
+    not delete English source text or existing translation records.
+    """
+    import hashlib
+    version = 'argos-en-de-1.9.6-v1'
+    path=Path('translation_cache.json')
+    try:
+        original=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+        cache=original.get('translations',{}) if original.get('version')==1 else {}
+        if not isinstance(cache,dict): raise ValueError('Ungültiger Übersetzungs-Cache')
+    except (ValueError, OSError) as exc:
+        # Corrupt previously published cache must never be overwritten.
+        raise ValueError('Übersetzungs-Cache nicht lesbar; bitte prüfen') from exc
     try:
         import argostranslate.translate as trans
         installed = trans.get_installed_languages()
@@ -260,42 +275,65 @@ def translate_descriptions(items):
         de = next((x for x in installed if x.code == 'de'), None)
         translator = en.get_translation(de) if en and de else None
     except Exception as exc:
-        print('WARN: German translation unavailable:', str(exc)[:120])
+        print('WARN: Offline-Uebersetzung nicht verfuegbar:', type(exc).__name__)
         translator = None
-    cache = {}
+    stats={'hits':0,'misses':0,'translated':0,'untranslated':0}
+    def translate(text, limit):
+        source=text[:limit]
+        key=hashlib.sha256((version+'\0'+source).encode('utf-8')).hexdigest()
+        cached=cache.get(key)
+        if isinstance(cached,str) and cached:
+            stats['hits']+=1
+            return cached
+        stats['misses']+=1
+        if translator is None:
+            return None
+        try:
+            rendered=translator.translate(source)
+        except Exception as exc:
+            print('WARN: Übersetzung fehlgeschlagen:',type(exc).__name__)
+            return None
+        if not rendered or rendered==source:
+            return None
+        cache[key]=rendered
+        stats['translated']+=1
+        return rendered
     for item in items:
-        raw = item.get('description', '')
-        if not raw or raw == 'Keine Beschreibung vorhanden.':
-            item['language'] = 'unknown'; continue
-        # Source language metadata is often absent; attempt offline translation
-        # on English-looking text; do not label unverified output as translated.
-        english = bool(re.search(r'\b(the|allows|vulnerability|affected|could|remote|attacker|arbitrary)\b', raw, re.I))
-        if not english:
-            item['language'] = 'de'; continue
-        if translator:
-            try:
-                if raw not in cache: cache[raw] = translator.translate(raw[:1600])
-                if cache[raw] and cache[raw] != raw:
-                    item['descriptionOriginal'] = raw
-                    item['description'] = cache[raw]
-                    item['language'] = 'de'; continue
-            except Exception as exc:
-                print('WARN: translation failed:', str(exc)[:100])
-        item['language'] = 'en'
-    for item in items:
+        raw = item.get('descriptionOriginal') or item.get('description') or ''
+        if not raw or raw=='Keine Beschreibung vorhanden.':
+            item['language']='unknown'
+            continue
+        english=bool(re.search(r'\b(the|allows|vulnerability|affected|could|remote|attacker|arbitrary)\b',raw,re.I))
+        if english:
+            translated=translate(raw,1600)
+            if translated:
+                item['descriptionOriginal']=raw
+                item['description']=translated
+                item['language']='de'
+            else:
+                # Keep previously published translated content if original matches.
+                item['language']='de' if item.get('descriptionOriginal') and item.get('description')!=raw else 'en'
+                stats['untranslated']+=1
+        else:
+            item['language']='de'
         if not item.get('title'):
-            item['title'] = short_title(item.get('description'))
-            item['titleLanguage'] = item.get('language', 'unknown')
-        elif re.search(r'\b(the|vulnerability|allows|remote|execution|injection|attacker)\b', item['title'], re.I):
-            try:
-                item['titleOriginal'] = item['title']
-                if translator:
-                    item['title'] = translator.translate(item['title'][:300])
-                item['titleLanguage'] = 'de' if item['title'] != item['titleOriginal'] else 'en'
-            except Exception:
-                item['titleLanguage'] = 'en'
+            item['title']=short_title(item.get('description'))
+            item['titleLanguage']=item.get('language','unknown')
+        elif re.search(r'\b(the|vulnerability|allows|remote|execution|injection|attacker)\b', item['titleOriginal'] or item['title'],re.I) if item.get('titleOriginal') else re.search(r'\b(the|vulnerability|allows|remote|execution|injection|attacker)\b',item['title'],re.I):
+            source_title=item.get('titleOriginal') or item['title']
+            translated_title=translate(source_title,300)
+            if translated_title:
+                item['titleOriginal']=source_title
+                item['title']=translated_title
+                item['titleLanguage']='de'
+            elif item.get('titleOriginal') and item['title'] != source_title:
+                item['titleLanguage']='de'
+            else:
+                item['titleLanguage']='en'
         elif item.get('title'):
-            item['titleLanguage'] = 'de' if re.search(r'\b(und|eine|einer|schwachstelle|ermöglicht|nicht|fehler)\b', item['title'], re.I) else 'en'
+            item['titleLanguage']='de' if re.search(r'\b(und|eine|einer|schwachstelle|ermöglicht|nicht|fehler)\b',item['title'],re.I) else 'en'
+    atomic_write(path,{'version':1,'model':version,'translations':cache})
+    return stats
 
 PAGE_SIZE = 2000
 ID_RE = re.compile(r'\bCVE-\d{4}-\d{4,}\b', re.I)
@@ -774,13 +812,32 @@ def build():
     total = None
     start_index = 0
     snapshot = read_snapshot(now) if 'nvd' in enabled_sources else None
-    incremental = bool(snapshot)
+    watermark = read_watermark() if 'nvd' in enabled_sources else None
+    incremental = bool(snapshot or watermark)
     nvd_entries = dict(snapshot['entries']) if snapshot else {}
+    nvd_changed = {}
     # First-ever run and expired/invalid snapshots always use the full window.
+    nvd_query_end = now
     if incremental:
-        modified_start = modified_query_start(snapshot)
+        # Watermark is authoritative for gaps; snapshots only accelerate the
+        # already-synced recent dashboard window.
+        modified_start = (watermark - dt.timedelta(hours=3) if watermark else modified_query_start(snapshot))
+        # NVD rejects lastMod ranges exceeding 120 days. Catch up chronologically.
+        nvd_query_end = min(now, modified_start + dt.timedelta(days=119))
         qs = {'lastModStartDate': modified_start.strftime('%Y-%m-%dT%H:%M:%S.000'),
-              'lastModEndDate': now.strftime('%Y-%m-%dT%H:%M:%S.000'), 'resultsPerPage': PAGE_SIZE}
+              'lastModEndDate': nvd_query_end.strftime('%Y-%m-%dT%H:%M:%S.000'), 'resultsPerPage': PAGE_SIZE}
+        if snapshot is None:
+            # Without the evictable snapshot, seed the current window from the
+            # published CVE archive so unchanged CVEs remain available.
+            try:
+                for row in json.loads(Path('cve_archive.json').read_text(encoding='utf-8')).get('items',[]):
+                    if isinstance(row,dict) and row.get('id') and (
+                        (row.get('published') or '') >= iso(start.isoformat()) or
+                        (row.get('modified') or '') >= iso(start.isoformat())):
+                        nvd_entries[row['id']] = row
+            except (OSError,ValueError,TypeError):
+                pass
+
     nvd_complete = False
     with stage('nvd_current'):
       try:
@@ -798,6 +855,7 @@ def build():
                     nvd_entries.pop(identifier, None)
                 elif identifier:
                     nvd_entries[identifier] = nvd_item(cve)
+                    nvd_changed[identifier] = nvd_entries[identifier]
             start_index += len(batch)
             if start_index >= total:
                 nvd_complete = True
@@ -817,7 +875,9 @@ def build():
                    (row.get('published') and row['published'] >= threshold_nvd) or
                    (row.get('modified') and row['modified'] >= threshold_nvd)}
     entries.update(nvd_entries)
-    if nvd_complete and 'nvd' in enabled_sources:
+    if nvd_complete and nvd_query_end < now:
+        warnings.append('NVD: historische Synchronisationsluecke wird in weiteren Laeufen nachgeholt')
+    if nvd_complete and 'nvd' in enabled_sources and nvd_query_end >= now:
         try:
             write_snapshot(nvd_entries,now)
         except OSError as exc:
@@ -953,42 +1013,21 @@ def build():
             cached_history['syncedAt'].replace('Z', '+00:00'))).total_seconds()/3600, 2)
         history_rows = cached_history['rows']
     elif MODE == 'deep':
-        historical_rows_by_id = {}
-        for term in history_terms:
-            for page_no in range(HISTORICAL_PAGES_PER_TERM):
-                if historical_requests >= HISTORICAL_REQUEST_BUDGET:
-                    historical_deferred += 1
-                    break
-                try:
-                    params = {'keywordSearch': term, 'resultsPerPage': HISTORICAL_RESULTS_PER_TERM,
-                              'startIndex': page_no * HISTORICAL_RESULTS_PER_TERM}
-                    historical_requests += 1
-                    page = get_json(NVD + '?' + urllib.parse.urlencode(params))
-                    for record in page.get('vulnerabilities', []):
-                        cve = record.get('cve') or {}
-                        if not cve.get('id') or cve.get('vulnStatus') == 'Rejected':
-                            continue
-                        item = nvd_item(cve)
-                        if not priority_products(item):
-                            continue
-                        # Retain unrated rows so CVE.org can retry in each run.
-                        if item['id'] in historical_rows_by_id:
-                            merge(historical_rows_by_id[item['id']], item)
-                        else:
-                            historical_rows_by_id[item['id']] = item
-                    if (page_no + 1) * HISTORICAL_RESULTS_PER_TERM >= int(page.get('totalResults', 0)):
-                        break
-                except Exception:
-                    historical_failed += 1
-                    break
-        history_rows = list(historical_rows_by_id.values())
-        # Do not cache a partially failed search. Never discard the last valid
-        # cache on failure; subsequent runs will retry.
-        if history_terms and historical_requests and not historical_failed:
+        history_rows, hstats = resume_history(
+            history_terms, HISTORICAL_PAGES_PER_TERM,
+            HISTORICAL_RESULTS_PER_TERM, HISTORICAL_REQUEST_BUDGET,
+            get_json, nvd_item, priority_products)
+        historical_requests = hstats['requests']
+        historical_failed = hstats['failures']
+        historical_deferred = hstats['deferred']
+        HTTP_STATS['historical_cursor'] = hstats['cursor']
+        HTTP_STATS['historical_completed_cycles'] = hstats['completedCycles']
+        # A separate cache is useful to fast runs but is not authoritative.
+        if not historical_failed:
             try:
                 write_history(now, history_key, history_rows, historical_deferred)
             except (OSError, ValueError) as exc:
-                warnings.append('Historischer NVD-Cache nicht gespeichert: ' + str(exc)[:100])
+                warnings.append('Historischer NVD-Cache nicht gespeichert: '+str(exc)[:100])
     # Retain previously published product/historical matches in both modes.
     # Daily rotating product searches must not silently delete last day's matches.
     previous_match_ids = {row.get('id') for row in prior.get('assetItems', [])
@@ -1132,7 +1171,9 @@ def build():
         # additional product records. Previously published translations survive.
         translation_rows = (list(unique.values()) if MODE == 'deep' else
                             list({x['id']: x for x in (global_top + legacy_top + exploited)}.values()))
-        translate_descriptions(translation_rows)
+        translation_stats = translate_descriptions(translation_rows)
+        if not isinstance(translation_stats, dict):
+            translation_stats = {}
     selected = global_top
     for cid in (TARGETED_CVE_IDS if 'cveorg' in enabled_sources else []):
         if targeted_status.get(cid) == 'eligible':
@@ -1158,6 +1199,9 @@ def build():
                                         'epssCoverage':sum(x.get('epss') is not None for x in global_top),
                                         'note':'CISA KEV = nachweislich ausgenutzt; EPSS = Prognose, keine Ausnutzungsbestätigung. Historische CVEs ausserhalb des globalen Rankings, ausser wenn kürzlich neu im KEV-Katalog.'},
                 'nvdIncremental': incremental, 'nvdCacheComplete': nvd_complete,
+                'nvdWatermarkThrough': nvd_query_end.isoformat() if nvd_complete else watermark.isoformat() if watermark else None,
+                'nvdCatchupPending': bool(nvd_complete and nvd_query_end < now),
+                'lastDeepAt': now.isoformat() if MODE == 'deep' else prior.get('lastDeepAt'),
                 'kevStats': {k:v for k,v in kev_stats.items() if k not in ('backlog','lookups')}, 'kevCount': len(kev), 'epssCount': len(epss),
                 'kevError': kev_error, 'epssError': epss_error,
                'warning': ' | '.join(warnings) if warnings else None,
@@ -1182,6 +1226,9 @@ def build():
                                          'historicalBudget': HISTORICAL_REQUEST_BUDGET,
                                          'cveorgRequests': HTTP_STATS['cveorg_network_requests'],
                                          'cveorgBudget': CVEORG_LOOKUP_BUDGET},
+               'translationCacheDiagnostics':translation_stats,
+               'archiveDiagnostics':{'historicalCheckpoint':'historical_progress.json',
+                                     'cveArchive':'cve_archive.json'},
                'performanceDiagnostics': {'mode': MODE, 'totalSeconds': round(time.monotonic()-RUN_STARTED, 3),
                                           'stageSeconds': dict(STAGE_TIMES),
                                           'http': dict(HTTP_STATS),
@@ -1190,11 +1237,18 @@ def build():
     # Never replace the last valid dataset with an empty/failed run.
     if not selected:
         raise RuntimeError('Keine gueltigen CVE-Daten; bestehende cves.json bleibt unveraendert')
+    # Publication archives are additive; fail before overwriting previous data.
+    archive_rows=list(entries.values())+list(nvd_changed.values())+ [r for key in ('items','legacyItems','exploitedItems','assetItems')
+                                              for r in prior.get(key,[]) if isinstance(r,dict)]
+    archive_count = cve_archive(archive_rows, now=now.isoformat())
+    payload['archiveDiagnostics']['cveArchiveCount']=archive_count
     destination = Path('cves.json')
     guard_dataset(destination, payload)
     temp = destination.with_suffix('.json.tmp')
     temp.write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     temp.replace(destination)
+    if nvd_complete and 'nvd' in enabled_sources:
+        write_watermark(nvd_query_end)
     try:
         save_cveorg_cache()
     except (OSError, ValueError) as exc:

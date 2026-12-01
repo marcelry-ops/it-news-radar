@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Build a German-language 10-per-category RSS digest for GitHub Pages; stdlib only.
-
-Version 5.7: consistent high-confidence cyber incident classification and headline scoring.
-"""
+"""Build a German-language 10-per-category RSS digest for GitHub Pages; stdlib only."""
 import datetime as dt
 import difflib
 import unicodedata
@@ -17,6 +14,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from radar_archive import news_archive
 
 UTC = dt.timezone.utc
 NOW = dt.datetime.now(UTC)
@@ -109,6 +107,21 @@ FEEDS.append(('BornCity / Microsoft To Do', google_rss('site:borncity.com \"Micr
 
 BAD = re.compile(r'\b(anzeige|advertorial|sponsored|werbung|promotion|webinar|workshop|seminar|schulung|kurs|ticket|gewinnspiel|rabatt|gutschein|stellenangebot|jobangebot|whitepaper|event-tipp|messe-ticket|partnerinhalt|powered by)\b|\b(?:jetzt anmelden|jetzt buchen|kostenlos anmelden|hier registrieren)\b', re.I)
 SECURITY = re.compile(r'\b(cve[- ]?\d{4}|sicherheitslücke|schwachstelle|ransomware|phishing|cyberangriff|cyberattacke|malware|zero.day|exploit|datenleck|datenpanne|hackerangriff|patchday|sicherheitsupdate|ddos|botnetz|security|it.sicherheit|cybersicherheit)\b', re.I)
+# Precise high-confidence security headlines absent from older keyword lists.
+# Only specific security phrases qualify; generic product mentions do not.
+SECURITY_HEADLINE = re.compile(
+ r'\b(?:sicherheitsproblem(?:e|en)?|sicherheitsvorfall(?:s|es|e|en)?|'
+ r'sicherheitslueck(?:e|en)|sicherheitslück(?:e|en)|'
+ r'sicherheitsanfällig(?:keit|keiten)|schwachstellen|attackier(?:t|en)|'
+ r'angegriff(?:en|ene)|angriff(?:e|en)?\s+auf|'
+ r'hacker\s+greifen|ausnutz(?:ung|en|t)|kompromittier(?:t|en)|'
+ r'security\s+advisory|kritische\s+lücke|'
+ r'(?:sicherheits|security)[- ]?(?:patch|update|fix)(?:es|s)?|'
+ r'sicherheitsprobleme)\b', re.I)
+SECURITY_SOFTWARE = re.compile(r'\b(?:typo3|wireshark|tomcat|sap|php|windows|linux|nginx|'
+ r'vmware|vcenter|gitlab|exchange|openssl|apache|oracle|microsoft|synology|ssh|'
+ r'firewall|browser|server|entwicklerkonten|webserver)\b', re.I)
+
 M365 = re.compile(r'\b(microsoft 365|office 365|m365|teams|sharepoint|exchange online|exchange server|outlook|onedrive|entra(?: id)?|intune|microsoft copilot|copilot studio|microsoft to[ -]?do|microsoft planner|power platform|power automate|power apps|purview|defender for office)\b', re.I)
 CLOUD = re.compile(r'\b(cloud|azure|aws|amazon web services|google cloud|kubernetes|containerplattform|hyperscaler|rechenzentrum|cloudplattform|cloud.infrastruktur)\b', re.I)
 CH = re.compile(r'\b(schweiz|schweizer|schweizerisch|schweizerische|schweizerischen|swiss|zürich|zuerich|bern|basel|genf|lausanne|luzern|st\. gallen|zug|aargau|bundesrat|bundesverwaltung|sbb|swisscom|postfinance|ruag|eth zürich|epfl|ictswitzerland|swico|chf|kanton|kantone)\b', re.I)
@@ -247,7 +260,7 @@ def swiss_business_story(item):
 
 
 def eligible(item, category):
- if needs_strict_it_filter(item) and not explicit_it_relevance(item): return False
+ if needs_strict_it_filter(item) and not explicit_it_relevance(item) and not (SECURITY_HEADLINE.search(item['title']) and SECURITY_SOFTWARE.search(item['title'])): return False
  text = item['title'] + ' ' + item['excerpt']
  title = item['title']
  if category == 'Personen':
@@ -255,7 +268,7 @@ def eligible(item, category):
   origin = item.get('feedSource', '')
   approved = origin in PERSON_SITES or any(origin == name + ' / Personen' for name in PERSON_SITES)
   return bool(approved and personnel_relevance(item))
- if category == 'Security': return bool(SECURITY.search(text) or CYBER_INCIDENT.search(text))
+ if category == 'Security': return bool(SECURITY.search(text) or CYBER_INCIDENT.search(text) or (SECURITY_HEADLINE.search(title) and SECURITY_SOFTWARE.search(text)))
  if category == 'Microsoft 365': return bool(M365.search(text))
  if category == 'IT Schweiz':
   swiss_publisher = item.get('source') in {'IT Reseller', 'Netzwoche', 'Inside IT'}
@@ -277,7 +290,7 @@ def score(item, category):
  if category == 'Microsoft 365' and M365.search(title): points += 30
  # Product retirement/deprecation is an operationally important M365 change.
  if category == 'Microsoft 365' and re.search(r'\b(microsoft to[ -]?do|microsoft planner)\b', title, re.I) and re.search(r'\b(eingestellt|einstellung|abschaltung|abgek[uü]ndigt|ende|retired|retirement|discontinued)\b', text, re.I): points += 45
- if category == 'Security' and (SECURITY.search(title) or CYBER_INCIDENT.search(title)): points += 22
+ if category == 'Security' and SECURITY.search(title): points += 22
  if category == 'Cloud' and CLOUD.search(title): points += 25
  if category == 'Trends' and TRENDS.search(title): points += 25
  if category == 'Markt' and MARKT.search(title): points += 25
@@ -669,7 +682,20 @@ def main():
    except Exception as exc:
     failures.append(feed[0]); print('Feed failed:', feed[0], str(exc)[:150])
  chosen, counts = select(results)
- Path('news_diagnostics.json').write_text(json.dumps(build_diagnostics(results, chosen, failures), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+ # Archive previously published headlines as well as this run's discoveries.
+ # A new deployment should not lose articles already published in news.json.
+ try:
+  previous_news=json.loads(Path('news.json').read_text(encoding='utf-8')).get('items', [])
+  previous_news=[r for r in previous_news if isinstance(r,dict) and r.get('category') in TARGETS]
+ except (OSError,ValueError,TypeError):
+  previous_news=[]
+ # Store all eligible unique news before limiting the dashboard to 10 per category.
+ archive_count = news_archive(results, chosen+previous_news, now=NOW.isoformat(), eligible=eligible, deduplicate=deduplicate)
+ print('Archivierte relevante Meldungen:', archive_count)
+ diagnostics=build_diagnostics(results, chosen, failures)
+ diagnostics['archiveCount']=archive_count
+ diagnostics['archiveFile']='news_archive.json'
+ Path('news_diagnostics.json').write_text(json.dumps(diagnostics, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
  if not chosen and Path('news.json').exists():
   print('No suitable articles; retaining previous dataset'); return
  missing = [f'{TARGETS[c]-counts[c]} × {c}' for c in TARGETS if counts[c] < TARGETS[c]]

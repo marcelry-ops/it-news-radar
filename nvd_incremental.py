@@ -43,3 +43,24 @@ def write_snapshot(entries, now, path=None):
     temp=path.with_suffix('.tmp')
     temp.write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     temp.replace(path)
+
+# V7.1 durable publication watermark; lives in Git instead of the evictable
+# GitHub Actions cache. Persist it only together with a successful CVE run.
+def read_watermark(path=None):
+    from pathlib import Path
+    path=Path(path) if path else Path('nvd_watermark.json')
+    if not path.exists():return None
+    data=json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(data,dict) or data.get('version')!=1:
+        raise ValueError('NVD-Wasserstand ungueltig; bitte manuell pruefen')
+    stamp=dt.datetime.fromisoformat(data['completeThrough'].replace('Z','+00:00'))
+    if stamp.tzinfo is None:raise ValueError('NVD-Wasserstand ohne Zeitzone')
+    return stamp.astimezone(UTC)
+
+def write_watermark(value, path=None):
+    from radar_archive import atomic_write
+    path=Path(path) if path else Path('nvd_watermark.json')
+    old=read_watermark(path)
+    if old and value<old:
+        raise ValueError('NVD-Wasserstand darf nicht zurueckgesetzt werden')
+    atomic_write(path,{'version':1,'completeThrough':value.astimezone(UTC).isoformat()})
