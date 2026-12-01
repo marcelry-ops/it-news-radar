@@ -8,7 +8,11 @@
         "Microsoft 365",
         "Microsoft 365 Apps for Enterprise",
         "Microsoft Office LTSC 2024",
-        "microsoft / exchange server"
+        "microsoft / exchange server",
+        "Microsoft Defender",
+        "Microsoft Sentinel",
+        "Microsoft SQL",
+        "Microsoft Server"
       ],
       "exposure": "unknown",
       "criticality": "unknown",
@@ -33,7 +37,8 @@
       "products": [
         "SAP",
         "SAP NetWeaver Enterprise Portal",
-        "sap / netweaver"
+        "sap / netweaver",
+        "SAP S/4 Hana"
       ],
       "exposure": "unknown",
       "criticality": "unknown",
@@ -74,21 +79,12 @@
       "excludedCves": []
     },
     {
-      "name": "Synology Storage",
-      "products": [
-        "DiskStation Manager (DSM)",
-        "BeeStation OS (BSM)"
-      ],
-      "exposure": "unknown",
-      "criticality": "unknown",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
       "name": "Adobe Commerce",
       "products": [
         "Adobe Commerce",
-        "Magento Open Source"
+        "Magento Open Source",
+        "Acrobat",
+        "Adobe Cloud Suite"
       ],
       "exposure": "unknown",
       "criticality": "unknown",
@@ -96,9 +92,9 @@
       "excludedCves": []
     },
     {
-      "name": "Barracuda Email Security",
+      "name": "Email Security",
       "products": [
-        "Barracuda Email Security Gateway (ESG)"
+        "Seppmail"
       ],
       "exposure": "unknown",
       "criticality": "unknown",
@@ -119,12 +115,23 @@
       "name": "IT Netzwerksicherheit",
       "products": [
         "FortiOS",
-        "FortiGate",
-        "Palo Alto PAN-OS",
-        "Cisco Secure Firewall"
+        "FortiGate"
       ],
       "exposure": "unknown",
       "criticality": "unknown",
+      "confirmedCves": [],
+      "excludedCves": []
+    },
+    {
+      "name": "Netzwerk",
+      "products": [
+        "Extreme",
+        "XiQ",
+        "Microsens",
+        "Nexans"
+      ],
+      "exposure": "isolated",
+      "criticality": "critical",
       "confirmedCves": [],
       "excludedCves": []
     }
