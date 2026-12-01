@@ -15,6 +15,8 @@ import urllib.error
 import email.utils
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from contextlib import contextmanager
+from collections import Counter
 from asset_relevance import load_profiles, make_asset_view, assess, load_product_aliases
 from radar_guard import guard_dataset
 from radar_quality import (load_kev, load_epss, enrich_risks, merge_kev_records,
@@ -23,6 +25,20 @@ from nvd_incremental import read_snapshot, modified_query_start, write_snapshot
 from nvd_historical_cache import fingerprint, read_history, write_history
 
 UTC = dt.timezone.utc
+MODE = os.getenv('CVE_MODE', 'fast').strip().lower()
+if MODE not in ('fast', 'deep'):
+    raise ValueError('CVE_MODE muss fast oder deep sein')
+RUN_STARTED = time.monotonic()
+STAGE_TIMES = {}
+HTTP_STATS = Counter()
+@contextmanager
+def stage(name):
+    started = time.monotonic()
+    try:
+        yield
+    finally:
+        STAGE_TIMES[name] = round(STAGE_TIMES.get(name, 0) + time.monotonic() - started, 3)
+
 NVD = 'https://services.nvd.nist.gov/rest/json/cves/2.0'
 EUVD = 'https://euvdservices.enisa.europa.eu/api/search'
 NOW = 'https://cve.now/feed?format=json'
@@ -34,16 +50,16 @@ MIN_CVSS = 9.0
 # Separate bounded historical lookups for priority software.
 HISTORICAL_RESULTS_PER_TERM = 100
 HISTORICAL_PAGES_PER_TERM = max(0, min(int(os.getenv("CVE_HISTORICAL_PAGES", "3")), 10))
-HISTORICAL_REQUEST_BUDGET = max(0, min(int(os.getenv("CVE_HISTORICAL_REQUEST_BUDGET", "35")), 200))
-CVEORG_LOOKUP_BUDGET = max(0, min(int(os.getenv("CVEORG_LOOKUP_BUDGET", "180")), 300))
-VENDOR_DISCOVERY_LIMIT = max(0, min(int(os.getenv("CVE_VENDOR_DISCOVERY_LIMIT", "110")), 300))
+HISTORICAL_REQUEST_BUDGET = max(0, min(int(os.getenv("CVE_HISTORICAL_REQUEST_BUDGET", "35" if MODE == 'deep' else '0')), 200))
+CVEORG_LOOKUP_BUDGET = max(0, min(int(os.getenv("CVEORG_LOOKUP_BUDGET", "180" if MODE == 'deep' else '35')), 300))
+VENDOR_DISCOVERY_LIMIT = max(0, min(int(os.getenv("CVE_VENDOR_DISCOVERY_LIMIT", "110" if MODE == 'deep' else '0')), 300))
 # Explicit diagnostic lookups: independently of vendor search pagination.
 TARGETED_CVE_IDS = tuple(x.strip().upper() for x in os.getenv('CVE_TARGETED_IDS', 'CVE-2026-44756,CVE-2026-58240,CVE-2026-19707').split(',') if re.fullmatch(r'CVE-\d{4}-\d{4,}', x.strip(), re.I))
 # Gemeinsame Konfiguration fuer Frontend und Datenerzeugung.
 CONFIG_FILE = Path(__file__).with_name('priority_products.json')
 # Single user-maintained product registry. Query budget is bounded and rotates per run.
 ASSET_FILE = Path(__file__).with_name('asset_profiles.json')
-ASSET_NVD_QUERY_BUDGET = max(0, min(int(os.getenv('CVE_ASSET_NVD_BUDGET', '8')), 30))
+ASSET_NVD_QUERY_BUDGET = max(0, min(int(os.getenv('CVE_ASSET_NVD_BUDGET', '12' if MODE == 'deep' else '0')), 30))
 ASSET_NVD_RESULTS_PER_QUERY = 100
 
 
@@ -288,23 +304,33 @@ EUVD_RE = re.compile(r'\bEUVD-\d{4}-\d+\b', re.I)
 
 # NVD limits requests without an API key. Apply a shared pace across all NVD calls.
 _LAST_NVD_REQUEST = 0.0
-_NVD_INTERVAL = max(6.0, float(os.getenv('CVE_NVD_INTERVAL', '7')))
+_NVD_API_KEY = os.getenv('NVD_API_KEY', '').strip()
+# Conservative intervals; NVD service may still throttle. Override when necessary.
+_NVD_INTERVAL = max(0.6 if _NVD_API_KEY else 6.0,
+                    float(os.getenv('CVE_NVD_INTERVAL', '1.2' if _NVD_API_KEY else '7')))
 
 def get_json(url, attempts=3):
     global _LAST_NVD_REQUEST
     req = urllib.request.Request(url, headers={
         'User-Agent': 'ITNewsDashboard/1.0 (public vulnerability digest)',
-        'Accept': 'application/json'})
+        'Accept': 'application/json',
+        **({'apiKey': _NVD_API_KEY} if url.startswith(NVD) and _NVD_API_KEY else {})})
     for n in range(attempts):
         if url.startswith(NVD):
             wait = _NVD_INTERVAL - (time.monotonic() - _LAST_NVD_REQUEST)
             if wait > 0:
                 time.sleep(wait)
             _LAST_NVD_REQUEST = time.monotonic()
+        request_started = time.monotonic()
+        category = 'nvd' if url.startswith(NVD) else 'other'
+        HTTP_STATS[category + '_attempts'] += 1
         try:
             with urllib.request.urlopen(req, timeout=30) as response:
-                return json.load(response)
+                data = json.load(response)
+                HTTP_STATS[category + '_success'] += 1
+                return data
         except urllib.error.HTTPError as exc:
+            HTTP_STATS[category + '_errors'] += 1
             if exc.code not in (429, 500, 502, 503, 504) or n == attempts - 1:
                 raise
             raw = exc.headers.get('Retry-After', '')
@@ -315,10 +341,13 @@ def get_json(url, attempts=3):
                     delay = (email.utils.parsedate_to_datetime(raw) - dt.datetime.now(UTC)).total_seconds()
                 except (ValueError, TypeError, OverflowError):
                     delay = 10 * (2 ** n)
+            HTTP_STATS[category + '_retries'] += 1
             time.sleep(max(1, min(60, delay)))
         except (TimeoutError, OSError):
+            HTTP_STATS[category + '_errors'] += 1
             if n == attempts - 1:
                 raise
+            HTTP_STATS[category + '_retries'] += 1
             time.sleep(min(30, 3 * (2 ** n)))
 
 
@@ -523,19 +552,83 @@ def safe_cveorg_lookup(cve_id, fetch=None):
     """Rate-limited CVE.org lookup with a per-run cache and request budget."""
     if cve_id in _CVEORG_CACHE:
         return _CVEORG_CACHE[cve_id]
-    if len(_CVEORG_CACHE) >= CVEORG_LOOKUP_BUDGET:
+    if HTTP_STATS['cveorg_network_requests'] >= CVEORG_LOOKUP_BUDGET:
         raise RuntimeError('CVE.org request budget exhausted')
     global _LAST_CVEORG_REQUEST
     delay = 1.0 - (time.monotonic() - _LAST_CVEORG_REQUEST)
     if delay > 0:
         time.sleep(delay)
     _LAST_CVEORG_REQUEST = time.monotonic()
-    value = lookup_official_cve(cve_id, fetch=fetch)
+    HTTP_STATS['cveorg_network_requests'] += 1
+    try:
+        value = lookup_official_cve(cve_id, fetch=fetch)
+    except Exception:
+        HTTP_STATS['cveorg_failures'] += 1
+        raise
     _CVEORG_CACHE[cve_id] = value
     return value
 
 _CVEORG_CACHE = {}
 _LAST_CVEORG_REQUEST = 0.0
+
+_CVEORG_PERSIST_PATH = Path(os.getenv('CVEORG_CACHE_PATH', '.radar-cache/cveorg-verified.json'))
+
+def load_cveorg_cache(now=None):
+    now = now or dt.datetime.now(UTC)
+    try:
+        if _CVEORG_PERSIST_PATH.stat().st_size > 30_000_000:
+            return
+        data = json.loads(_CVEORG_PERSIST_PATH.read_text(encoding='utf-8'))
+        if data.get('format') != 1 or not isinstance(data.get('items'), dict):
+            return
+        for cid, record in list(data['items'].items())[:12000]:
+            if not re.fullmatch(r'CVE-\d{4}-\d{4,}', cid):
+                continue
+            if not isinstance(record, dict) or not isinstance(record.get('value'), dict):
+                continue
+            try:
+                stored = dt.datetime.fromisoformat(record['at'])
+                if dt.timedelta(0) <= now - stored <= dt.timedelta(days=7):
+                    _CVEORG_CACHE[cid] = record['value']
+            except (ValueError, TypeError, KeyError):
+                continue
+        HTTP_STATS['cveorg_cache_hits_available'] = len(_CVEORG_CACHE)
+    except (OSError, ValueError, TypeError, AttributeError):
+        return
+
+def save_cveorg_cache():
+    # Stores already validated rows only. No passwords or installed assets.
+    stamp = dt.datetime.now(UTC).isoformat()
+    previous = {}
+    try:
+        if _CVEORG_PERSIST_PATH.stat().st_size <= 30_000_000:
+            previous = json.loads(_CVEORG_PERSIST_PATH.read_text(encoding='utf-8')).get('items', {})
+    except (OSError, ValueError, TypeError, AttributeError):
+        pass
+    if not isinstance(previous, dict):
+        previous = {}
+    for cid, value in _CVEORG_CACHE.items():
+        if value is not None:
+            previous[cid] = {'at': previous[cid]['at'] if cid in previous and
+                             isinstance(previous[cid], dict) and previous[cid].get('value') == value
+                             else stamp, 'value': value}
+    fresh = {}
+    now = dt.datetime.now(UTC)
+    for cid, record in list(previous.items())[-12000:]:
+        try:
+            age = now - dt.datetime.fromisoformat(record['at'])
+            if dt.timedelta(0) <= age <= dt.timedelta(days=7) and isinstance(record['value'], dict):
+                fresh[cid] = record
+        except (ValueError, KeyError, TypeError):
+            pass
+    content = json.dumps({'format': 1, 'items': fresh}, ensure_ascii=False, separators=(',', ':'))
+    if len(content.encode()) > 30_000_000:
+        raise ValueError('CVE.org-Cache zu gross')
+    _CVEORG_PERSIST_PATH.parent.mkdir(parents=True, exist_ok=True)
+    temp = _CVEORG_PERSIST_PATH.with_suffix('.tmp')
+    temp.write_text(content, encoding='utf-8')
+    temp.replace(_CVEORG_PERSIST_PATH)
+
 
 def cna_cvss(record):
     """Extract published CVSS base score from CNA/ADP CVE 5.x metrics."""
@@ -665,6 +758,8 @@ def discover_asset_cves(profiles, previous=None, *, fetch=None, budget=None):
 
 
 def build():
+    load_cveorg_cache()
+    prior = prior_payload()
     asset_profiles = load_profiles(ASSET_FILE)
     source_rows = load_sources()
     enabled_sources = active_sources(source_rows)
@@ -687,7 +782,8 @@ def build():
         qs = {'lastModStartDate': modified_start.strftime('%Y-%m-%dT%H:%M:%S.000'),
               'lastModEndDate': now.strftime('%Y-%m-%dT%H:%M:%S.000'), 'resultsPerPage': PAGE_SIZE}
     nvd_complete = False
-    try:
+    with stage('nvd_current'):
+      try:
         while 'nvd' in enabled_sources and start_index < MAX_ITEMS:
             page = get_json(NVD + '?' + urllib.parse.urlencode({**qs, 'startIndex': start_index}))
             total = int(page.get('totalResults', 0))
@@ -706,12 +802,12 @@ def build():
             if start_index >= total:
                 nvd_complete = True
                 break
-            time.sleep(7)
+            # get_json() already enforces the NVD interval.
         if 'nvd' in enabled_sources and total == 0:
             nvd_complete = True
         if 'nvd' in enabled_sources and not nvd_complete:
             warnings.append('NVD nicht vollständig verarbeitet; Snapshot nicht aktualisiert')
-    except Exception as exc:
+      except Exception as exc:
         warnings.append('NVD nicht vollständig erreichbar: ' + str(exc)[:120])
     # Preserve snapshot records when a modified-only query was used; prune old
     # entries for the display window. Historical high-impact CVEs are separately
@@ -760,11 +856,12 @@ def build():
             targeted_status[cid] = 'lookup_failed:' + type(exc).__name__
 
 
+    vendor_started = time.monotonic()
     # Hersteller-Advisories: offizielle Domains ueber Suchindex entdecken, CVE-ID
     # ausschliesslich ueber NVD validieren. Keine unbestaetigten Treffer anzeigen.
     vendor_hits = {}
     vendor_errors = []
-    if 'nvd' in enabled_sources and os.getenv('CVE_VENDOR_DISCOVERY', '1') == '1':
+    if MODE == 'deep' and 'nvd' in enabled_sources and os.getenv('CVE_VENDOR_DISCOVERY', '1') == '1':
         vendor_hits, vendor_errors = discover_official_cve_ids(
             json.loads(CONFIG_FILE.read_text(encoding='utf-8')))
         # Zusätzliche konfigurierte IT-Herstellerdomains über den Suchindex.
@@ -830,6 +927,8 @@ def build():
     if discovery_stats['deferred']:
         warnings.append(f'Hersteller-CVE-Abfragen: {discovery_stats["deferred"]} auf spaeter verschoben')
 
+    STAGE_TIMES['vendor_discovery'] = round(time.monotonic()-vendor_started,3)
+    history_started = time.monotonic()
     # Historical NVD searches are costly and largely stable over an hourly run.
     # Cache successful bounded search results for up to 20 hours, but refresh
     # KEV and EPSS below on EVERY run. An expired/corrupt cache triggers the
@@ -840,9 +939,12 @@ def build():
     history_cache_hit = False
     history_cache_age_hours = None
     history_terms = HISTORICAL_SEARCH_TERMS if 'nvd' in enabled_sources else []
+    # Cache fingerprint is independent of fast mode's zero runtime lookup budget.
     history_key = fingerprint(history_terms, HISTORICAL_PAGES_PER_TERM,
-                              HISTORICAL_RESULTS_PER_TERM, HISTORICAL_REQUEST_BUDGET)
-    cached_history = read_history(now, history_key) if history_terms else None
+                              HISTORICAL_RESULTS_PER_TERM,
+                              35 if MODE == 'fast' else HISTORICAL_REQUEST_BUDGET)
+    cached_history = (read_history(now, history_key, max_age_hours=72) if history_terms and
+                      MODE == 'fast' else None)
     history_rows = []
     if cached_history is not None:
         history_cache_hit = True
@@ -850,7 +952,7 @@ def build():
         history_cache_age_hours = round((now - dt.datetime.fromisoformat(
             cached_history['syncedAt'].replace('Z', '+00:00'))).total_seconds()/3600, 2)
         history_rows = cached_history['rows']
-    else:
+    elif MODE == 'deep':
         historical_rows_by_id = {}
         for term in history_terms:
             for page_no in range(HISTORICAL_PAGES_PER_TERM):
@@ -887,6 +989,21 @@ def build():
                 write_history(now, history_key, history_rows, historical_deferred)
             except (OSError, ValueError) as exc:
                 warnings.append('Historischer NVD-Cache nicht gespeichert: ' + str(exc)[:100])
+    # Retain previously published product/historical matches in both modes.
+    # Daily rotating product searches must not silently delete last day's matches.
+    previous_match_ids = {row.get('id') for row in prior.get('assetItems', [])
+                          if isinstance(row, dict)}
+    retained = {row.get('id') for row in history_rows if isinstance(row, dict)}
+    retained_count = 0
+    for row in (prior.get('assetItems', []) + prior.get('legacyItems', []) +
+                prior.get('exploitedItems', [])):
+        if not isinstance(row, dict) or not re.fullmatch(r'CVE-\d{4}-\d{4,}', str(row.get('id', ''))):
+            continue
+        if row['id'] not in retained and row.get('score') is not None:
+            history_rows.append(row)
+            retained.add(row['id'])
+            retained_count += 1
+    HTTP_STATS['previous_matches_retained'] = retained_count
     for raw in history_rows:
         item = dict(raw)
         if item['score'] is None and 'cveorg' in enabled_sources:
@@ -906,6 +1023,7 @@ def build():
         warnings.append(f'Historische NVD-Suche: {historical_failed} Suchbegriffe fehlgeschlagen')
     if historical_deferred:
         warnings.append('Historische NVD-Suche: Anfragebudget erreicht (unvollstaendige historische Abdeckung)')
+    STAGE_TIMES['historical_lookup'] = round(time.monotonic()-history_started,3)
     # Enrich a small selection of newest CVE entries using authoritative CVE.org records.
     # Keep requests bounded and do not block a successful NVD/EUVD result on failure.
     for item in ([x for x in rank(entries.values()) if x['id'].startswith('CVE-') and x.get('score') is None][:20] if 'cveorg' in enabled_sources else []):
@@ -914,19 +1032,23 @@ def build():
         except Exception:
             pass
 
-    prior = prior_payload()
     # Dedicated rotation over configured IT products, separate from global
     # priority products; validated against structured NVD product labels.
     asset_found=[]
-    asset_search_diag={'configuredProfiles':len(asset_profiles),'searchableProducts':0,
-                       'attempted':0,'accepted':0,'rejected':0,'failures':0,'nextIndex':0,'bounded':True}
-    if 'nvd' in enabled_sources and asset_profiles:
-        asset_found,asset_search_diag=discover_asset_cves(asset_profiles,prior.get('assetSearchDiagnostics'))
+    asset_search_diag=dict(prior.get('assetSearchDiagnostics') or {})
+    asset_search_diag.update({'configuredProfiles':len(asset_profiles),
+                              'attempted':0,'accepted':0,'rejected':0,'failures':0,
+                              'queriedTerms':[], 'bounded':True})
+    if 'nvd' in enabled_sources and asset_profiles and MODE == 'deep':
+        with stage('product_search'):
+            asset_found,asset_search_diag=discover_asset_cves(asset_profiles,prior.get('assetSearchDiagnostics'))
         for row in asset_found:
             if row['id'] in entries:merge(entries[row['id']],row)
             else:entries[row['id']]=row
         if asset_search_diag['failures']:
             warnings.append(f'IT-Produktsuche: {asset_search_diag["failures"]} NVD-Abfragen fehlgeschlagen')
+    STAGE_TIMES['product_search'] = round(STAGE_TIMES.get('product_search', 0),3)
+    enrichment_started = time.monotonic()
     # Public threat intelligence: active exploitation and exploit probability.
     # A source failure never silently turns existing records into confirmed negatives.
     kev = {}
@@ -949,6 +1071,8 @@ def build():
         epss_error = str(exc)[:160]
         warnings.append('FIRST EPSS nicht vollständig erreichbar: '+epss_error)
     enrich_risks(list(entries.values()), kev, epss)
+    STAGE_TIMES['kev_epss'] = round(time.monotonic()-enrichment_started,3)
+    ranking_started = time.monotonic()
     # Include recently modified entries as well as recently published entries.
     # Never substitute ingestion time for a missing source modification timestamp.
     threshold = iso(start.isoformat())
@@ -959,7 +1083,8 @@ def build():
     selected_ids = {x['id'] for x in selected}
     selected.extend(x for x in entries.values() if x['id'] not in selected_ids and
                     (x.get('knownExploited') or (x.get('score') is not None and x['score'] >= 7 and priority_products(x)) or
-                     x['id'] in {r['id'] for r in asset_found}))
+                     x['id'] in {r['id'] for r in asset_found} or
+                     x['id'] in previous_match_ids))
     selected = dedupe_aliases(selected)
     for item in selected:
         backfill_products_from_evidence(item)
@@ -992,7 +1117,7 @@ def build():
     for item in legacy_top:
         item['selectionReason']='historical_legacy_view'
         item['exploitationEvidence']='CISA_KEV' if item.get('knownExploited') else 'not_confirmed_by_kev' 
-    asset_items, asset_diagnostics = make_asset_view(selected, asset_profiles, 1000)
+    asset_items, asset_diagnostics = make_asset_view(selected, asset_profiles)
     product_pools = {name: rank_risk([x for x in selected if name in x.get('priorityProducts', [])])[:TOP_CVES]
                      for name in PRIORITY_TERMS}
     unique = {x['id']: x for x in global_top}
@@ -1001,7 +1126,13 @@ def build():
     for pool in product_pools.values():
         unique.update((x['id'], x) for x in pool)
     unique.update((x['id'], x) for x in asset_items)
-    translate_descriptions(list(unique.values()))
+    STAGE_TIMES['matching_ranking'] = round(time.monotonic()-ranking_started,3)
+    with stage('translation'):
+        # Fast path translates the critical dashboard; the deep path covers all
+        # additional product records. Previously published translations survive.
+        translation_rows = (list(unique.values()) if MODE == 'deep' else
+                            list({x['id']: x for x in (global_top + legacy_top + exploited)}.values()))
+        translate_descriptions(translation_rows)
     selected = global_top
     for cid in (TARGETED_CVE_IDS if 'cveorg' in enabled_sources else []):
         if targeted_status.get(cid) == 'eligible':
@@ -1049,8 +1180,13 @@ def build():
                                          'historicalDeferred': historical_deferred,
                                          'historicalFailures': historical_failed,
                                          'historicalBudget': HISTORICAL_REQUEST_BUDGET,
-                                         'cveorgRequests': len(_CVEORG_CACHE),
-                                         'cveorgBudget': CVEORG_LOOKUP_BUDGET}}
+                                         'cveorgRequests': HTTP_STATS['cveorg_network_requests'],
+                                         'cveorgBudget': CVEORG_LOOKUP_BUDGET},
+               'performanceDiagnostics': {'mode': MODE, 'totalSeconds': round(time.monotonic()-RUN_STARTED, 3),
+                                          'stageSeconds': dict(STAGE_TIMES),
+                                          'http': dict(HTTP_STATS),
+                                          'nvdApiKeyConfigured': bool(_NVD_API_KEY),
+                                          'nvdMinimumIntervalSeconds': _NVD_INTERVAL}}
     # Never replace the last valid dataset with an empty/failed run.
     if not selected:
         raise RuntimeError('Keine gueltigen CVE-Daten; bestehende cves.json bleibt unveraendert')
@@ -1059,6 +1195,10 @@ def build():
     temp = destination.with_suffix('.json.tmp')
     temp.write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     temp.replace(destination)
+    try:
+        save_cveorg_cache()
+    except (OSError, ValueError) as exc:
+        print('CVE.org-Cache nicht gespeichert:', type(exc).__name__)
     print(f'Wrote {len(selected)} CVEs from {len(entries)} unique candidates')
 
 
