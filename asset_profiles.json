@@ -10,8 +10,8 @@
         "Microsoft Office LTSC 2024",
         "microsoft / exchange server"
       ],
-      "exposure": "internet",
-      "criticality": "high",
+      "exposure": "unknown",
+      "criticality": "unknown",
       "confirmedCves": [],
       "excludedCves": []
     },
@@ -23,8 +23,8 @@
         "vmware / esxi",
         "vmware / vsphere foundation"
       ],
-      "exposure": "internal",
-      "criticality": "critical",
+      "exposure": "unknown",
+      "criticality": "unknown",
       "confirmedCves": [],
       "excludedCves": []
     },
@@ -35,8 +35,8 @@
         "SAP NetWeaver Enterprise Portal",
         "sap / netweaver"
       ],
-      "exposure": "internet",
-      "criticality": "high",
+      "exposure": "unknown",
+      "criticality": "unknown",
       "confirmedCves": [],
       "excludedCves": []
     },
@@ -47,8 +47,8 @@
         "oracle / jdk",
         "oracle / mysql"
       ],
-      "exposure": "internal",
-      "criticality": "high",
+      "exposure": "unknown",
+      "criticality": "unknown",
       "confirmedCves": [],
       "excludedCves": []
     },
@@ -58,8 +58,8 @@
         "PHP",
         "php / php"
       ],
-      "exposure": "internet",
-      "criticality": "high",
+      "exposure": "unknown",
+      "criticality": "unknown",
       "confirmedCves": [],
       "excludedCves": []
     },
@@ -68,8 +68,19 @@
       "products": [
         "GitLab"
       ],
-      "exposure": "internet",
-      "criticality": "normal",
+      "exposure": "unknown",
+      "criticality": "unknown",
+      "confirmedCves": [],
+      "excludedCves": []
+    },
+    {
+      "name": "Synology Storage",
+      "products": [
+        "DiskStation Manager (DSM)",
+        "BeeStation OS (BSM)"
+      ],
+      "exposure": "unknown",
+      "criticality": "unknown",
       "confirmedCves": [],
       "excludedCves": []
     },
@@ -77,22 +88,20 @@
       "name": "Adobe Commerce",
       "products": [
         "Adobe Commerce",
-        "Magento Open Source",
-        "Adobe Acrobat",
-        "Adobe Cloud Suite"
+        "Magento Open Source"
       ],
-      "exposure": "internal",
-      "criticality": "normal",
+      "exposure": "unknown",
+      "criticality": "unknown",
       "confirmedCves": [],
       "excludedCves": []
     },
     {
-      "name": "Email Security",
+      "name": "Barracuda Email Security",
       "products": [
-        "SEPPMail"
+        "Barracuda Email Security Gateway (ESG)"
       ],
-      "exposure": "internet",
-      "criticality": "critical",
+      "exposure": "unknown",
+      "criticality": "unknown",
       "confirmedCves": [],
       "excludedCves": []
     },
@@ -101,213 +110,13 @@
       "products": [
         "mitel / micollab"
       ],
-      "exposure": "internal",
-      "criticality": "high",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
-      "name": "Siemens Energieautomatisierung",
-      "products": [
-        "SICAM A8000",
-        "SICAM PAS",
-        "SICAM SCC",
-        "SICAM S8000",
-        "SICAM 8",
-        "SIPROTEC 5",
-        "DIGSI 5"
-      ],
       "exposure": "unknown",
       "criticality": "unknown",
       "confirmedCves": [],
       "excludedCves": []
     },
     {
-      "name": "Siemens Industrieautomation",
-      "products": [
-        "SIMATIC S7-1500",
-        "SIMATIC S7-1200",
-        "SIMATIC S7-300",
-        "SIMATIC S7-400",
-        "SIMATIC WinCC",
-        "SIMATIC WinCC OA",
-        "TIA Portal"
-      ],
-      "exposure": "unknown",
-      "criticality": "unknown",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
-      "name": "Schneider Stromnetz Leittechnik",
-      "products": [
-        "EcoStruxure ADMS",
-        "EcoStruxure DERMS",
-        "EcoStruxure Geo SCADA Expert",
-        "EcoStruxure Power Operation",
-        "EcoStruxure Power Monitoring Expert",
-        "EcoStruxure Grid Operation"
-      ],
-      "exposure": "unknown",
-      "criticality": "unknown",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
-      "name": "Schneider Fernwirk und SPS",
-      "products": [
-        "Modicon M580",
-        "Modicon M340",
-        "Modicon M221",
-        "Easergy T300",
-        "EcoStruxure Control Expert",
-        "EcoStruxure Automation Expert"
-      ],
-      "exposure": "unknown",
-      "criticality": "unknown",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
-      "name": "Hitachi Energy Leittechnik",
-      "products": [
-        "MicroSCADA X SYS600",
-        "MicroSCADA X DMS600",
-        "MicroSCADA X SYS600C",
-        "RTU560",
-        "RTU500",
-        "SDM600"
-      ],
-      "exposure": "unknown",
-      "criticality": "unknown",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
-      "name": "ABB Schutz und Automatisierung",
-      "products": [
-        "Relion",
-        "REX615",
-        "REX640",
-        "PCM600",
-        "ABB 615 series",
-        "ABB 670 series"
-      ],
-      "exposure": "unknown",
-      "criticality": "unknown",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
-      "name": "GE Vernova Netztechnik",
-      "products": [
-        "Multilin D20MX",
-        "Multilin D400",
-        "Multilin UR",
-        "Multilin 889",
-        "PowerOn Reliance"
-      ],
-      "exposure": "unknown",
-      "criticality": "unknown",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
-      "name": "Schutztechnik SEL",
-      "products": [
-        "SEL-351",
-        "SEL-451",
-        "SEL-487E",
-        "SEL-3530",
-        "acSELerator QuickSet"
-      ],
-      "exposure": "unknown",
-      "criticality": "unknown",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
-      "name": "OT Netzwerke Cisco",
-      "products": [
-        "Cisco Catalyst IE3400",
-        "Cisco Catalyst IE3300",
-        "Cisco IE4010",
-        "Cisco IE1000",
-        "Cisco Cyber Vision"
-      ],
-      "exposure": "unknown",
-      "criticality": "unknown",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
-      "name": "OT Netzwerke Moxa",
-      "products": [
-        "Moxa EDS",
-        "Moxa MXview",
-        "Moxa NPort",
-        "Moxa OnCell"
-      ],
-      "exposure": "unknown",
-      "criticality": "unknown",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
-      "name": "OT Netzwerke Hirschmann",
-      "products": [
-        "Hirschmann RSP",
-        "Hirschmann BOBCAT",
-        "Hirschmann MACH",
-        "Hirschmann Industrial HiVision"
-      ],
-      "exposure": "unknown",
-      "criticality": "unknown",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
-      "name": "OT Netzwerke Phoenix Contact",
-      "products": [
-        "FL SWITCH",
-        "mGuard",
-        "PLCnext Control",
-        "PLCnext Engineer"
-      ],
-      "exposure": "unknown",
-      "criticality": "unknown",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
-      "name": "WAGO Steuerung und Fernwirktechnik",
-      "products": [
-        "WAGO PFC200",
-        "WAGO PFC100",
-        "WAGO eCOCKPIT",
-        "WAGO I/O System 750"
-      ],
-      "exposure": "unknown",
-      "criticality": "unknown",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
-      "name": "Rockwell Industrieautomation",
-      "products": [
-        "ControlLogix",
-        "CompactLogix",
-        "FactoryTalk View",
-        "FactoryTalk Linx",
-        "Studio 5000"
-      ],
-      "exposure": "unknown",
-      "criticality": "unknown",
-      "confirmedCves": [],
-      "excludedCves": []
-    },
-    {
-      "name": "OT Fernzugriff und Sicherheit",
+      "name": "IT Netzwerksicherheit",
       "products": [
         "FortiOS",
         "FortiGate",

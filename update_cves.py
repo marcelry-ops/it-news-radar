@@ -167,40 +167,6 @@ def discover_official_cve_ids(config, fetch=None):
             errors.append(name + ': ' + str(exc)[:100])
     return result, errors
 
-# V6.5: Direkte, fest erlaubte Advisory-Feeds. Keine frei konfigurierbaren URLs
-# und kein Zugriff auf interne Netze via cve_sources.json.
-OT_DIRECT_FEEDS = {
-    'ot_siemens': 'https://cert-portal.siemens.com/productcert/rss/advisories_industrial_products.atom',
-    'ot_cisa_ics': 'https://www.cisa.gov/cybersecurity-advisories/ics-advisories.xml',
-}
-
-def discover_ot_direct_feeds(rows, fetch=None):
-    """IDs aus offiziellen Atom/RSS-Feeds, ohne sie als valide CVEs einzustufen."""
-    fetch = fetch or get_xml
-    results = {}
-    status = {}
-    for entry in rows:
-        ident = entry['id']
-        if not entry['enabled'] or ident not in OT_DIRECT_FEEDS:
-            continue
-        name = entry['name']
-        url = OT_DIRECT_FEEDS[ident]
-        try:
-            root = ET.fromstring(fetch(url))
-            ids = set()
-            for node in list(root.findall('.//item')) + list(root.findall('.//{http://www.w3.org/2005/Atom}entry')):
-                text = ' '.join(node.itertext())
-                # Auch Link-Attribute in Atom erfassen.
-                text += ' ' + ' '.join(n.get('href', '') for n in node.iter() if n.tag.endswith('link'))
-                ids.update(x.upper() for x in ID_RE.findall(html.unescape(text)))
-            results[name] = sorted(ids)
-            status[name] = {'method': 'official_rss_atom', 'feed': url, 'discovered': len(ids), 'status': 'ok'}
-        except Exception as exc:
-            status[name] = {'method': 'official_rss_atom', 'feed': url, 'discovered': 0,
-                            'status': 'failed', 'reason': str(exc)[:120]}
-    return results, status
-
-
 def vendor_source_summary(vendor_hits, discovery_status, verified_ids, failed_ids, deferred_ids):
     """Zuordnung pro Quelle. Ein CVE kann von mehreren Quellen gemeldet werden."""
     result = {}
@@ -798,25 +764,14 @@ def build():
     # ausschliesslich ueber NVD validieren. Keine unbestaetigten Treffer anzeigen.
     vendor_hits = {}
     vendor_errors = []
-    direct_status = {}
     if 'nvd' in enabled_sources and os.getenv('CVE_VENDOR_DISCOVERY', '1') == '1':
         vendor_hits, vendor_errors = discover_official_cve_ids(
             json.loads(CONFIG_FILE.read_text(encoding='utf-8')))
-        # Additional explicitly configured OT vendor domains (including ICS
-        # advisories) are discovery-only: CVE.org validates CVE IDs afterwards.
-        # Offizielle Feeds statt Google-News-Limits für unterstützte OT-Quellen.
-        # Für diese IDs keine redundante News-Suche anstossen.
-        direct_hits, direct_status = discover_ot_direct_feeds(source_rows)
-        google_rows = [r for r in source_rows if r['id'] not in OT_DIRECT_FEEDS]
-        extra_hits, extra_errors = discover_extra_sources(google_rows)
+        # Zusätzliche konfigurierte IT-Herstellerdomains über den Suchindex.
+        extra_hits, extra_errors = discover_extra_sources(source_rows)
         for name, ids in extra_hits.items():
             vendor_hits[name] = sorted(set(vendor_hits.get(name, [])) | set(ids))
-        for name, ids in direct_hits.items():
-            vendor_hits[name] = sorted(set(vendor_hits.get(name, [])) | set(ids))
         vendor_errors.extend(extra_errors)
-        for name, info in direct_status.items():
-            if info['status'] == 'failed':
-                vendor_errors.append(name + ': Direkter Feed fehlgeschlagen: ' + info['reason'])
     # Separate missing configuration from failed lookups; neither category
     # proves that an official advisory feed itself is unavailable.
     vendor_missing = [x for x in vendor_errors if 'keine verifizierte offizielle Advisory-Domain konfiguriert' in x]
@@ -960,7 +915,7 @@ def build():
             pass
 
     prior = prior_payload()
-    # Dedicated rotation over configured IT/OT products, separate from global
+    # Dedicated rotation over configured IT products, separate from global
     # priority products; validated against structured NVD product labels.
     asset_found=[]
     asset_search_diag={'configuredProfiles':len(asset_profiles),'searchableProducts':0,
@@ -971,7 +926,7 @@ def build():
             if row['id'] in entries:merge(entries[row['id']],row)
             else:entries[row['id']]=row
         if asset_search_diag['failures']:
-            warnings.append(f'IT-/OT-Produktsuche: {asset_search_diag["failures"]} NVD-Abfragen fehlgeschlagen')
+            warnings.append(f'IT-Produktsuche: {asset_search_diag["failures"]} NVD-Abfragen fehlgeschlagen')
     # Public threat intelligence: active exploitation and exploit probability.
     # A source failure never silently turns existing records into confirmed negatives.
     kev = {}
@@ -1082,7 +1037,7 @@ def build():
                'kevBacklog':kev_stats.get('backlog',prior.get('kevBacklog',[])),
                'deltaReport':delta, 'confirmedExploitationScope':'aufgeloeste_und_geeignete_KEV_Kandidaten', 'priorityItems': product_pools, 'priorityNames': list(PRIORITY_TERMS),
                'vendorDiscovery': discovery_stats, 'vendorSourceDiagnostics': vendor_diagnostics,
-               'otSourceResults': vendor_source_summary(vendor_hits, direct_status,
+               'itSourceResults': vendor_source_summary(vendor_hits, {},
                    vendor_verified_ids, vendor_unrated_ids, vendor_deferred_ids),
                'targetedDiagnostics': targeted_status,
                 'retrievalDiagnostics': {'nvdIncremental':incremental, 'nvdPagesComplete':nvd_complete,

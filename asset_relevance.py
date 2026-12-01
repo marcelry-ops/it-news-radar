@@ -56,45 +56,11 @@ def _norm(value):
 
 # The registry is intentionally curated: fuzzy/substring matching can yield
 # incorrect affectedness for industrial controllers with similar model numbers.
-VENDOR_ALIASES = {
-    'siemens': {'siemens'},
-    'schneider electric': {'schneider electric', 'schneider'},
-    'hitachi energy': {'hitachi energy', 'hitachi', 'abb power grids'},
-    'abb': {'abb'}, 'ge vernova': {'ge vernova', 'general electric', 'ge digital', 'ge'},
-    'sel': {'sel', 'schweitzer engineering laboratories'},
-    'cisco': {'cisco'}, 'moxa': {'moxa'}, 'hirschmann': {'hirschmann', 'belden'},
-    'phoenix contact': {'phoenix contact'}, 'wago': {'wago'},
-    'rockwell automation': {'rockwell automation', 'rockwell', 'allen bradley'},
-}
-
+VENDOR_ALIASES = {}
 
 def load_product_aliases(path=None):
-    """Read curated product variants; reject unsafe/broad or ambiguous rules."""
-    path = Path(path) if path else Path(__file__).with_name('ot_product_aliases.json')
-    if not path.exists():
-        return []
-    payload = json.loads(path.read_text(encoding='utf-8'))
-    if not isinstance(payload, dict) or payload.get('version') != 1 or not isinstance(payload.get('entries'), list):
-        raise ValueError('ot_product_aliases.json: ungueltiges Format')
-    if len(payload['entries']) > 250:
-        raise ValueError('ot_product_aliases.json: zu viele Eintraege')
-    entries = []
-    seen = set()
-    for rule in payload['entries']:
-        if not isinstance(rule, dict) or set(rule) != {'vendor', 'product', 'aliases'}:
-            raise ValueError('ot_product_aliases.json: ungueltige Regel')
-        vendor, product, aliases = rule['vendor'], rule['product'], rule['aliases']
-        if (not isinstance(vendor, str) or _norm(vendor) not in VENDOR_ALIASES or
-            not isinstance(product, str) or not NAME_RE.fullmatch(product) or
-            not isinstance(aliases, list) or not 1 <= len(aliases) <= 15 or
-            any(not isinstance(a, str) or not NAME_RE.fullmatch(a) or len(_norm(a)) < 3 for a in aliases)):
-            raise ValueError('ot_product_aliases.json: Hersteller, Produkt oder Alias ungueltig')
-        key = (_norm(vendor), _norm(product))
-        if key in seen:
-            raise ValueError('ot_product_aliases.json: doppelte Produktregel')
-        seen.add(key)
-        entries.append((key[0], key[1], {_norm(a) for a in aliases} | {key[1]}))
-    return entries
+    """V6.8: OT alias configuration is retired. Conservative exact matching remains."""
+    return []
 
 
 def _split_cpe_label(value):
