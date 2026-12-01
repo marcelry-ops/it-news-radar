@@ -1,0 +1,25 @@
+name: IT News Radar - Aktualitaetskontrolle
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 * * * *'
+permissions:
+  contents: read
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: News- und CVE-Aktualitaet pruefen
+        run: python radar_health.py --strict --output radar_health_report.json
+      - name: Diagnose bereitstellen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: radar-health-report
+          path: radar_health_report.json
+          if-no-files-found: warn
