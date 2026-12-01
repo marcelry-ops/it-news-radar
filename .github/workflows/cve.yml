@@ -1,41 +1,57 @@
 name: CVE-Daten aktualisieren
+
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Laufart: fast oder deep'
+        type: choice
+        options: [fast, deep]
+        default: fast
   schedule:
-    - cron: '29 * * * *'
+    - cron: '19 */2 * * *' # alle 2 Stunden, UTC
+    - cron: '43 2 * * *'  # Vertiefungslauf, taeglich 02:43 UTC
+
 permissions:
   contents: write
+
 concurrency:
   group: cve-data-update
   cancel-in-progress: false
+
 jobs:
   update-cves:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: NVD-Cache wiederherstellen
+      - name: Laufart festlegen
+        shell: bash
+        env:
+          DISPATCH_MODE: ${{ inputs.mode }}
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "$EVENT_NAME" = 'schedule' ] && [ "$SCHEDULE" = '43 2 * * *' ]; then
+            echo 'CVE_MODE=deep' >> "$GITHUB_ENV"
+          elif [ "$EVENT_NAME" = 'workflow_dispatch' ] && [ "$DISPATCH_MODE" = 'deep' ]; then
+            echo 'CVE_MODE=deep' >> "$GITHUB_ENV"
+          else
+            echo 'CVE_MODE=fast' >> "$GITHUB_ENV"
+          fi
+          echo 'CVE_INCREMENTAL=1' >> "$GITHUB_ENV"
+      - name: Persistente CVE-Caches wiederherstellen
         uses: actions/cache/restore@v4
         with:
-          path: .radar-cache
-          key: nvd-cache-${{ github.run_id }}
+          path: |
+            .radar-cache
+            ~/.local/share/argos-translate/packages
+          key: v7-cve-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            nvd-cache-
-      - name: Inkrementelle NVD-Abfrage konfigurieren
-        shell: bash
-        run: |
-          # Montag (UTC): Vollabgleich zur regelmaessigen Konsistenzkontrolle.
-          # An allen anderen Tagen wird ein gueltiger Snapshot inkrementell erneuert.
-          if [ "$(date -u +%u)" = "1" ]; then
-            echo 'CVE_INCREMENTAL=0' >> "$GITHUB_ENV"
-            echo 'NVD-Modus: Vollabgleich (Montag UTC)'
-          else
-            echo 'CVE_INCREMENTAL=1' >> "$GITHUB_ENV"
-            echo 'NVD-Modus: inkrementell, sofern Snapshot gueltig'
-          fi
+            v7-cve-${{ github.ref_name }}-
       - name: Offline-Uebersetzung vorbereiten (Englisch nach Deutsch)
         run: |
           python -m pip install --disable-pip-version-check argostranslate==1.9.6
@@ -50,29 +66,25 @@ jobs:
                   raise RuntimeError('Kein Englisch-Deutsch-Modell verfuegbar')
               package.install_from_path(matches[0].download())
           PYMODEL
-      - name: CVE- und EUVD-Daten aktualisieren
+      - name: CVEs ermitteln und priorisieren
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: python update_cves.py
-      - name: Vorhandene NVD-/Historien-Snapshots pruefen
-        id: nvd_snapshot
-        shell: bash
-        run: |
-          if [ -s .radar-cache/nvd-snapshot.json ] || [ -s .radar-cache/historical-nvd.json ]; then
-            echo 'exists=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'exists=false' >> "$GITHUB_OUTPUT"
-          fi
-      - name: NVD-Cache speichern
-        if: success() && steps.nvd_snapshot.outputs.exists == 'true'
+      - name: CVE-Caches sichern
+        if: success()
         uses: actions/cache/save@v4
         with:
-          path: .radar-cache
-          key: nvd-cache-${{ github.run_id }}
+          path: |
+            .radar-cache
+            ~/.local/share/argos-translate/packages
+          key: v7-cve-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: CVE-Daten veroeffentlichen
+        shell: bash
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add cves.json
           if ! git diff --cached --quiet; then
-            git commit -m 'CVE-Daten aktualisieren'
+            git commit -m "CVE-Daten aktualisieren (${CVE_MODE})"
             git push
           fi
