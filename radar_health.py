@@ -35,6 +35,18 @@ def check(news,cv, *, diag=None, now=None):
     checks.append({'check':'nvd_last_publication','ok':bool(nvd) if nvd is not None else None})
     checks.append({'check':'nvd_catchup','ok':not cv.get('nvdCatchupPending',False),
                    'note':'Offene NVD-Zeitfenster' if cv.get('nvdCatchupPending') else 'Keine bekannte offene Zeitsynchronisation'})
+    cyber_path=Path('cyber_incidents_diagnostics.json')
+    if cyber_path.is_file():
+        try:
+            cyber=json.loads(cyber_path.read_text(encoding='utf-8'))
+            age('cyber_incidents',cyber.get('updatedAt'),6.5)
+            failed=cyber.get('sourcesFailed') or []
+            checks.append({'check':'cyber_sources','ok':None,'failedSources':failed[:30],
+                           'note':'Quellenausfaelle sind Warnungen; mindestens eine erfolgreiche Quelle ist fuer die Publikation erforderlich'})
+        except (OSError,ValueError,TypeError):
+            checks.append({'check':'cyber_incidents','ok':False,'note':'Cyber-Diagnose ist unlesbar'})
+    else:
+        checks.append({'check':'cyber_incidents','ok':None,'note':'Noch kein Cybervorfall-Lauf; nach Installation manuell starten'})
     kev=cv.get('kevStats') or {}
     checks.append({'check':'kev_backlog','ok':None,'deferred':kev.get('deferred'),
                    'note':'Rueckstand sichtbar; kein harter Fehler, solange Nachholprozess aktiv ist'})
