@@ -1,0 +1,50 @@
+name: IT News Radar - Cybervorfaelle aktualisieren
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '47 */2 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cyber-incidents-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Cybervorfaelle erfassen und konsolidieren
+        run: python update_cyber_incidents.py
+      - name: JSON-Struktur pruefen
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for name in ('cyber_incidents.json','cyber_incidents_archive.json','cyber_incidents_diagnostics.json'):
+              obj=json.loads(Path(name).read_text(encoding='utf-8'))
+              if not isinstance(obj,dict) or not isinstance(obj.get('updatedAt'),str):raise SystemExit('Ungueltige Datei '+name)
+              print(name, 'OK')
+          PY
+      - name: Ergebnisse speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cyber_incidents.json cyber_incidents_archive.json cyber_incidents_diagnostics.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Automatische Cybervorfall-Aktualisierung"
+            for attempt in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push && break
+              if [ "$attempt" -eq 3 ]; then exit 1; fi
+              sleep $((attempt * 3))
+            done
+          fi
