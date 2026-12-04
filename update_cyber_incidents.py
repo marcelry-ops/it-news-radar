@@ -31,6 +31,7 @@ FEEDS = [
  ('IT Reseller', 'https://www.itreseller.ch/rss/news.xml'),
  ('BleepingComputer', 'https://www.bleepingcomputer.com/feed/'),
  ('The Record', 'https://therecord.media/feed/'),
+ ('The Register / Security', 'https://www.theregister.com/security/headlines.atom'),
  ('heise Security', 'https://www.heise.de/security/rss/news-atom.xml'),
  ('Google News / Schweiz Angriffe', google('Schweiz (Cyberangriff OR Ransomware OR Datenabfluss OR Hackerangriff OR Daten gestohlen OR DDoS)')),
  ('Google News / Schweiz Institutionen', google('(site:swisscybersecurity.net OR site:inside-it.ch OR site:netzwoche.ch OR site:swissinfo.ch) (Cyberangriff OR Datenleck OR Ransomware OR gehackt)')),
@@ -42,7 +43,7 @@ FEEDS = [
 
 ATTACK = [
  ('Ransomware / Verschlüsselung', r'\b(ransomware|erpressungstrojaner|verschlüssel(?:t|ung|ten)|encrypted (?:files|systems)|encrypting systems)\b'),
- ('Datenabfluss / Datendiebstahl', r'\b(datenabfluss|datendiebstahl|datenleck|datenpanne|daten gestohlen|daten entwendet|daten erbeutet|(?:erbeuten|erbeutet|entwenden|entwendet) (?:kunden|personen|unternehmens)?daten|(?:stehlen|stiehlt|steal|stole) (?:kunden|personen|unternehmens)?daten|data breach|data leak|data theft|stolen data|data stolen|exfiltrat\w*|leaked (?:data|records)|stole (?:data|files|records))\b'),
+ ('Datenabfluss / Datendiebstahl', r'\b(datenklau|datenraub|datenabfluss|datendiebstahl|datenleck|datenpanne|daten gestohlen|daten entwendet|daten erbeutet|(?:erbeuten|erbeutet|entwenden|entwendet) (?:kunden|personen|unternehmens)?daten|(?:stehlen|stiehlt|steal|stole) (?:kunden|personen|unternehmens)?daten|data breach|data leak|data theft|stolen data|data stolen|exfiltrat\w*|leaked (?:data|records)|stole (?:data|files|records))\b'),
  ('DDoS', r'\b(ddos|denial.of.service|überlastungsangriff)\b'),
  ('Phishing / Kontoübernahme', r'\b(phishing|konto(?:übernahme|uebernahme)|account takeover|compromised accounts|credentials stolen|zugangsdaten gestohlen)\b'),
  ('Lieferkettenangriff', r'\b(supply.chain.attack|lieferkettenangriff|dienstleister angegriffen|softwarelieferkette)\b'),
@@ -50,13 +51,27 @@ ATTACK = [
  ('Systemeinbruch / Hackerangriff', r'\b(cyberangriff|cyberattack|hackerangriff|hacker attack|hacked|gehackt|greifen.{0,75}? an|attackier(?:en|t)|angreifer dringen|hackers breach|intrusion|kompromittiert|kompromittierung|breached|eingedrungen|systems compromised|systems hacked)\b'),
 ]
 ATTACK = [(name, re.compile(p, re.I)) for name,p in ATTACK]
-ACTION = re.compile(r'\b(angriff|angriffe|cyberangriff|cyberattack|attack|attacks|attackieren|attackiert|greifen|hacker|hackers|gehackt|hacked|breach|breached|kompromittiert|compromised|dringen|drangen|eingedrungen|erbeuten|erbeutet|entwendet|gestohlen|stehlen|stiehlt|stole|stolen|leak|geleakt|abfluss|phishing|ddos|ransomware|infected|verschlüsselt|encrypted|abgewehrt|blocked|vereitelt|sabotage|exfiltrat\w*|cybervorfall|cyberincident)\b', re.I)
+ACTION = re.compile(r'\b(angriff|angriffe|cyberangriff|cyberattack|attack|attacks|attackieren|attackiert|greifen|hacker|hackers|gehackt|hacked|breach|breached|kompromittiert|compromised|dringen|drangen|eingedrungen|erbeuten|erbeutet|entwendet|datenklau|datenraub|gestohlen|stehlen|stiehlt|stole|stolen|leak|geleakt|abfluss|phishing|ddos|ransomware|infected|verschlüsselt|encrypted|abgewehrt|blocked|vereitelt|sabotage|exfiltrat\w*|cybervorfall|cyberincident)\b', re.I)
 GENERAL = re.compile(r'\b(wie sie|tipps|ratgeber|so schützen|so schuetzen|schutz vor|studie|statistik|prognose|jahresbericht|lagebericht|marktbericht|trends?|workshop|konferenz|umfrage|threat landscape|cyber brief|patch|schwachstelle|vulnerabilit|cve-\d|critical flaw|zero.day)\b', re.I)
 CONFIRMED = re.compile(r'\b(bestätigt|bestaetigt|confirmed|räumt ein|raeumt ein|teilte mit|according to (?:the )?(?:company|agency)|mitteilte)\b', re.I)
 CLAIM = re.compile(r'\b(behauptet|behaupten|claims?|allegedly|mutmasslich|vermeintlich|angeblich|unbestätigt|unconfirmed)\b', re.I)
-SUCCESS = re.compile(r'\b(erbeutet|entwendet|gestohlen|stehlen|stiehlt|stole|stolen|exfiltrat\w*|datenabfluss|data (?:was )?stolen|data theft|data breach|compromised|kompromittiert|gehackt|hacked|verschlüsselt|encrypted|drangen ein|eingedrungen)\b', re.I)
+SUCCESS = re.compile(r'\b(erbeutet|entwendet|gestohlen|stehlen|stiehlt|stole|stolen|exfiltrat\w*|datenklau|datenraub|datenabfluss|data (?:was )?stolen|data theft|data breach|compromised|kompromittiert|gehackt|hacked|verschlüsselt|encrypted|drangen ein|eingedrungen)\b', re.I)
 DEFENDED = re.compile(r'\b(abgewehrt|vereitelt|erfolglos|blockiert|verhindert|gestoppt|foiled|blocked|thwarted|prevented|unsuccessful|repelled|no (?:data )?breach)\b', re.I)
 # Explicit geographic evidence only; the publisher's country does not determine incident location.
+# Tiny reviewed victim dictionary: identifies the named victim, never the attackers or publisher.
+# Do not treat these company names as evidence that a specific system was compromised.
+KNOWN_VICTIMS = [
+ (re.compile(r'\b(?:nvidia|nvidia corporation)\b', re.I), 'Welt'),
+]
+
+def incident_region(title):
+    if CH.search(title): return 'Schweiz'
+    if EU.search(title): return 'Europa'
+    if OTHER.search(title): return 'Welt'
+    for pattern, region in KNOWN_VICTIMS:
+        if pattern.search(title): return region
+    return 'Unbekannt'
+
 CH = re.compile(r'\b(schweiz|schweizer(?:isch\w*)?|switzerland|swiss|zürich|zuerich|zurich|bern|basel|genf|geneva|lausanne|luzern|zug|st\. ?gallen|aargau|kanton(?:s)?|bundesverwaltung)\b', re.I)
 EU = re.compile(r'\b(deutschland|germany|deutsch(?:e|en|er)?|österreich|oesterreich|austria|frankreich|france|italien|italy|spanien|spain|niederlande|netherlands|belgien|belgium|polen|poland|schweden|sweden|norwegen|norway|dänemark|denmark|uk|britain|british|vereinigtes königreich|united kingdom|england|irland|ireland|finnland|finland|portugal|tschechien|czech|rumänien|romania|europ(?:a|e|ean)|eu |eu-)\b', re.I)
 OTHER = re.compile(r'\b(usa|u\.s\.|united states|amerikanisch\w*|kanada|canada|japan|china|chinese|indien|india|australien|australia|brasilien|brazil|südkorea|south korea|israel|russland|russia)\b', re.I)
@@ -127,16 +142,15 @@ def classify(item):
     # No alert-only or generic reporting with no concrete action.
     if GENERAL.search(title) and not re.search(r'\b(angegriffen|gehackt|hacked|breached|bestätigt|bestaetigt|erbeutet|gestohlen|stolen|abgewehrt)\b',title,re.I):return None
     # Geographic classification from title is safest; summary may name attackers outside victim location.
-    if CH.search(title):region='Schweiz'
-    elif EU.search(title):region='Europa'
-    elif OTHER.search(title):region='Welt'
-    else:region='Unbekannt'
+    region=incident_region(title)
     # Do not claim successful exploitation merely from a generic breach/attack headline.
     succeeded=bool(SUCCESS.search(text))
     defended=bool(DEFENDED.search(text))
-    if succeeded and defended: outcome='Teilweise erfolgreich / gemischt'
+    # Allegations about theft/encryption are not established successes.
+    if CLAIM.search(title): outcome='Unbekannt'
+    elif succeeded and defended: outcome='Teilweise erfolgreich / gemischt'
     elif defended: outcome='Abgewehrt'
-    elif succeeded and re.search(r'\b(gestohlen|stehlen|stiehlt|stolen|erbeutet|entwendet|exfiltrat\w*|datenabfluss|data stolen|verschlüsselt|encrypted|drangen ein|eingedrungen|gehackt|hacked|kompromittiert)\b',title,re.I):outcome='Erfolgreich gemeldet'
+    elif succeeded and re.search(r'\b(gestohlen|stehlen|stiehlt|stolen|erbeutet|entwendet|exfiltrat\w*|datenklau|datenraub|datenabfluss|data stolen|verschlüsselt|encrypted|drangen ein|eingedrungen|gehackt|hacked|kompromittiert)\b',title,re.I):outcome='Erfolgreich gemeldet'
     else:outcome='Unbekannt'
     if CLAIM.search(text): evidence='Unbestätigte Behauptung'
     elif CONFIRMED.search(text): evidence='Als bestätigt berichtet'
@@ -204,7 +218,7 @@ def publish(records, failures, source_counts, *, output=Path('.')):
     diagnostics={'updatedAt':NOW.isoformat(),'sourcesConfigured':len(FEEDS),
        'sourcesFailed':failures,'sourcesSuccessful':len(FEEDS)-len(failures),
        'sourceCounts':source_counts,'incidentCount':len(current),'archivedCount':len(history),
-       'classificationNote':'Heuristische Kategorisierung; Erfolg und Betroffenheit sind nicht unabhängig verifiziert. Region nur bei explizitem Hinweis im Titel.',
+       'classificationNote':'Heuristische Kategorisierung; Erfolg und Betroffenheit sind nicht unabhängig verifiziert. Region aus Titel oder eng begrenzter, geprüfter Opfer-Zuordnung.',
        'coverageNote':'Google News ist ein ergänzender Discovery-Kanal. Keine Vollständigkeitsgarantie.'}
     for name,obj in [('cyber_incidents.json',summary),('cyber_incidents_archive.json',archival),('cyber_incidents_diagnostics.json',diagnostics)]:
         (output/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
