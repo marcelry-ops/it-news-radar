@@ -43,7 +43,7 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          for filename in ('news.json', 'news_diagnostics.json', 'news_archive.json'):
+          for filename in ('news.json', 'news_diagnostics.json', 'news_archive.json', 'news_feed_health.json'):
               path = Path(filename)
               if not path.is_file():
                   raise SystemExit(f'Fehlende Datei: {filename}')
@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add news.json news_diagnostics.json news_archive.json
+          git add news.json news_diagnostics.json news_archive.json news_feed_health.json
           if ! git diff --cached --quiet; then
             git commit -m "Automatische News-Aktualisierung"
             for attempt in 1 2 3; do
