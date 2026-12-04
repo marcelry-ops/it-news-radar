@@ -673,14 +673,54 @@ def build_diagnostics(raw_items, chosen, failures):
          'note': 'Nur aus RSS/Atom erfolgreich extrahierte Artikel; nicht alle Artikel der Verlagswebseiten.'}
 
 
+def feed_key(feed):
+ # Distinguishes repeated searches bearing the same visible publisher name.
+ return hashlib.sha256(feed[1].encode('utf-8')).hexdigest()[:20]
+
+
+def update_feed_history(feeds, failed_records, now=None, history_path='news_feed_health.json'):
+ """Track consecutive failures across committed News runs, per feed URL."""
+ now = now or NOW
+ path = Path(history_path)
+ try:
+  previous = json.loads(path.read_text(encoding='utf-8'))
+  if not isinstance(previous, dict): previous = {}
+ except (OSError, ValueError, TypeError):
+  previous = {}
+ previous_entries = previous.get('feeds', {})
+ if not isinstance(previous_entries, dict): previous_entries = {}
+ failed = {row['key']: row for row in failed_records}
+ updated = {}
+ for feed in feeds:
+  key = feed_key(feed)
+  old = previous_entries.get(key, {})
+  if not isinstance(old, dict): old = {}
+  old_count = old.get('consecutiveFailures', 0)
+  if not isinstance(old_count, int) or old_count < 0: old_count = 0
+  problem = failed.get(key)
+  count = min(old_count + 1, 9999) if problem else 0
+  updated[key] = {
+   'source': feed[0], 'consecutiveFailures': count,
+   'lastSuccessAt': old.get('lastSuccessAt') if problem else now.isoformat(),
+   'lastFailureAt': now.isoformat() if problem else old.get('lastFailureAt'),
+   'lastError': problem['error'] if problem else None,
+  }
+ payload = {'updatedAt': now.isoformat(), 'totalSources': len(updated),
+            'failedSources': sum(row['consecutiveFailures'] > 0 for row in updated.values()),
+            'feeds': updated}
+ path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+ return payload
+
+
 def main():
- results = []; failures = []
+ results = []; failures = []; failed_records = []
  with ThreadPoolExecutor(max_workers=6) as executor:
   futures = [executor.submit(extract, f) for f in FEEDS]
   for feed, future in zip(FEEDS, futures):
    try: results.extend(future.result())
    except Exception as exc:
-    failures.append(feed[0]); print('Feed failed:', feed[0], str(exc)[:150])
+    failures.append(feed[0]); failed_records.append({'key': feed_key(feed), 'source': feed[0], 'error': f'{type(exc).__name__}: {exc}'[:300]}); print('Feed failed:', feed[0], str(exc)[:150])
+ feed_health = update_feed_history(FEEDS, failed_records)
  chosen, counts = select(results)
  # Archive previously published headlines as well as this run's discoveries.
  # A new deployment should not lose articles already published in news.json.
@@ -695,6 +735,8 @@ def main():
  diagnostics=build_diagnostics(results, chosen, failures)
  diagnostics['archiveCount']=archive_count
  diagnostics['archiveFile']='news_archive.json'
+ diagnostics['feedHealth'] = {'totalSources':feed_health['totalSources'], 'failedSources':feed_health['failedSources'], 'consecutiveFailureThreshold':3, 'repeatedFailures':[{'source':row['source'],'consecutiveFailures':row['consecutiveFailures'],'lastError':row['lastError']} for row in feed_health['feeds'].values() if row['consecutiveFailures'] >= 3]}
+ diagnostics['feedFailureDetails'] = failed_records
  Path('news_diagnostics.json').write_text(json.dumps(diagnostics, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
  if not chosen and Path('news.json').exists():
   print('No suitable articles; retaining previous dataset'); return

@@ -30,7 +30,37 @@ def check(news,cv, *, diag=None, now=None):
     else:
         checks.append({'check':'deep','ok':None,'note':'Kein Deep-Zeitstempel in bisherigen Daten; nach erstem Deep-Lauf prüfen'})
     feeds=((diag or {}).get('feedFailures') or [])
-    checks.append({'check':'feeds','ok':not bool(feeds), 'failedSources':feeds[:30]})
+    # For the transition from V7.3, individual feed failures are warnings.
+    # Hard fail only after three consecutive failures of the same configured URL.
+    feed_health=(diag or {}).get('feedHealth') or {}
+    persistent=Path('news_feed_health.json')
+    try:
+        historical=json.loads(persistent.read_text(encoding='utf-8')) if persistent.is_file() else {}
+    except (ValueError, OSError, TypeError):
+        historical={}
+    entries=historical.get('feeds', {}) if isinstance(historical,dict) else {}
+    if not isinstance(entries,dict): entries={}
+    overdue=[{'source':v.get('source','Unbekannt'),
+              'consecutiveFailures':v.get('consecutiveFailures',0),
+              'lastError':v.get('lastError')}
+             for v in entries.values() if isinstance(v,dict) and
+             isinstance(v.get('consecutiveFailures'),int) and v['consecutiveFailures']>=3]
+    # An empty or wholly failed retrieval is serious even before three runs.
+    total=feed_health.get('totalSources')
+    failed_count=feed_health.get('failedSources')
+    if not isinstance(total,int) or not isinstance(failed_count,int):
+        total=historical.get('totalSources') if isinstance(historical,dict) else None
+        failed_count=historical.get('failedSources') if isinstance(historical,dict) else None
+    all_failed=(isinstance(total,int) and total>0 and failed_count==total)
+    hard_failure=bool(overdue) or all_failed
+    checks.append({'check':'feeds','ok':False if hard_failure else (True if not feeds else None),
+                   'failedSources':feeds[:30],
+                   'repeatedFailures':overdue[:30],
+                   'failedCount':failed_count,
+                   'totalSources':total,
+                   'note':('Mindestens eine Quelle seit 3 News-Laeufen ausgefallen oder alle Quellen fehlgeschlagen' if hard_failure
+                           else 'Einzelne Feedausfaelle sind Warnungen; ab 3 aufeinanderfolgenden News-Laeufen Fehler' if feeds
+                           else 'Keine bekannten Feedausfaelle')})
     nvd=cv.get('nvdCacheComplete')
     checks.append({'check':'nvd_last_publication','ok':bool(nvd) if nvd is not None else None})
     checks.append({'check':'nvd_catchup','ok':not cv.get('nvdCatchupPending',False),
