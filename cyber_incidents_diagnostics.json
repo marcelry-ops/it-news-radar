@@ -1,0 +1,30 @@
+{
+  "updatedAt": "2026-12-04T07:48:19.109271+00:00",
+  "sourcesConfigured": 11,
+  "sourcesFailed": [
+    {
+      "source": "Google News / CERT-EU",
+      "error": "No RSS/Atom entries"
+    },
+    {
+      "source": "Google News / International",
+      "error": "No RSS/Atom entries"
+    }
+  ],
+  "sourcesSuccessful": 9,
+  "sourceCounts": {
+    "BleepingComputer": 15,
+    "The Record": 5,
+    "Inside IT": 20,
+    "Google News / BACS": 2,
+    "Google News / Schweiz Angriffe": 22,
+    "Google News / Schweiz Institutionen": 88,
+    "Google News / Europa": 24,
+    "heise Security": 20,
+    "IT Reseller": 25
+  },
+  "incidentCount": 42,
+  "archivedCount": 42,
+  "classificationNote": "Heuristische Kategorisierung; Erfolg und Betroffenheit sind nicht unabhängig verifiziert. Region nur bei explizitem Hinweis im Titel.",
+  "coverageNote": "Google News ist ein ergänzender Discovery-Kanal. Keine Vollständigkeitsgarantie."
+}
