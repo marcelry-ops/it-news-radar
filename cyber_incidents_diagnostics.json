@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T02:01:55.887620+00:00",
+  "updatedAt": "2026-12-08T03:41:09.070808+00:00",
   "sourcesConfigured": 12,
   "sourcesFailed": [
     {
@@ -8,21 +8,21 @@
     },
     {
       "source": "Google News / CERT-EU",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "source": "Google News / Europa",
-      "error": "HTTP Error 429: Too Many Requests"
+      "error": "No RSS/Atom entries"
     },
     {
       "source": "Google News / International",
+      "error": "No RSS/Atom entries"
+    },
+    {
+      "source": "Google News / Europa",
       "error": "HTTP Error 429: Too Many Requests"
     }
   ],
   "sourcesSuccessful": 8,
   "sourceCounts": {
-    "Inside IT": 20,
     "BleepingComputer": 15,
+    "Inside IT": 20,
     "The Record": 5,
     "Google News / BACS": 3,
     "The Register / Security": 50,
