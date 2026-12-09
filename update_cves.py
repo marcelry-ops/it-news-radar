@@ -56,13 +56,21 @@ HISTORICAL_REQUEST_BUDGET = max(0, min(int(os.getenv("CVE_HISTORICAL_REQUEST_BUD
 CVEORG_LOOKUP_BUDGET = max(0, min(int(os.getenv("CVEORG_LOOKUP_BUDGET", "180" if MODE == 'deep' else '35')), 300))
 VENDOR_DISCOVERY_LIMIT = max(0, min(int(os.getenv("CVE_VENDOR_DISCOVERY_LIMIT", "110" if MODE == 'deep' else '0')), 300))
 # Explicit diagnostic lookups: independently of vendor search pagination.
-TARGETED_CVE_IDS = tuple(x.strip().upper() for x in os.getenv('CVE_TARGETED_IDS', 'CVE-2026-44756,CVE-2026-58240,CVE-2026-19707').split(',') if re.fullmatch(r'CVE-\d{4}-\d{4,}', x.strip(), re.I))
+TARGETED_CVE_IDS = tuple(x.strip().upper() for x in os.getenv('CVE_TARGETED_IDS', '').split(',') if re.fullmatch(r'CVE-\d{4}-\d{4,}', x.strip(), re.I))
 # Gemeinsame Konfiguration fuer Frontend und Datenerzeugung.
 CONFIG_FILE = Path(__file__).with_name('priority_products.json')
 # Single user-maintained product registry. Query budget is bounded and rotates per run.
 ASSET_FILE = Path(__file__).with_name('asset_profiles.json')
 ASSET_NVD_QUERY_BUDGET = max(0, min(int(os.getenv('CVE_ASSET_NVD_BUDGET', '12' if MODE == 'deep' else '0')), 30))
 ASSET_NVD_RESULTS_PER_QUERY = 100
+# Source-independent catch-up for CVEs first published after the modification
+# watermark. NVD's published-date index is checked separately from lastMod.
+PUBLICATION_SWEEP_DAYS = max(1, min(int(os.getenv('CVE_PUBLICATION_SWEEP_DAYS',
+                                     '5' if MODE == 'deep' else '2')), 14))
+PUBLICATION_SWEEP_PAGES = max(0, min(int(os.getenv('CVE_PUBLICATION_SWEEP_PAGES',
+                                      '4' if MODE == 'deep' else '1')), 12))
+PUBLICATION_CNA_BUDGET = max(0, min(int(os.getenv('CVE_PUBLICATION_CNA_BUDGET',
+                                       '12' if MODE == 'deep' else '3')), 35))
 
 
 def valid_advisory_domain(domain):
@@ -184,6 +192,34 @@ def discover_official_cve_ids(config, fetch=None):
         except Exception as exc:
             errors.append(name + ': ' + str(exc)[:100])
     return result, errors
+
+def discover_recent_public_cve_ids(fetch=None, now=None):
+    """Candidate IDs from broad recent reporting, never authoritative CVE facts.
+
+    The official CVE.org record is still required before adding a result.
+    No vendor name, CVE ID or external URL is hardcoded in the query.
+    """
+    fetch = fetch or get_xml
+    now = now or dt.datetime.now(UTC)
+    queries = ('CVE critical CVSS 9 vulnerability when:3d',
+               'CVE security advisory patch day when:3d')
+    recent = []
+    errors = []
+    for query in queries:
+        url = 'https://news.google.com/rss/search?' + urllib.parse.urlencode(
+            {'q': query, 'hl': 'en', 'gl': 'US', 'ceid': 'US:en'})
+        try:
+            root = ET.fromstring(fetch(url))
+            for node in root.findall('.//item'):
+                text = ' '.join(node.findtext(k, '') for k in ('title', 'description'))
+                for cid in ID_RE.findall(html.unescape(text)):
+                    cid = cid.upper()
+                    if cid not in recent:
+                        recent.append(cid)
+        except Exception as exc:
+            errors.append(type(exc).__name__ + ': ' + str(exc)[:100])
+    return recent, errors
+
 
 def vendor_source_summary(vendor_hits, discovery_status, verified_ids, failed_ids, deferred_ids):
     """Zuordnung pro Quelle. Ein CVE kann von mehreren Quellen gemeldet werden."""
@@ -795,6 +831,83 @@ def discover_asset_cves(profiles, previous=None, *, fetch=None, budget=None):
     return list(found.values()),state
 
 
+def reconcile_recent_publications(entries, now, fetch=None, cna_lookup=None):
+    """Bounded NVD publication-date sweep, distinct from modified watermark.
+
+    A complete page sweep is needed before calling its coverage complete.
+    Missing CNA metrics do not cause a published CVE to be discarded.
+    """
+    fetch = fetch or get_json
+    cna_lookup = cna_lookup or safe_cveorg_lookup
+    result = {'days': PUBLICATION_SWEEP_DAYS, 'pageBudget': PUBLICATION_SWEEP_PAGES,
+              'pages': 0, 'seen': 0, 'added': 0, 'updated': 0,
+              'cnaLookups': 0, 'cnaEnhanced': 0, 'cnaFailures': 0,
+              'remainingPages': 0, 'complete': False, 'error': None}
+    if PUBLICATION_SWEEP_PAGES == 0:
+        result['error'] = 'disabled_by_configuration'
+        return result
+    begin = now - dt.timedelta(days=PUBLICATION_SWEEP_DAYS)
+    query = {'pubStartDate': begin.strftime('%Y-%m-%dT%H:%M:%S.000'),
+             'pubEndDate': now.strftime('%Y-%m-%dT%H:%M:%S.000'),
+             'resultsPerPage': PAGE_SIZE}
+    unscored = []
+    try:
+        for page_no in range(PUBLICATION_SWEEP_PAGES):
+            payload = fetch(NVD + '?' + urllib.parse.urlencode({**query, 'startIndex': page_no * PAGE_SIZE}))
+            total = int(payload.get('totalResults', 0))
+            rows = payload.get('vulnerabilities', [])
+            result['pages'] += 1
+            for rec in rows:
+                cve = rec.get('cve') or {}
+                cid = cve.get('id')
+                if not cid or not ID_RE.fullmatch(cid):
+                    continue
+                if cve.get('vulnStatus') == 'Rejected':
+                    entries.pop(cid, None)
+                    continue
+                row = nvd_item(cve)
+                result['seen'] += 1
+                if cid in entries:
+                    merge(entries[cid], row)
+                    result['updated'] += 1
+                else:
+                    entries[cid] = row
+                    result['added'] += 1
+                if entries[cid].get('score') is None:
+                    unscored.append(entries[cid])
+            if (page_no * PAGE_SIZE + len(rows)) >= total:
+                result['complete'] = True
+                break
+            if not rows:
+                break
+        if not result['complete']:
+            result['remainingPages'] = max(0, (total + PAGE_SIZE - 1) // PAGE_SIZE - result['pages'])
+        # Product hints may be present only in the description while CPEs are
+        # still missing. Use configured patterns solely for lookup priority;
+        # never treat this hint as verified affected-product metadata.
+        def cna_priority(row):
+            if priority_products(row):
+                return True
+            text = ' '.join(str(row.get(k) or '') for k in ('title', 'description'))
+            return any(re.search(pattern, text, re.I)
+                       for patterns in PRIORITY_TERMS.values() for pattern in patterns)
+        unscored.sort(key=lambda row: (cna_priority(row), row.get('published') or ''), reverse=True)
+        for row in unscored[:PUBLICATION_CNA_BUDGET]:
+            try:
+                official = cna_lookup(row['id'])
+                result['cnaLookups'] += 1
+                if official:
+                    merge(row, official)
+                    result['cnaEnhanced'] += 1
+            except Exception as exc:
+                result['cnaFailures'] += 1
+                if result['error'] is None:
+                    result['error'] = 'CNA lookup: ' + type(exc).__name__
+    except Exception as exc:
+        result['error'] = 'NVD publication sweep: ' + type(exc).__name__ + ': ' + str(exc)[:100]
+    return result
+
+
 def build():
     load_cveorg_cache()
     prior = prior_payload()
@@ -896,6 +1009,21 @@ def build():
         except Exception as exc:
             warnings.append(label + ' nicht erreichbar: ' + str(exc)[:120])
 
+    # A second publication-date query catches newly published records missed by
+    # incremental lastMod windows or a stale/partial snapshot. The global top-50
+    # ranking and the persistent archive consume these same entries.
+    publication_sweep = {'error': 'nvd_disabled', 'complete': False}
+    if 'nvd' in enabled_sources:
+        with stage('publication_reconciliation'):
+            publication_sweep = reconcile_recent_publications(
+                entries, now, cna_lookup=(safe_cveorg_lookup if 'cveorg' in enabled_sources
+                                           else lambda cid: None))
+        if publication_sweep.get('error'):
+            warnings.append('NVD-Veroeffentlichungsabgleich: ' + publication_sweep['error'][:100])
+        if publication_sweep.get('remainingPages'):
+            warnings.append('NVD-Veroeffentlichungsabgleich unvollstaendig: ' +
+                            str(publication_sweep['remainingPages']) + ' Seiten ausstehend')
+
     # Explicit official lookups for historically missed high-impact vendor CVEs.
     # Validate the CVE ID and published state, then accept CNA CVSS >= 9.
     targeted_status = {}
@@ -929,6 +1057,17 @@ def build():
         for name, ids in extra_hits.items():
             vendor_hits[name] = sorted(set(vendor_hits.get(name, [])) | set(ids))
         vendor_errors.extend(extra_errors)
+    # Cross-vendor discovery compensates for missing advisory-domain settings.
+    # Reporting is merely an ID hint; CVE.org must validate every new row.
+    generic_ids, generic_errors = ([], [])
+    if MODE == 'deep' and 'cveorg' in enabled_sources and os.getenv('CVE_GENERIC_DISCOVERY', '1') == '1':
+        generic_ids, generic_errors = discover_recent_public_cve_ids(now=now)
+        vendor_hits['Breite CVE-Nachrecherche'] = generic_ids
+        if generic_errors:
+            warnings.append('Breite CVE-Nachrecherche: ' + str(len(generic_errors)) + ' Suchabfragen fehlgeschlagen')
+    generic_discovery_diag = {'found': len(generic_ids), 'queryErrors': generic_errors,
+        'method': 'recent_news_index_candidate_ids_verified_via_cveorg',
+        'note': 'Suchindex-Treffer sind keine bestaetigten Schwachstellen.'}
     # Separate missing configuration from failed lookups; neither category
     # proves that an official advisory feed itself is unavailable.
     vendor_missing = [x for x in vendor_errors if 'keine verifizierte offizielle Advisory-Domain konfiguriert' in x]
@@ -951,8 +1090,8 @@ def build():
         warnings.append(f'Herstellerrecherche: {len(vendor_failed_sources)} Quellenabfragen fehlgeschlagen')
     # Prefer known CVEs and recent vendor discoveries. Never silently discard the
     # rest: diagnostics report how many candidates were deferred by the budget.
-    discovered_ids = list(dict.fromkeys(cid for ids in vendor_hits.values() for cid in ids))
-    discovered_ids = sorted(discovered_ids, reverse=True)
+    discovered_ids = list(dict.fromkeys(generic_ids +
+        sorted({cid for ids in vendor_hits.values() for cid in ids}, reverse=True)))
     discovery_stats = {'discovered': len(discovered_ids), 'verified': 0,
                        'notFoundOrUnrated': 0, 'deferred': 0,
                        'byProduct': {k: len(v) for k, v in vendor_hits.items()}}
@@ -1212,9 +1351,11 @@ def build():
                'kevBacklog':kev_stats.get('backlog',prior.get('kevBacklog',[])),
                'deltaReport':delta, 'confirmedExploitationScope':'aufgeloeste_und_geeignete_KEV_Kandidaten', 'priorityItems': product_pools, 'priorityNames': list(PRIORITY_TERMS),
                'vendorDiscovery': discovery_stats, 'vendorSourceDiagnostics': vendor_diagnostics,
+               'genericDiscovery': generic_discovery_diag,
                'itSourceResults': vendor_source_summary(vendor_hits, {},
                    vendor_verified_ids, vendor_unrated_ids, vendor_deferred_ids),
                'targetedDiagnostics': targeted_status,
+               'publicationReconciliation': publication_sweep,
                 'retrievalDiagnostics': {'nvdIncremental':incremental, 'nvdPagesComplete':nvd_complete,
                                          'nvdRetrieved':start_index,
                                          'historicalRequests': historical_requests,
