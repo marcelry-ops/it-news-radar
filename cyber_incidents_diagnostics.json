@@ -1,22 +1,25 @@
 {
-  "updatedAt": "2026-12-08T23:40:58.475937+00:00",
+  "updatedAt": "2026-12-09T02:03:48.927232+00:00",
   "sourcesConfigured": 12,
   "sourcesFailed": [
     {
       "source": "Google News / CERT-EU",
       "error": "No RSS/Atom entries"
+    },
+    {
+      "source": "Google News / International",
+      "error": "No RSS/Atom entries"
     }
   ],
-  "sourcesSuccessful": 11,
+  "sourcesSuccessful": 10,
   "sourceCounts": {
     "BleepingComputer": 15,
-    "The Record": 5,
     "Inside IT": 20,
-    "Google News / Schweiz Angriffe": 42,
-    "Google News / BACS": 3,
+    "The Record": 5,
     "The Register / Security": 50,
     "Google News / Schweiz Institutionen": 90,
-    "Google News / International": 1,
+    "Google News / BACS": 3,
+    "Google News / Schweiz Angriffe": 41,
     "IT Reseller": 25,
     "heise Security": 20,
     "Google News / Europa": 54
