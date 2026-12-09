@@ -850,7 +850,9 @@ def reconcile_recent_publications(entries, now, fetch=None, cna_lookup=None):
     query = {'pubStartDate': begin.strftime('%Y-%m-%dT%H:%M:%S.000'),
              'pubEndDate': now.strftime('%Y-%m-%dT%H:%M:%S.000'),
              'resultsPerPage': PAGE_SIZE}
-    unscored = []
+    # CNA lookup also helps *rated* high-risk CVEs with no NVD CPE records.
+    # These have previously been skipped solely because NVD already supplied CVSS.
+    enrichment_candidates = []
     try:
         for page_no in range(PUBLICATION_SWEEP_PAGES):
             payload = fetch(NVD + '?' + urllib.parse.urlencode({**query, 'startIndex': page_no * PAGE_SIZE}))
@@ -873,8 +875,8 @@ def reconcile_recent_publications(entries, now, fetch=None, cna_lookup=None):
                 else:
                     entries[cid] = row
                     result['added'] += 1
-                if entries[cid].get('score') is None:
-                    unscored.append(entries[cid])
+                if entries[cid].get('score') is None or not entries[cid].get('products'):
+                    enrichment_candidates.append(entries[cid])
             if (page_no * PAGE_SIZE + len(rows)) >= total:
                 result['complete'] = True
                 break
@@ -891,13 +893,25 @@ def reconcile_recent_publications(entries, now, fetch=None, cna_lookup=None):
             text = ' '.join(str(row.get(k) or '') for k in ('title', 'description'))
             return any(re.search(pattern, text, re.I)
                        for patterns in PRIORITY_TERMS.values() for pattern in patterns)
-        unscored.sort(key=lambda row: (cna_priority(row), row.get('published') or ''), reverse=True)
-        for row in unscored[:PUBLICATION_CNA_BUDGET]:
+        # Missing product metadata is a high-value use of limited CNA lookups,
+        # but only if product evidence is hinted at by configured priority terms.
+        # Never claim an affected product based on the hint alone.
+        enrichment_candidates.sort(key=lambda row: (
+            bool(not row.get('products') and cna_priority(row)),
+            row.get('score') is None and cna_priority(row),
+            row.get('published') or ''), reverse=True)
+        result['missingProductCandidates'] = sum(not row.get('products') for row in enrichment_candidates)
+        result['productsEnriched'] = 0
+        for row in enrichment_candidates[:PUBLICATION_CNA_BUDGET]:
             try:
                 official = cna_lookup(row['id'])
                 result['cnaLookups'] += 1
                 if official:
+                    had_products = bool(row.get('products'))
                     merge(row, official)
+                    if not had_products and row.get('products'):
+                        row['productEvidence'] = 'cveorg_cna_affected'
+                        result['productsEnriched'] += 1
                     result['cnaEnhanced'] += 1
             except Exception as exc:
                 result['cnaFailures'] += 1
