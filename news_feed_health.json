@@ -1,383 +1,383 @@
 {
-  "updatedAt": "2026-12-09T22:24:42.949493+00:00",
+  "updatedAt": "2026-12-10T00:21:22.792997+00:00",
   "totalSources": 54,
-  "failedSources": 0,
+  "failedSources": 8,
   "feeds": {
     "f3a3bc0af38f5a796d99": {
       "source": "heise online",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": null,
       "lastError": null
     },
     "220db1db5db9bb2c5023": {
       "source": "heise Security",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": null,
       "lastError": null
     },
     "ce6271f2f964b81c9589": {
       "source": "Golem.de",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": null,
       "lastError": null
     },
     "90856f296007cfa34a52": {
       "source": "IT Reseller",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-09T20:38:28.251712+00:00",
       "lastError": null
     },
     "2da3d7fa4bbaf40e4835": {
       "source": "Netzwoche",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": null,
       "lastError": null
     },
     "013e29ebe986b5a7a67d": {
       "source": "Inside IT",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": null,
       "lastError": null
     },
     "a1aa4265741aad64b947": {
       "source": "Google News / Security",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-07T23:21:25.414837+00:00",
       "lastError": null
     },
     "2ed730592553e9dab568": {
       "source": "Google News / Security",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T12:16:17.705126+00:00",
       "lastError": null
     },
     "04f465edca989a361a4d": {
       "source": "Google News / Microsoft 365",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
       "lastError": null
     },
     "e8b19c206c99a2fe25e1": {
       "source": "Google News / Microsoft 365",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
       "lastError": null
     },
     "4cd75a3159ba8bbfe16b": {
       "source": "Google News / Microsoft 365",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
       "lastError": null
     },
     "9fe104a9bdc1f578215f": {
       "source": "Google News / IT Schweiz",
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 1,
       "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
-      "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
-      "lastError": null
+      "lastFailureAt": "2026-12-10T00:21:22.792997+00:00",
+      "lastError": "HTTPError: HTTP Error 429: Too Many Requests"
     },
     "65a46130ac37c4469e52": {
       "source": "Google News / IT Schweiz",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-09T01:34:01.758714+00:00",
       "lastError": null
     },
     "97921835424c464c3d61": {
       "source": "Google News / Cloud",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-09T05:49:15.941762+00:00",
       "lastError": null
     },
     "673cd90589f05c824b65": {
       "source": "Google News / Trends",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
       "lastError": null
     },
     "671777968a6b805d612f": {
       "source": "Google News / Trends",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T12:16:17.705126+00:00",
       "lastError": null
     },
     "664a181db96a5e257601": {
       "source": "Google News / Markt",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
       "lastError": null
     },
     "ff14c7db51f77346408f": {
       "source": "Google News / Markt",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
       "lastError": null
     },
     "6d65338bf8e2fd7ee78a": {
       "source": "Google News / Firmen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T12:16:17.705126+00:00",
       "lastError": null
     },
     "6a50e07f6b157986c7ff": {
       "source": "Google News / Firmen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
       "lastError": null
     },
     "0ab7203c4c0998e72212": {
       "source": "heise Security",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
       "lastError": null
     },
     "d7fbaaeeaaced598bb6a": {
       "source": "Swiss Cybersecurity",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
       "lastError": null
     },
     "71d0db796fc3c0c649ff": {
       "source": "ComputerBase",
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 1,
       "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
-      "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
-      "lastError": null
+      "lastFailureAt": "2026-12-10T00:21:22.792997+00:00",
+      "lastError": "HTTPError: HTTP Error 429: Too Many Requests"
     },
     "73137ab828f906ca3fd2": {
       "source": "t3n",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
       "lastError": null
     },
     "b71d37618e1664222675": {
       "source": "t3n Technology Review",
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 1,
       "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
-      "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
-      "lastError": null
+      "lastFailureAt": "2026-12-10T00:21:22.792997+00:00",
+      "lastError": "HTTPError: HTTP Error 429: Too Many Requests"
     },
     "cdbc1fade72aa71856fd": {
       "source": "energate messenger Schweiz",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
       "lastError": null
     },
     "556ed5b46ce8b06bdbae": {
       "source": "Computerwoche",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T12:16:17.705126+00:00",
       "lastError": null
     },
     "c18c7bd096b99b38ef44": {
       "source": "IT-Markt",
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 1,
       "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
-      "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
-      "lastError": null
+      "lastFailureAt": "2026-12-10T00:21:22.792997+00:00",
+      "lastError": "HTTPError: HTTP Error 429: Too Many Requests"
     },
     "4cecd9e1b7a67a87343a": {
       "source": "IT-Daily",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-07T23:21:25.414837+00:00",
       "lastError": null
     },
     "89442711213f0496443f": {
       "source": "netzpolitik.org",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
       "lastError": null
     },
     "15ce1f81a62d0cf27a91": {
       "source": "BornCity",
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 1,
       "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
-      "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
-      "lastError": null
+      "lastFailureAt": "2026-12-10T00:21:22.792997+00:00",
+      "lastError": "HTTPError: HTTP Error 429: Too Many Requests"
     },
     "1e9212d21c3bcee18266": {
       "source": "IT Magazine Schweiz",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
       "lastError": null
     },
     "568457b7aa6b737a5a41": {
       "source": "SWI swissinfo.ch",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T15:19:19.471728+00:00",
       "lastError": null
     },
     "e3b500539db186daa910": {
       "source": "Nau Digital",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-07T23:21:25.414837+00:00",
       "lastError": null
     },
     "f07c421833fd434006da": {
       "source": "Watson Digital",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
       "lastError": null
     },
     "43aff8944c9262aca475": {
       "source": "IT Reseller / Firmen",
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 1,
       "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
-      "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
-      "lastError": null
+      "lastFailureAt": "2026-12-10T00:21:22.792997+00:00",
+      "lastError": "HTTPError: HTTP Error 429: Too Many Requests"
     },
     "7ffcba0842301767424d": {
       "source": "IT Reseller / Firmen",
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 1,
       "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
-      "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
-      "lastError": null
+      "lastFailureAt": "2026-12-10T00:21:22.792997+00:00",
+      "lastError": "HTTPError: HTTP Error 429: Too Many Requests"
     },
     "7f9b92030040117ba839": {
       "source": "IT Reseller / Firmen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
       "lastError": null
     },
     "c52a10a6cfff8df6c738": {
       "source": "Netzwoche / Firmen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
       "lastError": null
     },
     "46923745c3c3361008ff": {
       "source": "Netzwoche / Firmen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
       "lastError": null
     },
     "559b3eacb53ba182bd74": {
       "source": "Netzwoche / Firmen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T12:16:17.705126+00:00",
       "lastError": null
     },
     "adc8ccad9492debb6076": {
       "source": "Inside IT / Firmen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
       "lastError": null
     },
     "7e280f3ed07facb418d7": {
       "source": "Inside IT / Firmen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
       "lastError": null
     },
     "710389639dd7ebc22236": {
       "source": "Inside IT / Firmen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
       "lastError": null
     },
     "6a4f73f6939a613e6304": {
       "source": "IT Reseller / Personen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-09T05:49:15.941762+00:00",
       "lastError": null
     },
     "88341a2f775a478e209f": {
       "source": "IT Reseller / Personen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
       "lastError": null
     },
     "76405b85ee35d159440d": {
       "source": "IT Reseller / Personen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-09T05:49:15.941762+00:00",
       "lastError": null
     },
     "a18a3d364653e07b66ee": {
       "source": "Netzwoche / Personen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-09T03:29:40.926815+00:00",
       "lastError": null
     },
     "9458eb1d3a912bb2eba2": {
       "source": "Netzwoche / Personen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
       "lastError": null
     },
     "168806af83835290c49f": {
       "source": "Netzwoche / Personen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
       "lastError": null
     },
     "1ef069ca676f8b76622a": {
       "source": "Inside IT / Personen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T23:11:47.801059+00:00",
       "lastError": null
     },
     "e4f04f7cec75c923816f": {
       "source": "Inside IT / Personen",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-07T21:09:59.028518+00:00",
       "lastError": null
     },
     "57d9898ac4681cd9637e": {
       "source": "Inside IT / Personen",
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 1,
       "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
-      "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
-      "lastError": null
+      "lastFailureAt": "2026-12-10T00:21:22.792997+00:00",
+      "lastError": "HTTPError: HTTP Error 429: Too Many Requests"
     },
     "620b24e4d3b4ad0119c6": {
       "source": "BornCity / Microsoft To Do",
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-09T22:24:42.949493+00:00",
+      "lastSuccessAt": "2026-12-10T00:21:22.792997+00:00",
       "lastFailureAt": "2026-12-08T17:21:04.448552+00:00",
       "lastError": null
     }
