@@ -455,51 +455,85 @@ def deduplicate(items):
  # from the selected record, regardless of which duplicate ranked first.
  return [{**group[0], 'url': canonical_url(group[0]['url'])} for group in groups]
 
-def select(items):
-  # Pick the three approved publishers' personnel feeds BEFORE global
-  # deduplication. A Google News / general feed may carry the same story,
-  # and retaining that copy would erase its eligible personnel provenance.
-  personnel_candidates = [i for i in items if eligible(i, 'Personen')]
-  personnel = deduplicate(personnel_candidates)
-  people = sorted(personnel,
-                  key=lambda i: parse_date(i['published']) or dt.datetime.min.replace(tzinfo=UTC),
-                  reverse=True)[:TARGETS['Personen']]
+def _same_article(a, b):
+ """Conservative cross-source identity check used when category pools overlap."""
+ if canonical_url(a.get('url', '')) == canonical_url(b.get('url', '')):
+  return True
+ relation = personnel_event_relation(a, b)
+ return relation == 'same_event' or (relation != 'potential_conflict' and same_story(a, b))
 
-  candidates = deduplicate(items)
-  used = {canonical_url(i['url']) for i in people}
-  chosen = [{**{k: v for k, v in i.items() if k not in ('feedHint', 'feedSource')},
-             'category': 'Personen'} for i in people]
-  counts = {'Personen': len(people)}
-  # Block equivalent articles in all other categories, even when their
-  # URLs differ (e.g. the same story from multiple publishers).
-  for category, target in TARGETS.items():
-   if category == 'Personen': continue
-   pool = sorted((i for i in candidates
-                  if canonical_url(i['url']) not in used
-                  and not any(personnel_event_relation(i, person) == 'same_event' or
-                              (personnel_event_relation(i, person) != 'potential_conflict' and
-                               same_story(i, person)) for person in people)
-                  and eligible(i, category)),
-                 key=lambda i: score(i, category), reverse=True)
-   selected = pool[:target]
-   counts[category] = len(selected)
-   for item in selected:
-    used.add(canonical_url(item['url']))
-    chosen.append({**{k: v for k, v in item.items() if k not in ('feedHint', 'feedSource')},
-                   'category': category})
-  chosen.sort(key=lambda item: parse_date(item['published']) or dt.datetime.min.replace(tzinfo=UTC), reverse=True)
-  return chosen, counts
+
+def select(items):
+ """Select each category independently, then publish each story only once.
+
+ A story may occupy a slot in several category top-10 lists. It is represented
+ by one record in news.json with a list of selected categories. This keeps the
+ homepage's "Alle" view deduplicated while making overlapping categories usable.
+ """
+ selected_by_category = {}
+ counts = {}
+ for category, target in TARGETS.items():
+  # Deduplicate within each pool, not across categories. Category-specific
+  # provenance is retained so a specialist Swiss feed is not lost to a generic
+  # Google News copy before eligibility is evaluated.
+  pool = deduplicate([row for row in items if eligible(row, category)])
+  if category == 'Personen':
+   pool.sort(key=lambda row: parse_date(row['published']) or dt.datetime.min.replace(tzinfo=UTC),
+             reverse=True)
+  else:
+   pool.sort(key=lambda row: score(row, category), reverse=True)
+  selected_by_category[category] = pool[:target]
+  counts[category] = len(selected_by_category[category])
+
+ # Merge overlapping top-10 selections into one homepage record per story.
+ groups = []
+ for category in TARGETS:
+  for row in selected_by_category[category]:
+   group = next((g for g in groups if any(_same_article(row, member) for member in g['members'])), None)
+   if group is None:
+    group = {'members': [], 'selectedCategories': set()}
+    groups.append(group)
+   group['members'].append(row)
+   group['selectedCategories'].add(category)
+
+ chosen = []
+ for group in groups:
+  # Keep the most informative representation from the selected variants.
+  members = group['members']
+  representative = sorted(
+   members,
+   key=lambda row: (len(row.get('excerpt', '')) >= 80,
+                    len(row.get('excerpt', '')),
+                    row.get('published', '')),
+   reverse=True)[0]
+  selected_categories = [cat for cat in TARGETS if cat in group['selectedCategories']]
+
+  # Record every category for which any feed representation of this story is
+  # semantically eligible. These are distinct from selected top-10 placements.
+  related_raw = [row for row in items if any(_same_article(row, member) for member in members)]
+  eligible_categories = [cat for cat in TARGETS
+                         if any(eligible(row, cat) for row in related_raw)]
+  record = {k: v for k, v in representative.items() if k not in ('feedHint', 'feedSource')}
+  record['category'] = selected_categories[0] if selected_categories else None  # legacy compatibility
+  record['categories'] = selected_categories
+  record['selectedCategories'] = selected_categories
+  record['eligibleCategories'] = eligible_categories
+  record['homepageStatus'] = 'current_homepage'
+  chosen.append(record)
+
+ chosen.sort(key=lambda row: parse_date(row['published']) or dt.datetime.min.replace(tzinfo=UTC),
+             reverse=True)
+ return chosen, counts
 
 
 def selection_rankings(raw_items, chosen):
  """Rank eligible unique stories and show exactly which headlines got each slot.
 
- For non-person categories the ranking is illustrative before cross-category
- allocation. An item's eventual outcome still depends on categories processed
- earlier, so the selected published slots are reported separately.
+ Each category is ranked independently. The published homepage is the unique
+ union of each category's selected top-N records.
  """
  unique = deduplicate(raw_items)
- selected = {cat: [row for row in chosen if row['category'] == cat] for cat in TARGETS}
+ selected = {cat: [row for row in chosen if cat in (row.get('selectedCategories') or row.get('categories') or [row.get('category')])] for cat in TARGETS}
  rankings = {}
  for cat in TARGETS:
   pool = [row for row in unique if eligible(row, cat)]
@@ -553,7 +587,7 @@ def build_diagnostics(raw_items, chosen, failures):
  candidates = deduplicate(raw_items)
  chosen_by_id = {row['id']: row for row in chosen}
  rankings = selection_rankings(raw_items, chosen)
- selected_by_category = {cat: sum(row['category'] == cat for row in chosen) for cat in TARGETS}
+ selected_by_category = {cat: sum(cat in (row.get('selectedCategories') or row.get('categories') or [row.get('category')]) for row in chosen) for cat in TARGETS}
  reported_selected = set()
  details = []
  for item in raw_items:
@@ -561,7 +595,7 @@ def build_diagnostics(raw_items, chosen, failures):
   picked = chosen_by_id.get(item['id'])
   if picked and item['id'] not in reported_selected:
    status = 'selected'
-   selected_categories = [picked['category']]
+   selected_categories = list(picked.get('selectedCategories') or picked.get('categories') or [picked.get('category')])
    reported_selected.add(item['id'])
   elif picked:
    status = 'duplicate_or_similar_story'
@@ -576,7 +610,7 @@ def build_diagnostics(raw_items, chosen, failures):
    status = 'duplicate_or_similar_story'
    selected_categories = []
   else:
-   status = 'not_in_top_limit_or_allocated_to_other_category'
+   status = 'not_in_category_top_limit'
    selected_categories = []
   rank_info = article_ranking(item, categories, rankings)
   if status == 'selected':
@@ -587,13 +621,13 @@ def build_diagnostics(raw_items, chosen, failures):
    reason = 'same_or_similar_story_already_selected'
   else:
    # The selected articles are available in categoryRankings.selectedArticles.
-   # Do not claim a candidate lost solely to rank if earlier-category
-   # allocation or cross-category story blocking could have caused it.
-   reason = ('below_top_10_before_category_allocation'
+   # Category pools are now independent; no article is displaced by an
+   # earlier category's allocation.
+   reason = ('below_top_10_in_all_eligible_categories'
              if rank_info and all(data['rankBeforeAllocation'] is not None and
                                   data['rankBeforeAllocation'] > TARGETS[cat]
                                   for cat, data in rank_info.items())
-             else 'displaced_by_ranking_or_earlier_category_allocation')
+             else 'not_selected_in_category_top_limit')
   details.append({'title': item['title'], 'url': item['url'], 'source': item['source'],
                   'published': item['published'], 'eligibleCategories': categories,
                   'selectedCategories': selected_categories, 'status': status,
@@ -607,7 +641,7 @@ def build_diagnostics(raw_items, chosen, failures):
              item.get('feedSource', '').endswith(' / Personen')]
  approved_relevant = [item for item in approved if eligible(item, 'Personen')]
  unique_relevant = deduplicate(approved_relevant)
- person_chosen = [item for item in chosen if item['category'] == 'Personen']
+ person_chosen = [item for item in chosen if 'Personen' in (item.get('selectedCategories') or item.get('categories') or [item.get('category')])]
  source_counts = {name: sum(item.get('feedSource') == name + ' / Personen' for item in focused)
                   for name in PERSON_SITES}
  personnel_examples = []
@@ -673,70 +707,134 @@ def build_diagnostics(raw_items, chosen, failures):
          'note': 'Nur aus RSS/Atom erfolgreich extrahierte Artikel; nicht alle Artikel der Verlagswebseiten.'}
 
 
-def feed_key(feed):
- # Distinguishes repeated searches bearing the same visible publisher name.
- return hashlib.sha256(feed[1].encode('utf-8')).hexdigest()[:20]
 
+def sync_archive_display_metadata(raw_items, current_items, now=None):
+ """Persist category relevance and accurate homepage history in news_archive.json.
 
-def update_feed_history(feeds, failed_records, now=None, history_path='news_feed_health.json'):
- """Track consecutive failures across committed News runs, per feed URL."""
- now = now or NOW
- path = Path(history_path)
+ The archive writer remains responsible for additive retention/deduplication.
+ This pass adds explicit, independently meaningful display metadata afterward.
+ """
+ path = Path('news_archive.json')
+ if not path.is_file():
+  return {'updated': False, 'reason': 'archive_file_missing', 'items': 0}
  try:
-  previous = json.loads(path.read_text(encoding='utf-8'))
-  if not isinstance(previous, dict): previous = {}
- except (OSError, ValueError, TypeError):
-  previous = {}
- previous_entries = previous.get('feeds', {})
- if not isinstance(previous_entries, dict): previous_entries = {}
- failed = {row['key']: row for row in failed_records}
- updated = {}
- for feed in feeds:
-  key = feed_key(feed)
-  old = previous_entries.get(key, {})
-  if not isinstance(old, dict): old = {}
-  old_count = old.get('consecutiveFailures', 0)
-  if not isinstance(old_count, int) or old_count < 0: old_count = 0
-  problem = failed.get(key)
-  count = min(old_count + 1, 9999) if problem else 0
-  updated[key] = {
-   'source': feed[0], 'consecutiveFailures': count,
-   'lastSuccessAt': old.get('lastSuccessAt') if problem else now.isoformat(),
-   'lastFailureAt': now.isoformat() if problem else old.get('lastFailureAt'),
-   'lastError': problem['error'] if problem else None,
-  }
- payload = {'updatedAt': now.isoformat(), 'totalSources': len(updated),
-            'failedSources': sum(row['consecutiveFailures'] > 0 for row in updated.values()),
-            'feeds': updated}
- path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
- return payload
+  data = json.loads(path.read_text(encoding='utf-8'))
+ except (OSError, ValueError, TypeError) as exc:
+  return {'updated': False, 'reason': 'archive_unreadable', 'error': type(exc).__name__, 'items': 0}
+ if not isinstance(data, dict) or not isinstance(data.get('items'), list):
+  return {'updated': False, 'reason': 'invalid_archive_schema', 'items': 0}
 
+ current = list(current_items or [])
+ raw = list(raw_items or [])
+ stamp = (now or NOW).isoformat()
+
+ # URL-keyed indexes keep archive maintenance linear in the number of records.
+ # The upstream archive writer already canonicalises URLs and merges duplicates.
+ raw_by_url, raw_by_id, raw_by_title = {}, {}, {}
+ for row in raw:
+  url = row.get('url')
+  if url:
+   raw_by_url.setdefault(canonical_url(url), []).append(row)
+  if row.get('id'):
+   raw_by_id.setdefault(str(row['id']), []).append(row)
+  title_key = re.sub(r'\W+', ' ', str(row.get('title') or '').casefold()).strip()
+  if title_key:
+   raw_by_title.setdefault(title_key, []).append(row)
+ current_by_url = {canonical_url(row['url']): row for row in current if row.get('url')}
+ current_by_id = {str(row['id']): row for row in current if row.get('id')}
+ current_by_title = {}
+ for row in current:
+  title_key = re.sub(r'\W+', ' ', str(row.get('title') or '').casefold()).strip()
+  if title_key:
+   current_by_title.setdefault(title_key, []).append(row)
+
+ updated = 0
+ for archived in data['items']:
+  if not isinstance(archived, dict):
+   continue
+  key = canonical_url(archived.get('url', '')) if archived.get('url') else ''
+  title_key = re.sub(r'\W+', ' ', str(archived.get('title') or '').casefold()).strip()
+  title_matches = raw_by_title.get(title_key, [])
+  related_raw = (raw_by_url.get(key) or raw_by_id.get(str(archived.get('id') or '')) or
+                 (title_matches if len(title_matches) == 1 else []))
+  if related_raw:
+   cats = [cat for cat in TARGETS if any(eligible(row, cat) for row in related_raw)]
+   if cats:
+    archived['categories'] = cats
+    archived['eligibleCategories'] = cats
+
+  title_current = current_by_title.get(title_key, [])
+  selected = (current_by_url.get(key) or current_by_id.get(str(archived.get('id') or '')) or
+              (title_current[0] if len(title_current) == 1 else None))
+  was_current = bool(archived.get('currentlyOnHomepage'))
+  is_current = selected is not None
+  old_status = str(archived.get('homepageStatus') or '').casefold()
+  legacy_status = ' '.join(str(archived.get(field) or '') for field in
+                           ('statusLabel', 'homepage', 'startseite', 'startPage')).casefold()
+  old_ever = bool(archived.get('everOnHomepage') or archived.get('wasOnHomepage') or
+                  archived.get('onHomepage') is True or archived.get('isOnHomepage') is True or
+                  archived.get('selected') is True or archived.get('isSelected') is True or
+                  archived.get('wasSelected') is True or archived.get('everSelected') is True or
+                  archived.get('seenOnHomepage') is True or archived.get('previouslyOnHomepage') is True or
+                  archived.get('wasDisplayedOnHomepage') is True or
+                  archived.get('homepageSelected') is True or archived.get('publishedToHomepage') is True or
+                  (isinstance(archived.get('homepageCount'), int) and archived.get('homepageCount') > 0) or
+                  (isinstance(archived.get('homepageAppearances'), int) and archived.get('homepageAppearances') > 0) or
+                  archived.get('startseite') is True or archived.get('startPage') is True or
+                  old_status in {'current_homepage', 'previously_homepage',
+                                 'aktuell auf startseite', 'früher auf startseite', 'startseite'} or
+                  'startseite' in legacy_status)
+  archived['currentlyOnHomepage'] = is_current
+  archived['everOnHomepage'] = old_ever or is_current
+  if is_current:
+   cats = list(selected.get('selectedCategories') or selected.get('categories') or
+               ([selected.get('category')] if selected.get('category') else []))
+   archived['selectedCategories'] = cats
+   archived['lastHomepageCategories'] = cats
+   if not was_current or not archived.get('lastHomepageAt'):
+    archived['lastHomepageAt'] = stamp
+   archived['lastHomepageCheckedAt'] = stamp
+   archived['homepageStatus'] = 'current_homepage'
+  else:
+   archived['selectedCategories'] = list(archived.get('lastHomepageCategories') or
+                                         archived.get('selectedCategories') or [])
+   archived['homepageStatus'] = 'previously_homepage' if archived['everOnHomepage'] else 'archive_only'
+  updated += 1
+
+ data['updatedAt'] = stamp
+ temp = path.with_suffix('.json.tmp')
+ temp.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+ temp.replace(path)
+ return {'updated': True, 'items': updated,
+         'currentlyOnHomepage': sum(bool(x.get('currentlyOnHomepage')) for x in data['items'] if isinstance(x, dict)),
+         'everOnHomepage': sum(bool(x.get('everOnHomepage')) for x in data['items'] if isinstance(x, dict))}
 
 def main():
- results = []; failures = []; failed_records = []
+ results = []; failures = []
  with ThreadPoolExecutor(max_workers=6) as executor:
   futures = [executor.submit(extract, f) for f in FEEDS]
   for feed, future in zip(FEEDS, futures):
    try: results.extend(future.result())
    except Exception as exc:
-    failures.append(feed[0]); failed_records.append({'key': feed_key(feed), 'source': feed[0], 'error': f'{type(exc).__name__}: {exc}'[:300]}); print('Feed failed:', feed[0], str(exc)[:150])
- feed_health = update_feed_history(FEEDS, failed_records)
+    failures.append(feed[0]); print('Feed failed:', feed[0], str(exc)[:150])
  chosen, counts = select(results)
  # Archive previously published headlines as well as this run's discoveries.
  # A new deployment should not lose articles already published in news.json.
  try:
   previous_news=json.loads(Path('news.json').read_text(encoding='utf-8')).get('items', [])
-  previous_news=[r for r in previous_news if isinstance(r,dict) and r.get('category') in TARGETS]
+  previous_news=[r for r in previous_news if isinstance(r,dict) and (r.get('category') in TARGETS or r.get('categories') or r.get('selectedCategories'))]
  except (OSError,ValueError,TypeError):
   previous_news=[]
  # Store all eligible unique news before limiting the dashboard to 10 per category.
+ effective_current = chosen if chosen else previous_news
  archive_count = news_archive(results, chosen+previous_news, now=NOW.isoformat(), eligible=eligible, deduplicate=deduplicate)
+ archive_meta = sync_archive_display_metadata(results, effective_current, now=NOW)
  print('Archivierte relevante Meldungen:', archive_count)
- diagnostics=build_diagnostics(results, chosen, failures)
+ print('Archiv-Metadaten:', archive_meta)
+ diagnostics=build_diagnostics(results, effective_current, failures)
  diagnostics['archiveCount']=archive_count
  diagnostics['archiveFile']='news_archive.json'
- diagnostics['feedHealth'] = {'totalSources':feed_health['totalSources'], 'failedSources':feed_health['failedSources'], 'consecutiveFailureThreshold':3, 'repeatedFailures':[{'source':row['source'],'consecutiveFailures':row['consecutiveFailures'],'lastError':row['lastError']} for row in feed_health['feeds'].values() if row['consecutiveFailures'] >= 3]}
- diagnostics['feedFailureDetails'] = failed_records
+ diagnostics['archiveDisplayMetadata']=archive_meta
  Path('news_diagnostics.json').write_text(json.dumps(diagnostics, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
  if not chosen and Path('news.json').exists():
   print('No suitable articles; retaining previous dataset'); return
