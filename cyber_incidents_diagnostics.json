@@ -1,31 +1,28 @@
 {
-  "updatedAt": "2026-12-11T02:27:40.501976+00:00",
+  "updatedAt": "2026-12-11T04:18:32.350606+00:00",
   "sourcesConfigured": 12,
   "sourcesFailed": [
     {
       "source": "Google News / CERT-EU",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "source": "IT Reseller",
-      "error": "HTTP Error 403: Forbidden"
+      "error": "No RSS/Atom entries"
     },
     {
       "source": "Google News / International",
       "error": "No RSS/Atom entries"
     }
   ],
-  "sourcesSuccessful": 9,
+  "sourcesSuccessful": 10,
   "sourceCounts": {
     "BleepingComputer": 15,
     "Inside IT": 20,
     "The Record": 5,
+    "Google News / Schweiz Angriffe": 39,
     "Google News / BACS": 3,
-    "Google News / Schweiz Angriffe": 38,
-    "Google News / Schweiz Institutionen": 88,
+    "Google News / Schweiz Institutionen": 87,
     "The Register / Security": 50,
+    "Google News / Europa": 54,
     "heise Security": 20,
-    "Google News / Europa": 53
+    "IT Reseller": 25
   },
   "incidentCount": 62,
   "archivedCount": 163,
