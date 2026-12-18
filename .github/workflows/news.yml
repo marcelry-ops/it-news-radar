@@ -3,7 +3,7 @@ name: IT News aktualisieren
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '23 * * * *'
 
 permissions:
   contents: write
