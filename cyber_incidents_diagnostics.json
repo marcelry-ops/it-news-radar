@@ -1,28 +1,43 @@
 {
-  "updatedAt": "2026-12-18T19:15:56.675263+00:00",
+  "updatedAt": "2026-12-18T23:54:34.965504+00:00",
   "sourcesConfigured": 12,
   "sourcesFailed": [
     {
       "source": "Google News / CERT-EU",
-      "error": "No RSS/Atom entries"
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "source": "Google News / International",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "source": "Google News / Schweiz Institutionen",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "source": "Google News / BACS",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "source": "Google News / Schweiz Angriffe",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "source": "Google News / Europa",
+      "error": "HTTP Error 503: Service Unavailable"
     }
   ],
-  "sourcesSuccessful": 11,
+  "sourcesSuccessful": 6,
   "sourceCounts": {
     "BleepingComputer": 15,
     "The Record": 5,
     "Inside IT": 20,
-    "Google News / Schweiz Angriffe": 26,
-    "Google News / BACS": 4,
     "The Register / Security": 50,
-    "Google News / Schweiz Institutionen": 88,
-    "Google News / International": 1,
     "heise Security": 20,
-    "IT Reseller": 25,
-    "Google News / Europa": 49
+    "IT Reseller": 25
   },
-  "incidentCount": 70,
-  "archivedCount": 310,
+  "incidentCount": 17,
+  "archivedCount": 311,
   "classificationNote": "Heuristische Kategorisierung; Erfolg und Betroffenheit sind nicht unabhängig verifiziert. Region aus Titel oder eng begrenzter, geprüfter Opfer-Zuordnung.",
   "coverageNote": "Google News ist ein ergänzender Discovery-Kanal. Keine Vollständigkeitsgarantie."
 }
