@@ -1,0 +1,49 @@
+name: IT News Radar – Aktualitaetsueberwachung
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,27,47 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-watchdog
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: News-Aktualitaet pruefen
+        id: monitor
+        run: python news_watchdog.py --strict
+
+      - name: Watchdog-Verlauf speichern
+        if: always()
+        run: |
+          if [ -f news_watchdog_state.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add news_watchdog_state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "News-Aktualitaetskontrolle"
+              for attempt in 1 2 3; do
+                git pull --rebase origin "${GITHUB_REF_NAME}" && git push && break
+                if [ "$attempt" -eq 3 ]; then exit 1; fi
+                sleep $((attempt * 3))
+              done
+            fi
+          fi

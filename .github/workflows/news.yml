@@ -3,7 +3,7 @@ name: IT News aktualisieren
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '*/20 * * * *'
 
 permissions:
   contents: write
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Repository laden
@@ -35,15 +35,32 @@ jobs:
             pip install -r requirements.txt
           fi
 
+      - name: Aktualitaet pruefen und Doppellaeufe vermeiden
+        id: run-guard
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: python news_run_tracker.py check --event "$GITHUB_EVENT_NAME"
+
+      - name: News-Lauf protokollieren (Start)
+        if: steps.run-guard.outputs.should_run == 'true'
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
+        run: python news_run_tracker.py start
+
       - name: News aktualisieren
+        if: steps.run-guard.outputs.should_run == 'true'
         run: python update_news.py
 
       - name: News-Dateien pruefen
+        if: steps.run-guard.outputs.should_run == 'true'
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          for filename in ('news.json', 'news_diagnostics.json', 'news_archive.json', 'news_feed_health.json'):
+          for filename in ('news.json', 'news_diagnostics.json', 'news_archive.json'):
               path = Path(filename)
               if not path.is_file():
                   raise SystemExit(f'Fehlende Datei: {filename}')
@@ -54,13 +71,25 @@ jobs:
               print(f'{filename}: OK')
           PY
 
-      - name: Aktualisierte News speichern
+      - name: News-Lauf protokollieren (Abschluss)
+        if: always() && steps.run-guard.outputs.should_run == 'true'
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
+        run: python news_run_tracker.py finish --conclusion "${{ job.status }}"
+
+      - name: Aktualisierte News und Laufhistorie speichern
+        if: always() && steps.run-guard.outputs.should_run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add news.json news_diagnostics.json news_archive.json news_feed_health.json
+          git add news_run_history.json
+          if [ "${{ job.status }}" = "success" ]; then
+            git add news.json news_diagnostics.json news_archive.json
+          fi
           if ! git diff --cached --quiet; then
-            git commit -m "Automatische News-Aktualisierung"
+            git commit -m "News-Lauf und Aktualisierungshistorie"
             for attempt in 1 2 3; do
               git pull --rebase origin "${GITHUB_REF_NAME}" && git push && break
               if [ "$attempt" -eq 3 ]; then exit 1; fi
