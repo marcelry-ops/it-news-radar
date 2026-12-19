@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "checkedAt": "2026-12-19T14:07:31.817203+00:00",
+      "status": "ok",
+      "newsPublishedAt": "2026-12-19T13:55:04.078879+00:00",
+      "newsAgeMinutes": 12.5,
+      "reason": "Letzte News-Veröffentlichung ist 12.5 Minuten alt."
+    }
+  ],
+  "lastCheckpointHour": "2026-12-19T14",
+  "lastStatus": "ok",
+  "latestReport": {
+    "checkedAt": "2026-12-19T14:07:31.817203+00:00",
+    "status": "ok",
+    "reason": "Letzte News-Veröffentlichung ist 12.5 Minuten alt.",
+    "newsPublishedAt": "2026-12-19T13:55:04.078879+00:00",
+    "newsAgeMinutes": 12.5,
+    "warningAfterMinutes": 90,
+    "criticalAfterMinutes": 120,
+    "lastSuccessfulRun": {
+      "runId": "50495627680",
+      "startedAt": "2026-12-19T13:55:03.887409+00:00",
+      "finishedAt": "2026-12-19T14:01:05.074574+00:00",
+      "publishedAt": "2026-12-19T13:55:04.078879+00:00",
+      "event": "workflow_dispatch"
+    },
+    "latestRun": {
+      "runId": "50495627680",
+      "runNumber": "538",
+      "event": "workflow_dispatch",
+      "plannedTrigger": "manual",
+      "startedAt": "2026-12-19T13:55:03.887409+00:00",
+      "status": "published",
+      "previousPublishedAt": "2026-12-19T12:29:50.063402+00:00",
+      "finishedAt": "2026-12-19T14:01:05.074574+00:00",
+      "workflowConclusion": "success",
+      "publishedAt": "2026-12-19T13:55:04.078879+00:00",
+      "durationSeconds": 361.2
+    },
+    "schedulerNote": "Dieser Watchdog läuft ebenfalls über GitHub Actions schedule und ist daher keine externe Scheduler-Ausfallsicherung."
+  }
+}
