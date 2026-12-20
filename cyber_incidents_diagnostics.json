@@ -1,33 +1,27 @@
 {
-  "updatedAt": "2026-12-19T21:41:17.910455+00:00",
+  "updatedAt": "2026-12-20T01:26:42.789951+00:00",
   "sourcesConfigured": 12,
   "sourcesFailed": [
     {
-      "source": "Google News / BACS",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
       "source": "Google News / CERT-EU",
       "error": "No RSS/Atom entries"
-    },
-    {
-      "source": "Google News / Europa",
-      "error": "HTTP Error 429: Too Many Requests"
     }
   ],
-  "sourcesSuccessful": 9,
+  "sourcesSuccessful": 11,
   "sourceCounts": {
+    "Inside IT": 20,
     "BleepingComputer": 15,
     "The Record": 5,
-    "Google News / Schweiz Angriffe": 33,
-    "Inside IT": 20,
+    "Google News / Schweiz Angriffe": 32,
+    "Google News / BACS": 4,
     "Google News / Schweiz Institutionen": 87,
     "Google News / International": 1,
+    "Google News / Europa": 54,
     "IT Reseller": 25,
-    "heise Security": 20,
-    "The Register / Security": 50
+    "The Register / Security": 50,
+    "heise Security": 20
   },
-  "incidentCount": 58,
+  "incidentCount": 77,
   "archivedCount": 319,
   "classificationNote": "Heuristische Kategorisierung; Erfolg und Betroffenheit sind nicht unabhängig verifiziert. Region aus Titel oder eng begrenzter, geprüfter Opfer-Zuordnung.",
   "coverageNote": "Google News ist ein ergänzender Discovery-Kanal. Keine Vollständigkeitsgarantie."
