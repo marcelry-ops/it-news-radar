@@ -39,13 +39,26 @@
       "workflowConclusion": "success",
       "publishedAt": "2026-12-19T21:05:56.957286+00:00",
       "durationSeconds": 250.6
+    },
+    {
+      "runId": "50556225248",
+      "runNumber": "541",
+      "event": "schedule",
+      "plannedTrigger": "*/20 * * * *",
+      "startedAt": "2026-12-19T23:54:07.696699+00:00",
+      "status": "published",
+      "previousPublishedAt": "2026-12-19T21:05:56.957286+00:00",
+      "finishedAt": "2026-12-20T00:00:23.521199+00:00",
+      "workflowConclusion": "success",
+      "publishedAt": "2026-12-19T23:54:07.840923+00:00",
+      "durationSeconds": 375.8
     }
   ],
   "lastSuccessful": {
-    "runId": "50539624439",
-    "startedAt": "2026-12-19T21:05:56.813290+00:00",
-    "finishedAt": "2026-12-19T21:10:07.417168+00:00",
-    "publishedAt": "2026-12-19T21:05:56.957286+00:00",
+    "runId": "50556225248",
+    "startedAt": "2026-12-19T23:54:07.696699+00:00",
+    "finishedAt": "2026-12-20T00:00:23.521199+00:00",
+    "publishedAt": "2026-12-19T23:54:07.840923+00:00",
     "event": "schedule"
   }
 }
