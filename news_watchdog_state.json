@@ -70,37 +70,44 @@
       "newsPublishedAt": "2026-12-21T01:45:42.518332+00:00",
       "newsAgeMinutes": 40.2,
       "reason": "Letzte News-Veröffentlichung ist 40.2 Minuten alt."
+    },
+    {
+      "checkedAt": "2026-12-21T09:25:30.530558+00:00",
+      "status": "ok",
+      "newsPublishedAt": "2026-12-21T09:17:21.692793+00:00",
+      "newsAgeMinutes": 8.1,
+      "reason": "Letzte News-Veröffentlichung ist 8.1 Minuten alt."
     }
   ],
-  "lastCheckpointHour": "2026-12-21T02",
+  "lastCheckpointHour": "2026-12-21T09",
   "lastStatus": "ok",
   "latestReport": {
-    "checkedAt": "2026-12-21T02:25:53.214220+00:00",
+    "checkedAt": "2026-12-21T09:25:30.530558+00:00",
     "status": "ok",
-    "reason": "Letzte News-Veröffentlichung ist 40.2 Minuten alt.",
-    "newsPublishedAt": "2026-12-21T01:45:42.518332+00:00",
-    "newsAgeMinutes": 40.2,
+    "reason": "Letzte News-Veröffentlichung ist 8.1 Minuten alt.",
+    "newsPublishedAt": "2026-12-21T09:17:21.692793+00:00",
+    "newsAgeMinutes": 8.1,
     "warningAfterMinutes": 90,
     "criticalAfterMinutes": 120,
     "lastSuccessfulRun": {
-      "runId": "50709585806",
-      "startedAt": "2026-12-21T01:45:42.432291+00:00",
-      "finishedAt": "2026-12-21T01:50:04.840278+00:00",
-      "publishedAt": "2026-12-21T01:45:42.518332+00:00",
-      "event": "schedule"
+      "runId": "50768151255",
+      "startedAt": "2026-12-21T09:17:21.585334+00:00",
+      "finishedAt": "2026-12-21T09:21:43.835929+00:00",
+      "publishedAt": "2026-12-21T09:17:21.692793+00:00",
+      "event": "workflow_dispatch"
     },
     "latestRun": {
-      "runId": "50709585806",
-      "runNumber": "547",
-      "event": "schedule",
-      "plannedTrigger": "*/20 * * * *",
-      "startedAt": "2026-12-21T01:45:42.432291+00:00",
+      "runId": "50768151255",
+      "runNumber": "551",
+      "event": "workflow_dispatch",
+      "plannedTrigger": "manual",
+      "startedAt": "2026-12-21T09:17:21.585334+00:00",
       "status": "published",
-      "previousPublishedAt": "2026-12-20T22:46:22.718943+00:00",
-      "finishedAt": "2026-12-21T01:50:04.840278+00:00",
+      "previousPublishedAt": "2026-12-21T08:23:12.835214+00:00",
+      "finishedAt": "2026-12-21T09:21:43.835929+00:00",
       "workflowConclusion": "success",
-      "publishedAt": "2026-12-21T01:45:42.518332+00:00",
-      "durationSeconds": 262.4
+      "publishedAt": "2026-12-21T09:17:21.692793+00:00",
+      "durationSeconds": 262.3
     },
     "schedulerNote": "Dieser Watchdog läuft ebenfalls über GitHub Actions schedule und ist daher keine externe Scheduler-Ausfallsicherung."
   }
