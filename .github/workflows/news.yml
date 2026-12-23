@@ -2,8 +2,14 @@ name: IT News aktualisieren
 
 on:
   workflow_dispatch:
+    inputs:
+      trigger:
+        description: Ausloeser (manual oder external)
+        type: choice
+        options: [manual, external]
+        default: manual
   schedule:
-    - cron: '*/20 * * * *'
+    - cron: '7,27,47 * * * *'
 
 permissions:
   contents: write
@@ -38,8 +44,8 @@ jobs:
       - name: Aktualitaet pruefen und Doppellaeufe vermeiden
         id: run-guard
         env:
-          GITHUB_EVENT_NAME: ${{ github.event_name }}
-        run: python news_run_tracker.py check --event "$GITHUB_EVENT_NAME"
+          NEWS_TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || inputs.trigger }}
+        run: python news_run_tracker.py check --event "$NEWS_TRIGGER"
 
       - name: News-Lauf protokollieren (Start)
         if: steps.run-guard.outputs.should_run == 'true'
@@ -87,6 +93,7 @@ jobs:
           git add news_run_history.json
           if [ "${{ job.status }}" = "success" ]; then
             git add news.json news_diagnostics.json news_archive.json
+            if [ -f news_feed_health.json ]; then git add news_feed_health.json; fi
           fi
           if ! git diff --cached --quiet; then
             git commit -m "News-Lauf und Aktualisierungshistorie"
