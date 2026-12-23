@@ -37,13 +37,13 @@ def published_at():
 
 def freshness_decision(event_name, now=None, freshness_minutes=FRESH_MINUTES):
     now = now or dt.datetime.now(UTC)
-    if event_name != 'schedule':
+    if event_name not in ('schedule', 'external'):
         return True, 'Manueller Lauf: Aktualisierung wird erzwungen.'
     stamp = parse_time(published_at())
     if stamp is None:
         return True, 'Kein gültiger Veröffentlichungszeitstempel: Aktualisierung erforderlich.'
     age = (now - stamp).total_seconds() / 60
-    if age >= freshness_minutes:
+    if age < 0 or age >= freshness_minutes:
         return True, f'News-Daten sind {age:.1f} Minuten alt: Aktualisierung erforderlich.'
     return False, f'Letzte News-Veröffentlichung vor {age:.1f} Minuten; nächster Zeitplan prüft erneut.'
 
