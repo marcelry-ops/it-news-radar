@@ -910,13 +910,26 @@
       "workflowConclusion": "success",
       "publishedAt": "2026-12-25T09:11:06.923453+00:00",
       "durationSeconds": 100.8
+    },
+    {
+      "runId": "51768306478",
+      "runNumber": "713",
+      "event": "workflow_dispatch",
+      "plannedTrigger": "manual",
+      "startedAt": "2026-12-25T10:10:47.532106+00:00",
+      "status": "published",
+      "previousPublishedAt": "2026-12-25T09:11:06.923453+00:00",
+      "finishedAt": "2026-12-25T10:13:30.954096+00:00",
+      "workflowConclusion": "success",
+      "publishedAt": "2026-12-25T10:10:47.692314+00:00",
+      "durationSeconds": 163.4
     }
   ],
   "lastSuccessful": {
-    "runId": "51760732872",
-    "startedAt": "2026-12-25T09:11:06.845799+00:00",
-    "finishedAt": "2026-12-25T09:12:47.632491+00:00",
-    "publishedAt": "2026-12-25T09:11:06.923453+00:00",
+    "runId": "51768306478",
+    "startedAt": "2026-12-25T10:10:47.532106+00:00",
+    "finishedAt": "2026-12-25T10:13:30.954096+00:00",
+    "publishedAt": "2026-12-25T10:10:47.692314+00:00",
     "event": "workflow_dispatch"
   }
 }
