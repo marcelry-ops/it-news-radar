@@ -32,17 +32,13 @@ function renderCyberHealth(data){const box=$('cyber-health');if(!data){box.textC
  data.classificationNote||''
 ];for(const line of lines){const p=document.createElement('p');p.textContent=line;box.append(p)}}
 Promise.all([fetchData('news_diagnostics.json'),fetchData('cves.json'),fetchData('news_archive.json').catch(()=>null),fetchData('cve_archive.json').catch(()=>null),fetchData('radar_metrics.json').catch(()=>null),fetchData('cyber_incidents_diagnostics.json').catch(()=>null)]).then(([n,c,na,ca,m,ci])=>{
- const failures=[...new Set((n.feedFailures||[]).map(x=>typeof x==='string'?x:JSON.stringify(x)))],perf=c.performanceDiagnostics||{},kev=c.kevStats||{},retr=c.retrievalDiagnostics||{},nvdKnown=c.nvdCacheComplete;
+ const failures=[...new Set((n.feedFailures||[]).map(x=>typeof x==='string'?x:JSON.stringify(x)))],perf=c.performanceDiagnostics||{};
  $('updated').textContent='News-Diagnose: '+dateCH(n.updatedAt)+' · CVE: '+dateCH(c.updatedAt);
  const rows=[
  card('News-Quellen',failures.length?`${failures.length} auffällige Quellen`:'Keine Fehler gemeldet',failures.length?failures.join(' · '):'Gemäss letztem News-Diagnoselauf',!!failures.length),
  card('News-Kandidaten',n.uniqueCandidates??'–','Auf Startseite ausgewählt: '+Object.values(n.selectedPerCategory||{}).reduce((a,b)=>a+Number(b||0),0)),
  card('News-Archiv',na?.count??'Noch nicht erzeugt','Archivierte, als relevant klassifizierte Meldungen'),
- card('NVD-Zeitfenster',nvdKnown===true?'Abgeschlossen':nvdKnown===false?'Unvollständig':'Unbekannt','Status des letzten abgefragten Zeitfensters',nvdKnown===false),
- card('NVD-Nachholbedarf',c.nvdCatchupPending?'Noch offen':'Keiner gemeldet','Fortschritt: '+(c.nvdWatermarkThrough||'unbekannt'),!!c.nvdCatchupPending),
  card('CVE-Archiv',ca?.count??'Noch nicht erzeugt','Bisher archivierte CVE-Datensätze'),
- card('KEV-Nachrecherche',kev.deferred??'–','Offene historische Abfragen; kein Fehler allein aufgrund des Rückstands'),
- card('Historische NVD-Suche',retr.historicalDeferred??'–','Zurückgestellte Suchpositionen'),
  card('Letzter CVE-Lauf',perf.mode||'–','Python-Dauer: '+(perf.totalSeconds??'unbekannt')+' Sekunden'),
  card('Letzter Vertiefungslauf',c.lastDeepAt?dateCH(c.lastDeepAt):'Noch nicht dokumentiert','Historische Anreicherung im Deep-Modus')
  ];$('grid').replaceChildren(...rows);renderNewsQuality(n);renderCyberHealth(ci);renderHistory(m)
