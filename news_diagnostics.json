@@ -1,14 +1,19 @@
 {
-  "updatedAt": "2026-12-31T05:10:47.886376+00:00",
-  "feedFailures": [],
-  "rawCandidates": 663,
-  "uniqueCandidates": 597,
+  "updatedAt": "2026-12-31T06:10:49.060993+00:00",
+  "feedFailures": [
+    "Google News / Microsoft 365",
+    "Google News / Cloud",
+    "Computerwoche",
+    "Netzwoche / Firmen"
+  ],
+  "rawCandidates": 660,
+  "uniqueCandidates": 589,
   "selectedPerCategory": {
     "Security": 10,
     "Microsoft 365": 8,
     "IT Schweiz": 10,
     "Cloud": 10,
-    "Trends": 3,
+    "Trends": 4,
     "Markt": 10,
     "Firmen": 10,
     "Personen": 7
@@ -22,64 +27,64 @@
       "note": "Rangliste vor der Vergabe an andere Kategorien; nicht mit der finalen Auswahl verwechseln.",
       "selectedArticles": [
         {
+          "title": "CISA bestätigt: Hacker nutzen kritische SonicWall-Schwachstelle aus – Patch-Frist am 31. Dezember",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNOFo3d0RJSHhhMUVaczBoQTFiMWZqTUJxNVpfOGlXenpZdGdwZTIxVGJvRDZwUWdJYlBWMXVRZlpNT1BuMXV3MXY4UkV2VWNodDJJX3VCamxacGstMF85OE1CN1BHcEVDRUV4Qmt0bnY2aGduUktRNGlfYWdlY194X1E1dkhoSUZuMW5fM3lvSHN1eTgwbTZrbUNkYkp2UEd4NGxrMmNR?oc=5",
+          "published": "2026-12-30T23:25:48+00:00",
+          "priorityScore": 101.95
+        },
+        {
           "title": "VMware vCenter: CISA meldet aktive Ausnutzung und setzt Frist bis 2. Januar",
           "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZmhlWDVXMXFFdEROQnRYY25LTmZ0NFlqSnhYZWdHZS1vRGVuS0JLeXpXTlRDVFJ4cWtwZUpFai1OUGsybGtaVUw0U0JCT1ZqczdxY0dFUHlOWERrdk9OSlpWLXY4MGdOU0l4SjVhR1B4RTNEM0d1X3ZYcnJ2SWU1a19lQXNzOGNWb0VsT2NRUEppZDE4UFY0OGM2YjVxby05N1d4SDVqRTdHaFJGTzl4UXdma0J3dmRydTBRWG5vYw?oc=5",
           "published": "2026-12-30T20:42:05+00:00",
-          "priorityScore": 78.913
+          "priorityScore": 78.313
         },
         {
           "title": "Cyberattacke auf Dienstleister enthüllt Kontakte von Union und AfD",
           "url": "https://heise.de/news/CleverReach-Kontakte-von-unter-anderem-AfD-und-Union-ausgeleitet-11573137.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
           "published": "2026-12-30T12:40:00+00:00",
-          "priorityScore": 82.092
+          "priorityScore": 81.492
         },
         {
           "title": "(g+) Security: Die Gitlab-Lücke ist geschlossen, das Risiko bleibt",
           "url": "https://golem.de/news/security-die-gitlab-luecke-ist-geschlossen-das-risiko-bleibt-2612-216807.html",
           "published": "2026-12-30T12:30:02+00:00",
-          "priorityScore": 81.992
+          "priorityScore": 81.392
         },
         {
           "title": "Sift und Glistening Summit: Weitere Malware in Claude Desktop entdeckt",
           "url": "https://golem.de/news/sift-und-glistening-summit-weitere-malware-in-claude-desktop-entdeckt-2612-216836.html",
           "published": "2026-12-30T12:17:01+00:00",
-          "priorityScore": 81.862
+          "priorityScore": 81.262
         },
         {
           "title": "Citrix meldet Hackerangriff auf Cloud-Dienst über bekannte Sicherheitslücke – Kundendaten gestohlen",
           "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMWhmcEphb3pMRldDWGdPYXFLeXJSNUVGNFVuTzhZc1hSMlo0WVNDTU5YaGVMNllHQmh1ckdBSEFfckRqZVpfSEFhdlR4QWVSWms5TXBrVkZSTUhYZ09zaDhJcUNGT0UzN3I4Y2xxUWs3MnNfN1FkbmJfQTdRd19mNnB3OG5fZDNnYlg3VURWM2ZuVUsxaDR1cXFLa3RLRFBoU3pZdmliaw?oc=5",
           "published": "2026-12-30T11:36:46+00:00",
-          "priorityScore": 95.46
+          "priorityScore": 94.859
         },
         {
           "title": "heise-Angebot: secIT 2027: Das ist die neue Bühne von c’t und heise security",
           "url": "https://heise.de/news/secIT-2027-Das-ist-die-neue-Buehne-von-c-t-und-heise-security-11566306.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
           "published": "2026-12-30T07:00:00+00:00",
-          "priorityScore": 78.692
+          "priorityScore": 78.092
         },
         {
           "title": "Rocket Terminal Emulator Web, CVE-2026-155261 wird ausgenutzt. Auf 10.3.1.5 aktualisieren",
           "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNVWRIUlo0by1DYjJFWWs3d3BudWRTLVJ4OFZPREFyWWFTMFBER2Y0dnlrZkhzOW9jZnkyTC1EQ1J6YlYxeHByWVh2RDJEMWVXNTdncnFCdFFvNWhtMXdPS3JBUUE0MlAxNXYxQjQ0WmJjeXBIZHBPZXZwazZybDdFbGRTaUVTNFd1bE1YNXdnd0RfY3hxNlgwbkRxRTRXNVZKVTVaRDNydWNTVEsxdXA3OVdpUTZCeGhnTkE?oc=5",
           "published": "2026-12-30T05:05:04+00:00",
-          "priorityScore": 103.543
-        },
-        {
-          "title": "IT-Sicherheit 2027: Tempo & Sorgfalt - it-daily.net",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE40RXZzSGFPd2YxQkk3NXBmTnU0ZlBXRklRSkxrc1l4N2h0VlNXRWhVWGsyWWJaejBoRmwwZlkzTnA1cDBqU05yZWZWRlpxaWMzczFQNEtFeEpjUWdkQmN0NXJGdWlfNjZxd1FWYTJXeFpoM1o3OGNoWFNCXzI?oc=5",
-          "published": "2026-12-30T04:22:33+00:00",
-          "priorityScore": 77.118
+          "priorityScore": 102.942
         },
         {
           "title": "Codeberg-Angriff: Forgejo stopft kritische Zero-Day-Lücke - it-daily.net",
           "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1WVm9ybFhydFgyMkpGSUhLNGFhSHlHZGpDOGI3VXQzekVzVFpfcTVROExrYXZFc0oxZDBEeVdkQ09mQmRZSnFaNWt5VE9UQWpBMHpxR1FmZTdNdEtndHhoT1FRUThIUDlXMzVaM0M3SE1LY1dGNmhn?oc=5",
           "published": "2026-12-29T18:13:00+00:00",
-          "priorityScore": 83.022
+          "priorityScore": 82.422
         },
         {
           "title": "Hypervisor-Sicherheit und Zero-Day-Schutz für VMware Cloud Foundation",
           "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRkxZQjhSZU1jMEpQUldCQ2hvcWVEYzhZbEd2YnRkLWpIUHdhZ3JKS2pYVm1LVEFBY3FJLXluUl96QWdYYm5WUzc1VWFHcEd6NXRhelJBY0piV2lCWDgyUUJ3Q3g0WEk0ZS1wb1NIS3BVT2xpRTRubHdFb2gtZ3l1QzNrVFVHYW5UUE5Sa0E2cmNNREhncVpBVnBUVG15cGVOVW40?oc=5",
           "published": "2026-12-28T10:18:11+00:00",
-          "priorityScore": 77.874
+          "priorityScore": 77.274
         }
       ]
     },
@@ -94,31 +99,31 @@
           "title": "(g+) Security: Wie KI das Kräfteverhältnis zwischen Banken und Hackern verändert",
           "url": "https://golem.de/news/security-wie-ki-das-kraefteverhaeltnis-zwischen-banken-und-hackern-veraendert-2612-216810.html",
           "published": "2026-12-29T17:00:01+00:00",
-          "priorityScore": 48.292
+          "priorityScore": 47.692
         },
         {
           "title": "Microsoft Teams: Admins bestimmen jetzt gesperrte Dateitypen - it-daily.net",
           "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAydDN3ejZKMzZtQXZZZnlUNjdjNnNJal9qRlVna0Q4czJsemdLQWYwQm9IUS05Skxlc0QyZExVbmtWd0JmNXBsWEc5V0VETmtGeVVtZnl0dHNOeF9mWFFIa01EME5ibjVVWkZ0N2ZCcDN6Y0RSZGlkdjdhdw?oc=5",
           "published": "2026-12-29T11:29:00+00:00",
-          "priorityScore": 74.982
+          "priorityScore": 74.382
         },
         {
           "title": "Exchange Online: Alte SMTP-Anmeldung endet ab Januar",
           "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1vd1NoYTlGR04xMUROaXlpME9KakhLWVo1cEN4eVdab3NweUVrclhUU2RMdWpBSkpPekQ4QmZueHljNmlCTy1XSmhhWXB5cVZlUzhMTDNrS1A2MWI5d3I3MWZ3ZGIxN3phWTg2YmpqTTc?oc=5",
           "published": "2026-12-28T15:20:21+00:00",
-          "priorityScore": 76.896
+          "priorityScore": 76.295
         },
         {
           "title": "Exchange Online: Ende der einfachen SMTP-Authentifizierung",
           "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPXzk2TTFFejlwNUdrcVhLTXdvdzlESFA1WlRjVFVDeFp5V3FUZE9HV01uVVpPRWxBQ0hBUXE3OFRIaW9OeUpfdWhuLUVWYmVfU29ybWdmbUxZYzVKZkNsVTZaeGtJNzhSZEV3YUNaZU9GSE14MkYwVDRuSVZLZW4tMExGY05KV21HWEN5eURBdVExalBZazc4b0c1MkJBUHVBQ09kVmRGS205NzVxUjFrQ3Q4NXpuWVJUSHc?oc=5",
           "published": "2026-12-28T14:57:05+00:00",
-          "priorityScore": 76.663
+          "priorityScore": 76.063
         },
         {
           "title": "OneDrive und SharePoint: Microsoft setzt bei der Entwicklung auf KI-Agenten - BornCity",
           "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOd2ZjNEJqX0FTcUprTktBRGlXVXotWjNtaHVCQndSMTdGcklUbW1CUnMwSE82R0pIVU5Vd19TMFVQMnFST2wxbXV4ZkJRbWd2TGdQdjBPRU9LdGptX2ZhZnlJcXN0WFNvWFBEbUh6dGo5MGdvc2xuNjVOYVBEcFRuVFc2cm9HcUc0YTcwVUJXTDZqUjNaMXZRWTVUc2JFMERPNXlV?oc=5",
           "published": "2026-12-27T08:00:08+00:00",
-          "priorityScore": 58.093
+          "priorityScore": 57.493
         },
         {
           "title": "Demon Cookies: Phishing-Kit hebelt MFA bei Microsoft 365 aus - it-daily.net",
@@ -142,33 +147,33 @@
     },
     "IT Schweiz": {
       "target": 10,
-      "eligibleUniqueCandidates": 82,
+      "eligibleUniqueCandidates": 83,
       "selectedCount": 10,
       "rankingMethod": "priority_score",
       "note": "Rangliste vor der Vergabe an andere Kategorien; nicht mit der finalen Auswahl verwechseln.",
       "selectedArticles": [
         {
+          "title": "Künstliche Intelligenz in der Schweiz: vier Herausforderungen für 2027 - SWI swissinfo.ch",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNa2lHZGx0NEdfbWRjS3NZa3I5ci1ZNTQyTUp2RU1TM1hacXduN2lSRFRIaEk1U1hibGh1LTJPclc2ZXNJQWl6UXA1WGc0dGNEZGxoSXkycERnZnZTZUdsREhwUVlJbjZ0WWptZTFoczRfanRwZUJqckltZVhuTVJ1ZGRYRjNSZERRd2ttYWc3cEF5Y2VxSllfTUd0X3R6NWxmQ0lGdTZGTnFGQlAyVjFrOTdKMEUzR2pQYnBUcE55cW1YZ1ROMURnbWV3?oc=5",
+          "published": "2026-12-31T05:00:00+00:00",
+          "priorityScore": 104.292
+        },
+        {
           "title": "SECO-Studie: 18 Prozent der Schweizer KMU haben in KI investiert – Ausblick 2027",
           "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOdmZnbHA3cUFrN1N1aHpZWDF4V3oyNnpia3A0aTQ0dXpMMWZVWFdydlJDN1lLTVo5SXJVQm1TLWoyRmlSdUF3MlNOd3JsT002N1F2a3VQM0N4RkJnMkQ4MDFMUkVWck41X0VGS2owZmFLaWhMdV80a3k4bUZ5ZUpyUGw3d21HOHBzTERz?oc=5",
           "published": "2026-12-30T07:48:54+00:00",
-          "priorityScore": 92.181
+          "priorityScore": 91.581
         },
         {
           "title": "Firmencheck.ai ermöglicht die kostenlose Prüfung der KI-Sichtbarkeit Schweizer Unternehmen in fünf führenden KI-Systemen",
           "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNN2lWa1JHYkY1aFRacVF0UUdQd1ZyT25Ubl9HVUxodmE5WHdYajRiVGNwZ3dDTk1CNGgzYjFVeDZJckVZOVBJNzhPRGFFZ2U3WDRhVVZzNW5YNnpYV0g0YThRSjRWb1pNMkVsWkd2amgyWEJjaXFuSWR5aFNQMFhsZW1CX3ZWeXdNYmVmckt6MDlnc3h0RGRjYmtaRS0yTVZOV01fTXBMZ0R1TDdZTTR4Q3RQb3hZSTNBa3NxVnNQVjNVTnFraEtZek43RUVIN0FETUtiNkhwRkVuRkc5OUQyVnI2bVZHQ3BXenFXRWt4RUlaaE03RUdpNVBxVk4yOVl4OE04NGEzR09PbUM1?oc=5",
           "published": "2026-12-29T15:19:00+00:00",
-          "priorityScore": 82.282
+          "priorityScore": 81.682
         },
         {
           "title": "Galli Group übernimmt ICT-Dienstleister DOS Group - Swiss IT Reseller",
           "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPeEZ3cFNCYlFqM3gweGZJalhzZC1TZGd2dU1LaWZuRHNQMGJQSENjODktbEZqZVNUcXJJYjRmS0Z3TklXUkEwSWJWQkVEeGxOTDhZdGNRR1l3eVNRZmFUM1BuSVRtTEc0Z3Z4WFk4ZDVJY1dRbmVyLTBOalBjcGZsNFByalc3ODQ5VmtMc2VEMVgza0FqbDQzVk1RVlU?oc=5",
           "published": "2026-12-22T07:12:00+00:00",
-          "priorityScore": 80
-        },
-        {
-          "title": "Sabine Bührer übernimmt DACH-Vertrieb bei Dynatrace - Swiss IT Reseller",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOR19NbXc3UTl5UW9GSzk4UlF6ZjJKQnFJUl9JaWM2VjYxM3Z4UkZkXy10b0lmM1BhTVRmOHVaR0EyUF9HRXRTSkYwSnlhVjdwNlJJc2ZUSVBBMDNvZE1DeThFa19QOEZpcmpjYW1YNTZ2M3M1LWdsRFNWNEEwdmw1ODFTWnlVOGhSNVZpamtaWjlSZUVobXBqN3drcGhyaGQ5?oc=5",
-          "published": "2026-12-18T08:00:00+00:00",
           "priorityScore": 80
         },
         {
@@ -220,43 +225,43 @@
           "title": "Citrix meldet Hackerangriff auf Cloud-Dienst über bekannte Sicherheitslücke – Kundendaten gestohlen",
           "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMWhmcEphb3pMRldDWGdPYXFLeXJSNUVGNFVuTzhZc1hSMlo0WVNDTU5YaGVMNllHQmh1ckdBSEFfckRqZVpfSEFhdlR4QWVSWms5TXBrVkZSTUhYZ09zaDhJcUNGT0UzN3I4Y2xxUWs3MnNfN1FkbmJfQTdRd19mNnB3OG5fZDNnYlg3VURWM2ZuVUsxaDR1cXFLa3RLRFBoU3pZdmliaw?oc=5",
           "published": "2026-12-30T11:36:46+00:00",
-          "priorityScore": 84.46
+          "priorityScore": 83.859
         },
         {
           "title": "Emissionen: Ölindustrie verdient an US-Regeln zum CO2-Preis",
           "url": "https://golem.de/news/emissionen-oelindustrie-verdient-an-us-regeln-zum-co2-preis-2612-216818.html",
           "published": "2026-12-29T15:24:02+00:00",
-          "priorityScore": 47.332
+          "priorityScore": 46.732
         },
         {
           "title": "Codex Cloud: iPhone-Apps per Chat bauen und direkt testen - it-daily.net",
           "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5DLXZEdzhmX1JKZ3FjdnlxamZIaUlMRVM0TTRkV3B3VkxrSTlmaEpVdmhWVnNPaExZamxtMFY0dGNMc0swZEJycENxNGNvcFNhTVJpMW56dVh3a1AzSi1ZVXc5c1FMWHQ3bUE?oc=5",
           "published": "2026-12-29T10:01:00+00:00",
-          "priorityScore": 69.102
+          "priorityScore": 68.502
         },
         {
           "title": "Zehn Jahre, 100 Systeme: Airbus zieht SAP in die Cloud - it-daily.net",
           "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBfS3VoRWFCeDU4bzFVbEh1eDRqY0NfV0cxNEFGSG5oaXQ2d0ZaVjM1NTBpQmdNOS1ORkY0OEJRMURJRDNRYm44a05LeVhBYW5HalVIb3BFUEhEaE45ODBHbm1WOWlUYXhwak9YMVJSaFYtUQ?oc=5",
           "published": "2026-12-28T13:30:59+00:00",
-          "priorityScore": 56.802
+          "priorityScore": 56.202
         },
         {
           "title": "Hypervisor-Sicherheit und Zero-Day-Schutz für VMware Cloud Foundation",
           "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRkxZQjhSZU1jMEpQUldCQ2hvcWVEYzhZbEd2YnRkLWpIUHdhZ3JKS2pYVm1LVEFBY3FJLXluUl96QWdYYm5WUzc1VWFHcEd6NXRhelJBY0piV2lCWDgyUUJ3Q3g0WEk0ZS1wb1NIS3BVT2xpRTRubHdFb2gtZ3l1QzNrVFVHYW5UUE5Sa0E2cmNNREhncVpBVnBUVG15cGVOVW40?oc=5",
           "published": "2026-12-28T10:18:11+00:00",
-          "priorityScore": 66.874
+          "priorityScore": 66.274
         },
         {
           "title": "Eigene Cloud statt Google Drive: Diese Tools machen es möglich – und wann es sich rechnet - t3n",
           "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQbmI3RUwwMUs0akp0QThOQkVhZG9JRDZaTmZvS0Z0NF9zRmFOUVBiazRHcmpWamlfTzBxakZIV3F5ZlIzdUdRd0ZwUU80RlVfa0ZQa0ZlaG54RzhjRE1JZzVTVnNPNGY2bGlWOGVzX2psNHhOSldsVFNwT1AyMHpRMmlTcGVYSWJqOWc?oc=5",
           "published": "2026-12-27T12:00:00+00:00",
-          "priorityScore": 41.492
+          "priorityScore": 40.892
         },
         {
           "title": "Kostenlose KI statt ChatGPT-Abo: Warum die Cloud dem eigenen Laptop weiter davonzieht - t3n",
           "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBRQTNZX1Vob3VWQzFkSmpaQnh6a0lwdExJNm5tVWpWSGhYSHJ1LXQ2Rm4yM2VscDQza3RucllMbkkzNl96MFBTT3hVZEppZGV6TGwyNGVMUHVKX0I3Z3pV?oc=5",
           "published": "2026-12-26T19:53:51+00:00",
-          "priorityScore": 31.831
+          "priorityScore": 31.23
         },
         {
           "title": "Spare hunderte Euro: 6 kostenlose Alternativen zur Adobe Creative Cloud für Kreative - t3n",
@@ -280,22 +285,28 @@
     },
     "Trends": {
       "target": 10,
-      "eligibleUniqueCandidates": 3,
-      "selectedCount": 3,
+      "eligibleUniqueCandidates": 4,
+      "selectedCount": 4,
       "rankingMethod": "priority_score",
       "note": "Rangliste vor der Vergabe an andere Kategorien; nicht mit der finalen Auswahl verwechseln.",
       "selectedArticles": [
         {
+          "title": "Künstliche Intelligenz in der Schweiz: vier Herausforderungen für 2027 - SWI swissinfo.ch",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNa2lHZGx0NEdfbWRjS3NZa3I5ci1ZNTQyTUp2RU1TM1hacXduN2lSRFRIaEk1U1hibGh1LTJPclc2ZXNJQWl6UXA1WGc0dGNEZGxoSXkycERnZnZTZUdsREhwUVlJbjZ0WWptZTFoczRfanRwZUJqckltZVhuTVJ1ZGRYRjNSZERRd2ttYWc3cEF5Y2VxSllfTUd0X3R6NWxmQ0lGdTZGTnFGQlAyVjFrOTdKMEUzR2pQYnBUcE55cW1YZ1ROMURnbWV3?oc=5",
+          "published": "2026-12-31T05:00:00+00:00",
+          "priorityScore": 94.292
+        },
+        {
           "title": "Anhörung von fünf KI-CEOs im US-Kongress im Februar",
           "url": "https://heise.de/news/Anhoerung-von-fuenf-KI-CEOs-im-US-Kongress-im-Februar-11573541.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
           "published": "2026-12-30T13:34:00+00:00",
-          "priorityScore": 60.632
+          "priorityScore": 60.032
         },
         {
           "title": "Brainstorming beim CCC: Wie können wir die KI-Zukunft mitgestalten?",
           "url": "https://heise.de/news/Brainstorming-beim-CCC-Wie-koennen-wir-die-KI-Zukunft-mitgestalten-11573377.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
           "published": "2026-12-30T11:34:00+00:00",
-          "priorityScore": 84.432
+          "priorityScore": 83.832
         },
         {
           "title": "Gründer und CEO sprechen über iWays Zukunft - Inside IT",
@@ -316,19 +327,19 @@
           "title": "KI-Nachfrage führt zu Engpässen bei Leiterplatten - it-daily.net",
           "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9hZjdSakp2UzEzclp1bHdGUTM3bWJRUXk0cVFsWkNhUUhZV3pVSUk2YlY3QzJkMUxPSW1zRUpZMUNKUVR5TWctSzYxYVc1M2xVMDBYZEtxRDlkUldscVc0UlBLaXNtWkdDNWhwY1JJSEZoNTRwWnp2QUd1RQ?oc=5",
           "published": "2026-12-30T07:44:01+00:00",
-          "priorityScore": 82.132
+          "priorityScore": 81.532
         },
         {
           "title": "Emissionen: Ölindustrie verdient an US-Regeln zum CO2-Preis",
           "url": "https://golem.de/news/emissionen-oelindustrie-verdient-an-us-regeln-zum-co2-preis-2612-216818.html",
           "published": "2026-12-29T15:24:02+00:00",
-          "priorityScore": 72.332
+          "priorityScore": 71.732
         },
         {
           "title": "Gekaufte Sterne: Amazon drängt Fake-Bewerter vom Markt - it-daily.net",
           "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1KY2dla1J6enp1MWNwNy1yQWE0LURERHdVeWxkOGZ3NnNNNEtyNFFlb0g2UFBNSlg0anFCUkpmYnk5WW90N1hXNVg4RUhidlhoSWVoMWZWMjZXb0d5NTgyQmdxTGZPdw?oc=5",
           "published": "2026-12-28T08:41:16+00:00",
-          "priorityScore": 53.905
+          "priorityScore": 53.304
         },
         {
           "title": "Micron steigert Umsatz um mehr als 350 Prozent - Swiss IT Reseller",
@@ -376,7 +387,7 @@
     },
     "Firmen": {
       "target": 10,
-      "eligibleUniqueCandidates": 28,
+      "eligibleUniqueCandidates": 27,
       "selectedCount": 10,
       "rankingMethod": "priority_score",
       "note": "Rangliste vor der Vergabe an andere Kategorien; nicht mit der finalen Auswahl verwechseln.",
@@ -385,55 +396,55 @@
           "title": "Zukunftsbarometer: Was kommt 2027 auf Unternehmen zu? - it-daily.net",
           "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNRXNCSnA3VUR5Z205WnJXdmN0a05KdlB1OURnWC1aeGhhaXRRX0s1ZEpyZC1WdE8wc0lpMWh5Wk10WFY0aFhoSEFMb2todzJONHpCa0gzeHRUOEdtMFJ0MkFSRm9QWFp5bl9DbFd3N0xERWNiS3hIRld6NWViMDdiV1Z4cDBvVmp1cTY3LWgxM1Z1UQ?oc=5",
           "published": "2026-12-31T04:34:40+00:00",
-          "priorityScore": 94.639
+          "priorityScore": 94.038
         },
         {
           "title": "Citrix meldet Hackerangriff auf Cloud-Dienst über bekannte Sicherheitslücke – Kundendaten gestohlen",
           "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMWhmcEphb3pMRldDWGdPYXFLeXJSNUVGNFVuTzhZc1hSMlo0WVNDTU5YaGVMNllHQmh1ckdBSEFfckRqZVpfSEFhdlR4QWVSWms5TXBrVkZSTUhYZ09zaDhJcUNGT0UzN3I4Y2xxUWs3MnNfN1FkbmJfQTdRd19mNnB3OG5fZDNnYlg3VURWM2ZuVUsxaDR1cXFLa3RLRFBoU3pZdmliaw?oc=5",
           "published": "2026-12-30T11:36:46+00:00",
-          "priorityScore": 59.46
+          "priorityScore": 58.859
         },
         {
           "title": "Film-KI-Engineer Matthias Weiner: \"Nichts ist schlimmer, als gar nicht erst anzufangen\"",
           "url": "https://golem.de/news/film-ki-engineer-matthias-weiner-nichts-ist-schlimmer-als-gar-nicht-erst-anzufangen-2612-216800.html",
           "published": "2026-12-30T09:30:01+00:00",
-          "priorityScore": 58.192
+          "priorityScore": 57.592
         },
         {
           "title": "Proofpoint schließt Übernahme von Varonis ab - it-daily.net",
           "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5jODNXNDdBZ2NHY3JqNXk5Mml1SHNTZGMwZUxQZEx1WDQ5MmRTME00VjEzLXltY1lTZWU2XzZYRWN1R01BV1hjaDNDYUdOdnp4clNZcTJESks0TV9fc0sxaVROUzRRelZ1cUZiNlViQy1vQQ?oc=5",
           "published": "2026-12-30T05:07:36+00:00",
-          "priorityScore": 80.568
+          "priorityScore": 79.968
         },
         {
           "title": "Firmencheck.ai ermöglicht die kostenlose Prüfung der KI-Sichtbarkeit Schweizer Unternehmen in fünf führenden KI-Systemen",
           "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNN2lWa1JHYkY1aFRacVF0UUdQd1ZyT25Ubl9HVUxodmE5WHdYajRiVGNwZ3dDTk1CNGgzYjFVeDZJckVZOVBJNzhPRGFFZ2U3WDRhVVZzNW5YNnpYV0g0YThRSjRWb1pNMkVsWkd2amgyWEJjaXFuSWR5aFNQMFhsZW1CX3ZWeXdNYmVmckt6MDlnc3h0RGRjYmtaRS0yTVZOV01fTXBMZ0R1TDdZTTR4Q3RQb3hZSTNBa3NxVnNQVjNVTnFraEtZek43RUVIN0FETUtiNkhwRkVuRkc5OUQyVnI2bVZHQ3BXenFXRWt4RUlaaE03RUdpNVBxVk4yOVl4OE04NGEzR09PbUM1?oc=5",
           "published": "2026-12-29T15:19:00+00:00",
-          "priorityScore": 86.282
+          "priorityScore": 85.682
         },
         {
           "title": "Gamedev: KI könnte Singleplayer-Spiele unter Druck setzen",
           "url": "https://golem.de/news/gamedev-ki-koennte-singleplayer-spiele-unter-druck-setzen-2612-216815.html",
           "published": "2026-12-29T15:09:02+00:00",
-          "priorityScore": 47.182
+          "priorityScore": 46.582
         },
         {
           "title": "Eigenleben von KI-Agenten: OpenAI gab offenbar massive Nachhilfe",
           "url": "https://heise.de/news/OpenAI-Mitarbeiter-ermutigte-eigenwillige-KI-Agenten-11572947.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
           "published": "2026-12-29T13:00:00+00:00",
-          "priorityScore": 45.892
+          "priorityScore": 45.292
         },
         {
           "title": "KI: Vom Hype zur Realität in Unternehmen - it-daily.net",
           "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5fRWJPQnltZDltRklLNVRuandsdTAwSUFVR1Y5Q0VfcUJhLTZ2UTlSNkNXUFo2bUNZMVU4bFMyR0szTjdqUGxOUm0tV1I3ZWpvOGRGdUJCQXVlV0pOZDl4NDB0OVhsNmtiYTZpUjlKRE1rNTNpS1E?oc=5",
           "published": "2026-12-29T12:16:18+00:00",
-          "priorityScore": 70.455
+          "priorityScore": 69.855
         },
         {
           "title": "Shadow AI im Job: Warum Mitarbeiter heimlich KI nutzen – und was die IT jetzt tun muss - t3n",
           "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQYnpFWDJzbVFFVjdDR3lYcS03bDJ0ZnY0Mk04eXVNMmV0UHB6QzFTaUJ5b2l3OHVvaHRZaXBobkFUZzY4X2ZxWmkyYy11Sk5LakJaQ1VkVUJwa2htYUJtSGRjT1ZOTkF0a0laSF8zRWU1dmYtLW9tTDh3MlpCelM2UHZsVl8?oc=5",
           "published": "2026-12-28T08:00:00+00:00",
-          "priorityScore": 53.492
+          "priorityScore": 52.892
         },
         {
           "title": "Huber+Suhner schliesst Übernahme von Connected Intelligence ab - Swiss IT Reseller",
@@ -910,7 +921,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 16,
-          "priorityScore": 60.712,
+          "priorityScore": 60.112,
           "target": 10
         }
       }
@@ -930,8 +941,8 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "Trends": {
-          "rankBeforeAllocation": 2,
-          "priorityScore": 60.632,
+          "rankBeforeAllocation": 3,
+          "priorityScore": 60.032,
           "target": 10
         }
       }
@@ -984,8 +995,8 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "Security": {
-          "rankBeforeAllocation": 4,
-          "priorityScore": 82.092,
+          "rankBeforeAllocation": 5,
+          "priorityScore": 81.492,
           "target": 10
         }
       }
@@ -1026,7 +1037,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 17,
-          "priorityScore": 59.662,
+          "priorityScore": 59.062,
           "target": 10
         }
       }
@@ -1057,8 +1068,8 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "Trends": {
-          "rankBeforeAllocation": 1,
-          "priorityScore": 84.432,
+          "rankBeforeAllocation": 2,
+          "priorityScore": 83.832,
           "target": 10
         }
       }
@@ -1122,8 +1133,8 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "Security": {
-          "rankBeforeAllocation": 8,
-          "priorityScore": 78.692,
+          "rankBeforeAllocation": 9,
+          "priorityScore": 78.092,
           "target": 10
         }
       }
@@ -1298,7 +1309,7 @@
       "categoryRankings": {
         "Firmen": {
           "rankBeforeAllocation": 10,
-          "priorityScore": 45.892,
+          "priorityScore": 45.292,
           "target": 10
         }
       }
@@ -1438,7 +1449,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 19,
-          "priorityScore": 56.882,
+          "priorityScore": 56.282,
           "target": 10
         }
       }
@@ -1457,7 +1468,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 35,
-          "priorityScore": 33.862,
+          "priorityScore": 33.262,
           "target": 10
         }
       }
@@ -1553,7 +1564,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 16,
-          "priorityScore": 74.712,
+          "priorityScore": 74.112,
           "target": 10
         }
       }
@@ -1571,8 +1582,8 @@
       "selectionReason": "same_or_similar_story_already_selected",
       "categoryRankings": {
         "Security": {
-          "rankBeforeAllocation": 4,
-          "priorityScore": 96.092,
+          "rankBeforeAllocation": 5,
+          "priorityScore": 95.492,
           "target": 10
         }
       }
@@ -1591,7 +1602,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 17,
-          "priorityScore": 73.662,
+          "priorityScore": 73.062,
           "target": 10
         }
       }
@@ -1654,7 +1665,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 19,
-          "priorityScore": 70.882,
+          "priorityScore": 70.282,
           "target": 10
         }
       }
@@ -1673,7 +1684,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 35,
-          "priorityScore": 47.862,
+          "priorityScore": 47.262,
           "target": 10
         }
       }
@@ -1758,7 +1769,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 36,
-          "priorityScore": 33.642,
+          "priorityScore": 33.042,
           "target": 10
         }
       }
@@ -1777,7 +1788,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 20,
-          "priorityScore": 55.392,
+          "priorityScore": 54.792,
           "target": 10
         }
       }
@@ -1885,8 +1896,8 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "Security": {
-          "rankBeforeAllocation": 5,
-          "priorityScore": 81.992,
+          "rankBeforeAllocation": 6,
+          "priorityScore": 81.392,
           "target": 10
         }
       }
@@ -1906,8 +1917,8 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "Security": {
-          "rankBeforeAllocation": 6,
-          "priorityScore": 81.862,
+          "rankBeforeAllocation": 7,
+          "priorityScore": 81.262,
           "target": 10
         }
       }
@@ -1983,7 +1994,7 @@
       "categoryRankings": {
         "Firmen": {
           "rankBeforeAllocation": 7,
-          "priorityScore": 58.192,
+          "priorityScore": 57.592,
           "target": 10
         }
       }
@@ -2104,12 +2115,12 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 12,
-          "priorityScore": 70.292,
+          "priorityScore": 69.692,
           "target": 10
         },
         "Microsoft 365": {
           "rankBeforeAllocation": 5,
-          "priorityScore": 48.292,
+          "priorityScore": 47.692,
           "target": 10
         }
       }
@@ -2132,12 +2143,12 @@
       "categoryRankings": {
         "Cloud": {
           "rankBeforeAllocation": 5,
-          "priorityScore": 47.332,
+          "priorityScore": 46.732,
           "target": 10
         },
         "Markt": {
           "rankBeforeAllocation": 2,
-          "priorityScore": 72.332,
+          "priorityScore": 71.732,
           "target": 10
         }
       }
@@ -2158,7 +2169,7 @@
       "categoryRankings": {
         "Firmen": {
           "rankBeforeAllocation": 9,
-          "priorityScore": 47.182,
+          "priorityScore": 46.582,
           "target": 10
         }
       }
@@ -2199,7 +2210,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 27,
-          "priorityScore": 46.622,
+          "priorityScore": 46.022,
           "target": 10
         }
       }
@@ -2251,7 +2262,7 @@
       "categoryRankings": {
         "IT Schweiz": {
           "rankBeforeAllocation": 14,
-          "priorityScore": 71.292,
+          "priorityScore": 70.692,
           "target": 10
         }
       }
@@ -2270,7 +2281,7 @@
       "categoryRankings": {
         "IT Schweiz": {
           "rankBeforeAllocation": 17,
-          "priorityScore": 56.892,
+          "priorityScore": 56.292,
           "target": 10
         }
       }
@@ -2289,7 +2300,7 @@
       "categoryRankings": {
         "IT Schweiz": {
           "rankBeforeAllocation": 18,
-          "priorityScore": 42.492,
+          "priorityScore": 41.892,
           "target": 10
         }
       }
@@ -2313,18 +2324,18 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "Security": {
-          "rankBeforeAllocation": 2,
-          "priorityScore": 95.46,
+          "rankBeforeAllocation": 3,
+          "priorityScore": 94.859,
           "target": 10
         },
         "Cloud": {
           "rankBeforeAllocation": 1,
-          "priorityScore": 84.46,
+          "priorityScore": 83.859,
           "target": 10
         },
         "Firmen": {
           "rankBeforeAllocation": 6,
-          "priorityScore": 59.46,
+          "priorityScore": 58.859,
           "target": 10
         }
       }
@@ -2364,7 +2375,7 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "Security": {
-          "rankBeforeAllocation": 30,
+          "rankBeforeAllocation": 29,
           "priorityScore": 36,
           "target": 10
         },
@@ -2392,13 +2403,13 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "Security": {
-          "rankBeforeAllocation": 9,
-          "priorityScore": 77.874,
+          "rankBeforeAllocation": 10,
+          "priorityScore": 77.274,
           "target": 10
         },
         "Cloud": {
           "rankBeforeAllocation": 3,
-          "priorityScore": 66.874,
+          "priorityScore": 66.274,
           "target": 10
         }
       }
@@ -2471,7 +2482,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 1,
-          "priorityScore": 103.543,
+          "priorityScore": 102.942,
           "target": 10
         }
       }
@@ -2501,7 +2512,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 13,
-          "priorityScore": 65.793,
+          "priorityScore": 65.193,
           "target": 10
         }
       }
@@ -2511,17 +2522,6 @@
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1KNFJzYmw2WnVXOG1WZFRfWlNFVDNDUE9UNVVidUVjRkU4aUQxTEFuZFU5UHFpX0xPRldPb3MyU2E2VGZvZXdFM2xoNElYbmJRWlZDZGVrbFpSMTNBcjZad3o3Uld4ZzhXU3JYNFI3ZnZWSm8?oc=5",
       "source": "mspbusiness.com",
       "published": "2026-12-28T06:41:00+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
-      "title": "Angreifer nutzen UI-TARS-Lücke aus – npm-Pakete bleiben ungepatcht",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNVjQxLVhWZjJ1OF9Ea3RRd2NlMTF2T0NHQVFDUmdYTWNURVltNG05dmRDNEFoeUczNUVId01jcWZqSTBCY25nT3paRnQxY1JDRDNDYXY4aE1tNDNoUkRyeXZTdGh4SFZ2X3NsSW4zd3h2cFdWS3Bfekg1UFFfY3pyY2dtcl9sUDhsWThiUktkcVRDYUtpcHNQdXI4akFJaDNsSFhOS2JR?oc=5",
-      "source": "IT Journal",
-      "published": "2026-12-29T16:29:23+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -2541,8 +2541,29 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "Security": {
-          "rankBeforeAllocation": 31,
+          "rankBeforeAllocation": 30,
           "priorityScore": 36,
+          "target": 10
+        }
+      }
+    },
+    {
+      "title": "CISA bestätigt: Hacker nutzen kritische SonicWall-Schwachstelle aus – Patch-Frist am 31. Dezember",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNOFo3d0RJSHhhMUVaczBoQTFiMWZqTUJxNVpfOGlXenpZdGdwZTIxVGJvRDZwUWdJYlBWMXVRZlpNT1BuMXV3MXY4UkV2VWNodDJJX3VCamxacGstMF85OE1CN1BHcEVDRUV4Qmt0bnY2aGduUktRNGlfYWdlY194X1E1dkhoSUZuMW5fM3lvSHN1eTgwbTZrbUNkYkp2UEd4NGxrMmNR?oc=5",
+      "source": "CEO Economy",
+      "published": "2026-12-30T23:25:48+00:00",
+      "eligibleCategories": [
+        "Security"
+      ],
+      "selectedCategories": [
+        "Security"
+      ],
+      "status": "selected",
+      "selectionReason": "selected_for_category",
+      "categoryRankings": {
+        "Security": {
+          "rankBeforeAllocation": 2,
+          "priorityScore": 101.95,
           "target": 10
         }
       }
@@ -2611,8 +2632,8 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "Security": {
-          "rankBeforeAllocation": 7,
-          "priorityScore": 78.913,
+          "rankBeforeAllocation": 8,
+          "priorityScore": 78.313,
           "target": 10
         }
       }
@@ -2644,7 +2665,7 @@
       "categoryRankings": {
         "Microsoft 365": {
           "rankBeforeAllocation": 1,
-          "priorityScore": 76.896,
+          "priorityScore": 76.295,
           "target": 10
         }
       }
@@ -2665,7 +2686,7 @@
       "categoryRankings": {
         "Microsoft 365": {
           "rankBeforeAllocation": 2,
-          "priorityScore": 76.663,
+          "priorityScore": 76.063,
           "target": 10
         }
       }
@@ -2707,8 +2728,8 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 1,
-          "priorityScore": 92.181,
+          "rankBeforeAllocation": 2,
+          "priorityScore": 91.581,
           "target": 10
         }
       }
@@ -2730,13 +2751,13 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 2,
-          "priorityScore": 82.282,
+          "rankBeforeAllocation": 3,
+          "priorityScore": 81.682,
           "target": 10
         },
         "Firmen": {
           "rankBeforeAllocation": 2,
-          "priorityScore": 86.282,
+          "priorityScore": 85.682,
           "target": 10
         }
       }
@@ -2821,7 +2842,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 26,
-          "priorityScore": 46.642,
+          "priorityScore": 46.042,
           "target": 10
         }
       }
@@ -2849,10 +2870,10 @@
       "categoryRankings": {}
     },
     {
-      "title": "MSI Cubi NUC AI+ (3MG) mit Core Ultra 9 386H im Test - ComputerBase",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNR1RoSUdtRFdsQ2FpM2RQY2p2TTFIVVkzbFREZVVqR05yakdBVlItb21MQ2ZLZmJDaWlfdWx5M2Jjc18wNTB5TU1CZFVMaUYtVU9Wdm91Vkd0bkc0WS1IT2tMejdmTndLX25SaTVQU1BEekdvZjJxVWpZVnhmWUQ1aHhidmlXb2ItSy02WVVvOUs?oc=5",
+      "title": "Volkswagen: Der neue elektrische Kleinwagen heißt ID. Up - ComputerBase",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQanNjOVV6VUpuOHdWV3lPZUh1VHNmaTBrX3JBTnl4dFpIajJEVVNDWmFCNVF3Y3lOS0lpMG02eXo4Zm9ORWRGUk40aGJmQ0VSVmt5N2ozc2JTRWVxUWplVjhnaWdEMDN4TUFJVWYtTjBwOVliQ0U4amJwaGtaNzJjRGdtMnd0TmRmWnFpWk9wbHEwSmpvZW93NzRaYURKbnFYdk1wa3Nyek5RVm8?oc=5",
       "source": "ComputerBase",
-      "published": "2026-12-30T11:00:00+00:00",
+      "published": "2026-12-29T11:00:00+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -2860,10 +2881,10 @@
       "categoryRankings": {}
     },
     {
-      "title": "Volkswagen: Der neue elektrische Kleinwagen heißt ID. Up - ComputerBase",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQanNjOVV6VUpuOHdWV3lPZUh1VHNmaTBrX3JBTnl4dFpIajJEVVNDWmFCNVF3Y3lOS0lpMG02eXo4Zm9ORWRGUk40aGJmQ0VSVmt5N2ozc2JTRWVxUWplVjhnaWdEMDN4TUFJVWYtTjBwOVliQ0U4amJwaGtaNzJjRGdtMnd0TmRmWnFpWk9wbHEwSmpvZW93NzRaYURKbnFYdk1wa3Nyek5RVm8?oc=5",
+      "title": "MSI Cubi NUC AI+ (3MG) mit Core Ultra 9 386H im Test - ComputerBase",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNR1RoSUdtRFdsQ2FpM2RQY2p2TTFIVVkzbFREZVVqR05yakdBVlItb21MQ2ZLZmJDaWlfdWx5M2Jjc18wNTB5TU1CZFVMaUYtVU9Wdm91Vkd0bkc0WS1IT2tMejdmTndLX25SaTVQU1BEekdvZjJxVWpZVnhmWUQ1aHhidmlXb2ItSy02WVVvOUs?oc=5",
       "source": "ComputerBase",
-      "published": "2026-12-29T11:00:00+00:00",
+      "published": "2026-12-30T11:00:00+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -3025,17 +3046,6 @@
       "categoryRankings": {}
     },
     {
-      "title": "Weihnachts-Rätsel 2026: Auf die Plätze. Fertig. Schnitzeljagd! - ComputerBase",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQR0tOZXE1T2hQdkJJbTlxNzBzYVhSRDY4SUtjS3hYNU9MRkI1SnN3VkNrVW53SW1zOTIzSXlJMUU3ZTNNZVJhYlY3SHZhT1ZvZ1pFdFhzUTVDZDlUX21xbllETmt3VmhBaWhRMGdSSkZCby0tamtUdkpXWWxHX255Z0NMNVA3eUhpSVJ3?oc=5",
-      "source": "ComputerBase",
-      "published": "2026-12-26T09:00:00+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
       "title": "Entfernungsmessung per WLAN: 1-Euro-Chip liefert auf 1,5 Nanosekunden genaue Zeitstempel - ComputerBase",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWGNsZFBaYlkzblJRNFpHU2psTVA3R216MDlxdnVQOTc2aXF6emw5elBqZ0FoTFlJLUZUTm5rVksyRFVSNi10UElQSVE5NnowMHBrM1M1a1JOMzRvaUZFXzY0VFliRXNRZFVrUVdNeDFzVUNmYlpfUmRabzhIazZSZDRzTWNsUUY2ZlBYbXhCLWZ0TTNKSEpteFV0RzhIMGtGQlV0Ymx5enlHc3dyZDhmXzJqcHhxUQ?oc=5",
       "source": "ComputerBase",
@@ -3157,6 +3167,17 @@
       "categoryRankings": {}
     },
     {
+      "title": "Weihnachts-Rätsel 2026: Auf die Plätze. Fertig. Schnitzeljagd! - ComputerBase",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQR0tOZXE1T2hQdkJJbTlxNzBzYVhSRDY4SUtjS3hYNU9MRkI1SnN3VkNrVW53SW1zOTIzSXlJMUU3ZTNNZVJhYlY3SHZhT1ZvZ1pFdFhzUTVDZDlUX21xbllETmt3VmhBaWhRMGdSSkZCby0tamtUdkpXWWxHX255Z0NMNVA3eUhpSVJ3?oc=5",
+      "source": "ComputerBase",
+      "published": "2026-12-26T09:00:00+00:00",
+      "eligibleCategories": [],
+      "selectedCategories": [],
+      "status": "topic_filter",
+      "selectionReason": "no_eligible_category",
+      "categoryRankings": {}
+    },
+    {
       "title": "Ampere-Comeback: Die GeForce RTX 3070 Ti 8 GB ist auch in Deutschland zurück - ComputerBase",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPejZDeFFOWF9yOHNldTIwNk1xQWJJNG1vNG1RanVDenEtVHVqLVMtcjlhTnBPZjQ0SXgzUUFqbTlmQm9HZjdTLWdYUGpiUVVKOUNsR1NUd2prZTNVRXkwOUNwR0tnNTRQTHowNG1rNjJuX0wtLUdCRDhBR0FWY1hIWWpSUXFja3E4Z1ZyZG02MDVuU25fZC1TZ0ZSWnppQjN5VkpjaWRBek9VdUdIY2xLUDc4c09SSGxlSEhTTjVqbkxRVTB3UnZFeHVR?oc=5",
       "source": "ComputerBase",
@@ -3212,10 +3233,10 @@
       "categoryRankings": {}
     },
     {
-      "title": "Apple: Epic verlangt im Provi­sions­streit Hundert­tau­sen­de Doku­mente - ComputerBase",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPaHhxZ2hHSGxOOWdwQ0VfRms4NXZKNlBaVG9vMHltbUdOVU5KOURzUXRaaTlZUDBhVXo3Z05PZ0pDM0d1cUg2X0xXa1I4Z0N6VklVTm5HNDVxTjVuR3JCYi1RWU9UdUdkTFEyYVNXOVVRQ3FEb0RuZ3JpVGFhUkNBbXBIR096T1FlSjJMekJRT0RaN2FuSmhKU2htbzBLcDkzN0Z1VVpQdXhvVTQ5VHVBM3JLTzRHWVZaN19kekk3VUtIS0c5OGRDRjZzUFJBRGlK?oc=5",
+      "title": "Ladybird: Alternativer Browser mit eige­ner Engine erreicht Windows - ComputerBase",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTUluV1J4b1RaX2g3YjI3MmpCZ0doeE9Rem96ek42Z2lvUnR4OFJpQ1o2VVRCRVdFUmpsQUtFWnJVMWpNbEtQa2NkOUlhRUp3enQxTjQyUlNnd09Ka2JCc1NrOXAyN3N1NnNpTFcwZFVTeHR2UFUxMzJSRmJ3QnpGUUNhT3Q4Y0ZwNkZpclBEN1RJeGg1YTc2UUZUNlI2bUJNdWJQY2x5UnVSX283VTBUQw?oc=5",
       "source": "ComputerBase",
-      "published": "2026-12-24T05:30:00+00:00",
+      "published": "2026-12-31T05:00:00+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -3271,17 +3292,6 @@
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQS1BoNjdqMXZSREowSXNJYzBnRlp1YVpRN0FJUDE3M3I5Y09PSmk4a2NsektjZjNxd1dua3FxYjhHU2p5eHlEcEpGMXdHcXpqcE9GUG1pMzNtOTMwc1VGaHJJdW4wUHRJeXpjdm5jaV9WbjctOTl3OE1ocDJwTk1vb1VYZG1McE5Rc3NLTlVOSU1rRVlGbC04U2NtV2NmYUJLZHJ2TXZ6dVlfRjVnbUJF?oc=5",
       "source": "ComputerBase",
       "published": "2026-12-29T11:30:00+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
-      "title": "Ladybird: Alternativer Browser mit eige­ner Engine erreicht Windows - ComputerBase",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTUluV1J4b1RaX2g3YjI3MmpCZ0doeE9Rem96ek42Z2lvUnR4OFJpQ1o2VVRCRVdFUmpsQUtFWnJVMWpNbEtQa2NkOUlhRUp3enQxTjQyUlNnd09Ka2JCc1NrOXAyN3N1NnNpTFcwZFVTeHR2UFUxMzJSRmJ3QnpGUUNhT3Q4Y0ZwNkZpclBEN1RJeGg1YTc2UUZUNlI2bUJNdWJQY2x5UnVSX283VTBUQw?oc=5",
-      "source": "ComputerBase",
-      "published": "2026-12-31T05:00:00+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -3369,7 +3379,7 @@
       "title": "Archiv Dezember 2026 - ComputerBase",
       "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE44ZEpjSjJ0VXA4YWFkZ1M0VmVQNVhXbVczWE1TVjFGUkxrM0FBNUVmME1hc3BDVVFqdjQ5blpERWZwbGJQRmN2dVh3Q04?oc=5",
       "source": "ComputerBase",
-      "published": "2026-12-30T13:41:00+00:00",
+      "published": "2026-12-30T21:55:00+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -3436,6 +3446,17 @@
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVXlwS0VuN3l4M3Q1LVlvWkxQbmFTWEZyR00wX3pHY3NfaHowTjNncUNudXRFcEdLZFR0MGRsal9wcFdRZi1MajltZlRfRTVSU0lnLTlGUWlUWFExeGZtbTgzUXB4RjVtVHV4blBfemNyRTlvTnQ2MEU1emhTeGhvY2dmNVM2NFUyMU0wX3B0SlZzOUtsaU9fUnlGZFpNdDl2bEdkVVBXQU1ZZDNyUjkyWkNnTGE?oc=5",
       "source": "ComputerBase",
       "published": "2026-12-24T11:39:00+00:00",
+      "eligibleCategories": [],
+      "selectedCategories": [],
+      "status": "topic_filter",
+      "selectionReason": "no_eligible_category",
+      "categoryRankings": {}
+    },
+    {
+      "title": "Sparen statt Store: LibreCodec liefert HEVC und Co. gratis für Windows 11 - ComputerBase",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPb3I4YWxySUFVYXFnVTBOTFpWNENtVXZnWGpSMWs4SHlMUG5LaHRfUDluSTk3ZFQwbFJnNENWV2pkbHhVVkNBbEtlUlhyR2JTM2JncDg2YjlxUmthNXBUWWtKZk5keEl6TGxYbEVtNHl2anBKSXpycGpWSkRTekxaVW4tLVBnMGFhWmd0aDViaF9aeGJlZ20yS09RV28wOEQtSXEzZVdiMkNiOWNFRFRpTldIUDBMbmhNZVBsU3Y5dDgtZGZPcGd4RGdn?oc=5",
+      "source": "ComputerBase",
+      "published": "2026-12-31T05:30:00+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -3660,7 +3681,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "Firmen": {
-          "rankBeforeAllocation": 24,
+          "rankBeforeAllocation": 23,
           "priorityScore": 25,
           "target": 10
         }
@@ -3678,10 +3699,10 @@
       "categoryRankings": {}
     },
     {
-      "title": "Wie eine gebrauchte NAS und KI zur perfekten iCloud-Alternative wurden - t3n",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9tRXl2SkZCRHo3X3p2SGpkYTJGTGNKYXZkUHdtd29ZYkw0TzdNcWk3TGpDdldfMEtSWEdXbm14RzYwZkhma0Y4bk1tOThrSzJ2aWxwNjBtOXhEdl9IeVR1LThkTHhhTmFNT1VEemZ3bldMTW12?oc=5",
+      "title": "Survival-KI: Warum du dich im Katastrophenfall nicht auf LLMs verlassen solltest - t3n",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBxMjNGRU9zR0VubjJsZnlkUHJUczdVVGZaSkFaVUxOV2NMaGFhYU55OFZ4ZWh3U3hqYU1tcjIzM0V4aUptaVZhYzEtTGlMREJkOWZIeHc4UHBhY3hRQTIzTFV0RnJXV0NU?oc=5",
       "source": "t3n",
-      "published": "2026-12-24T06:00:00+00:00",
+      "published": "2026-12-31T06:00:00+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -3781,7 +3802,7 @@
       "categoryRankings": {
         "Cloud": {
           "rankBeforeAllocation": 7,
-          "priorityScore": 31.831,
+          "priorityScore": 31.23,
           "target": 10
         }
       }
@@ -3978,7 +3999,7 @@
       "categoryRankings": {
         "Firmen": {
           "rankBeforeAllocation": 8,
-          "priorityScore": 53.492,
+          "priorityScore": 52.892,
           "target": 10
         }
       }
@@ -4054,6 +4075,17 @@
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1Da2VNV1lBUVVUeDJ6dVVhX0xKREZIdnhyRkUyQk55SEZXQ2p4Tm1neTZXd0VfS3NFcVhqSWJwTnJua05URzhNMmYtLWZNYjUzOFBaZkNwRlAteE9IdzRhdXYxRnNRd2FPVjNwYkZwU0wzaTQ?oc=5",
       "source": "t3n",
       "published": "2026-12-25T16:00:00+00:00",
+      "eligibleCategories": [],
+      "selectedCategories": [],
+      "status": "topic_filter",
+      "selectionReason": "no_eligible_category",
+      "categoryRankings": {}
+    },
+    {
+      "title": "Second Brain: So nutzt ein Chef KI für Kalender, Mails und Team - t3n",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBZUGl5MFZFWkd1ODFSOFJ0WGVCdmFycHRIdzFIY0RHcXUyY29RVDl4Y3R2ZG1WT0J1S3lRdUhNdklJRXhucmgtbS01WTducU1jZkkzc1N6VlpZT1hyZUFxS1R2TjZEUHZQeEs3TWFpOUxLQQ?oc=5",
+      "source": "t3n",
+      "published": "2026-12-30T19:30:00+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -4149,8 +4181,8 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "Firmen": {
-          "rankBeforeAllocation": 21,
-          "priorityScore": 41.595,
+          "rankBeforeAllocation": 20,
+          "priorityScore": 40.995,
           "target": 10
         }
       }
@@ -4171,7 +4203,7 @@
       "categoryRankings": {
         "Cloud": {
           "rankBeforeAllocation": 6,
-          "priorityScore": 41.492,
+          "priorityScore": 40.892,
           "target": 10
         }
       }
@@ -4222,7 +4254,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "Firmen": {
-          "rankBeforeAllocation": 23,
+          "rankBeforeAllocation": 22,
           "priorityScore": 25,
           "target": 10
         }
@@ -4233,17 +4265,6 @@
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQRVhkblBPMjhndUtWUV92VDBZNEI5OFduVzVuU29IZDZGc003NERzNkJGZzZJbHgxQ2hMUExVMHBFci16NXlTQm9WbU5aZWRpQTlyTWVLOVhYN3lSUWU5TlkzckQ4V0FHSjljMmNwb0pJbWlZWnBwb2lVTkt3blhIZnJn?oc=5",
       "source": "t3n",
       "published": "2026-12-27T12:31:52+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
-      "title": "Ein einziger Prompt reicht: So findest du heraus, was die KI wirklich über dich weiß - t3n",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSHRIdUFRbGE0Wnl6UVFYR1dVc0V6eURNOTFZT2V5ejNQanl4LWJHRG1jb1JpXzBYdTFvWGRhV0FXWGxqazRBZ1RXSWdIU295MkdZR0xncWhUZmY1RzY5MUE2M2VGRFB4TnBvaGV0UHppRzEtaEZZNjZWOXFOcGJvc0VwYXZEWC1Fd1pPT3NR?oc=5",
-      "source": "t3n",
-      "published": "2026-12-28T19:30:00+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -4297,7 +4318,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 21,
-          "priorityScore": 53.962,
+          "priorityScore": 53.362,
           "target": 10
         }
       }
@@ -4338,7 +4359,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 25,
-          "priorityScore": 47.692,
+          "priorityScore": 47.092,
           "target": 10
         }
       }
@@ -4410,69 +4431,6 @@
       "categoryRankings": {}
     },
     {
-      "title": "Wird München zum Zentrum der deutschen Quantenindustrie? - Computerwoche",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVXFGX3NRYjgzMWNjakhaTGJyMnBWU2piTEEtU2t6ZjhvbTJQam5raEdPcERSRDVIWUxqNlhubGFvNDhzalR2bnZfYm1QMU51djlNbXNwNG1Wem9veHh6U0xlNDJfc3BudkUyZVQyNUpQNFNveTRXTVFta1BNZm5tRTIyX25CM0M3ZkJSX3FtSnIxNi1MYktjUFVsQm9QRTBVV19RVGVrdzg?oc=5",
-      "source": "Computerwoche",
-      "published": "2026-12-28T04:02:31+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
-      "title": "7 Prioritäten für IT-Leiter, die neu im Job sind - Computerwoche",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUERhN21jQ1JWOWxMYXE2MUprMjJGWXdFUllVUGtsUkdQUmlLMEttSmF6VS1jSVRzY3dmNTZFNTJNQ1NPNzFZTVRLX2tEcEh1ZWNpMTVscG5vUGFvMnNaMkd2WEltTDM0TTRESzFLbnhRc1AtM2pKT3NhYkVBZTFzaGhNWndiZm9XWWdubXVrZlhzOGhQV3BpLWlST08tUQ?oc=5",
-      "source": "Computerwoche",
-      "published": "2026-12-30T04:05:52+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
-      "title": "Die besten „Backronyme“ der IT-Welt - Computerwoche",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQNlJlWmg5b1FIRG1vbVo4c0tSR296TnBydFI3NndEM2Y4YnJKd0NhdUE4RGlhanUxckU0czZCZldtTXRfOXdvSFV2d3BRZF9ueFd0WmZQOU1QbFlhZmphZEdaTEJLYnNobFVjWWo2Sm5aNWZZcXU4MXUtRnNpM0dCSGFobURNdDFaOWJj?oc=5",
-      "source": "Computerwoche",
-      "published": "2026-12-29T04:04:09+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
-      "title": "Das Security-Jahr 2027 wird schlimm - Computerwoche",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNNjl0RXZwcVhCcHBWeDFxd2FIdzBLQ2pDQ0xoWTF6UjI5M2kwcElHX2JwekVZaVdzWEZHZTZ6djlYZHFwU3FZZERwR3hGdW9Jdjg5WGNqTjhrS2pkY0RKbUpyNTZzd05weVJfS0tzZGxJZnRxTGVGWDB3dTV5a25IVEhrUTdLYng5a0JQWU5B?oc=5",
-      "source": "Computerwoche",
-      "published": "2026-12-30T04:00:00+00:00",
-      "eligibleCategories": [
-        "Security"
-      ],
-      "selectedCategories": [],
-      "status": "not_in_category_top_limit",
-      "selectionReason": "below_top_10_in_all_eligible_categories",
-      "categoryRankings": {
-        "Security": {
-          "rankBeforeAllocation": 11,
-          "priorityScore": 76.892,
-          "target": 10
-        }
-      }
-    },
-    {
-      "title": "Führende KI-Chefs zu Anhörung im US-Kongress - Computerwoche",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOazVkb1hjQjhVOWszUEZzdmdzWDU3UllRaUtkRVVOM3dYX0g0V2d4dnN3ZW9tNnBsclczSlc3ZDNJYzFqUVdBSHRIcEZValdqcTZkbGY0VS1IUDU3d2NHRUhGbTFnMFVoNVpnUS1RbDRjb3ZkSGZPbERwMW1jdkt2U2lPZlRXQnlzWlZhLVVNYkdZNmpZVmotLVB3?oc=5",
-      "source": "Computerwoche",
-      "published": "2026-12-30T07:50:53+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
       "title": "Datenabfluss bei der Gematik: Partnerkontakte erbeutet - it-daily.net",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9HRlc0TDl0enFOdk5hd3VNb3R1NzBmeGVKaVJpejVha3ZHSjhyZUNmTnFKc3Nmc0Z5TGxxZHI0UnZjOFBTdFFmakpCWGdTaDU4b29BcXpEQ2hzN1g0ekd1RWZhMzBkZ05uYXFfa1BkclU?oc=5",
       "source": "IT-Daily",
@@ -4486,7 +4444,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 14,
-          "priorityScore": 61.978,
+          "priorityScore": 61.378,
           "target": 10
         }
       }
@@ -4539,8 +4497,8 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "Firmen": {
-          "rankBeforeAllocation": 4,
-          "priorityScore": 70.455,
+          "rankBeforeAllocation": 5,
+          "priorityScore": 69.855,
           "target": 10
         }
       }
@@ -4594,7 +4552,7 @@
       "categoryRankings": {
         "Firmen": {
           "rankBeforeAllocation": 3,
-          "priorityScore": 80.568,
+          "priorityScore": 79.968,
           "target": 10
         }
       }
@@ -4618,15 +4576,13 @@
       "eligibleCategories": [
         "Security"
       ],
-      "selectedCategories": [
-        "Security"
-      ],
-      "status": "selected",
-      "selectionReason": "selected_for_category",
+      "selectedCategories": [],
+      "status": "not_in_category_top_limit",
+      "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "Security": {
-          "rankBeforeAllocation": 10,
-          "priorityScore": 77.118,
+          "rankBeforeAllocation": 11,
+          "priorityScore": 76.517,
           "target": 10
         }
       }
@@ -4753,17 +4709,6 @@
       "categoryRankings": {}
     },
     {
-      "title": "Kelag gehackt: Kundendaten von Energieversorger erbeutet - it-daily.net",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1jUzBhWlpQWDJUMnYwTGc2LUpacWxaYzRWX1lsdV94bmVZMkp1bVl2enlLOUhvNTdCd0MwcXgtUmk3M1hEeWhlbVVmSnBBWXo5VmRlZlFfV1JWRFRLWW1TN2JsczlMbVpFZU4wag?oc=5",
-      "source": "IT-Daily",
-      "published": "2026-12-24T06:06:01+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
       "title": "Cloud-Transformation: Neue Maßstäbe für den Erfolg - it-daily.net",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB2MXl6MDN5aDhVaGwzZkEzU0FjQ09jTFp2UnBEbHMyMHFQelE2c05xYWx4QnlqN0ZjeFBFdHdaOXN2WG5YVVlleUo1a0ljZjlXYWhSQmpn?oc=5",
       "source": "IT-Daily",
@@ -4807,7 +4752,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 18,
-          "priorityScore": 57.47,
+          "priorityScore": 56.87,
           "target": 10
         }
       }
@@ -4839,7 +4784,7 @@
       "categoryRankings": {
         "Cloud": {
           "rankBeforeAllocation": 2,
-          "priorityScore": 69.102,
+          "priorityScore": 68.502,
           "target": 10
         }
       }
@@ -4860,7 +4805,7 @@
       "categoryRankings": {
         "Microsoft 365": {
           "rankBeforeAllocation": 3,
-          "priorityScore": 74.982,
+          "priorityScore": 74.382,
           "target": 10
         }
       }
@@ -4952,7 +4897,7 @@
       "categoryRankings": {
         "Firmen": {
           "rankBeforeAllocation": 1,
-          "priorityScore": 94.639,
+          "priorityScore": 94.038,
           "target": 10
         }
       }
@@ -4962,6 +4907,28 @@
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1GTC12eng2WmIzUWdnODRrYjhXSXpOTi1vZlBubVdSbjc3QWNsTVU0SHZrMjV3cU51Z3hpbTNkSnpHSktTbFk1NThibTRmQWhxYzA4MkFiV3RiWEp2SVdCU1hwY1pnbVRzWEVObE5mdnFXNExhLXc?oc=5",
       "source": "IT-Daily",
       "published": "2026-12-25T11:29:07+00:00",
+      "eligibleCategories": [],
+      "selectedCategories": [],
+      "status": "topic_filter",
+      "selectionReason": "no_eligible_category",
+      "categoryRankings": {}
+    },
+    {
+      "title": "Premier: Große Hackerwelle trifft Frankreich - it-daily.net",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9BUklVNFBKbV8tcmpNWjFpQl80bGwwcUlhNDFxajczMmdaUWV1bllzNGthOERTZGxMNVlsUHZ1SHpEYlR5ejdCR0pyRWVuRnl0YlN2NGM0SW1VeVVhVURBLXV6U21sdVhSdkVQOGpGLW54cnJYenB6VVdDWQ?oc=5",
+      "source": "IT-Daily",
+      "published": "2026-12-31T05:26:00+00:00",
+      "eligibleCategories": [],
+      "selectedCategories": [],
+      "status": "topic_filter",
+      "selectionReason": "no_eligible_category",
+      "categoryRankings": {}
+    },
+    {
+      "title": "Plusnet: Hacker stehlen Daten von Geschäftskunden - it-daily.net",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBmSFdBVjM5OXdRd3RvYmtweFBYZjZubGxjRXZ5SHpQQng1Y296OE43emNieEZ4SE56SlBWaGVpQjFnZ0dwVGQ2dDgzSXEwX2hjU1VSWWVTVnNHODRZUGNJVjhGakVqQW1UZGJUSVI0TXI?oc=5",
+      "source": "IT-Daily",
+      "published": "2026-12-31T05:22:49+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -5004,13 +4971,13 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "Security": {
-          "rankBeforeAllocation": 29,
-          "priorityScore": 36.181,
+          "rankBeforeAllocation": 31,
+          "priorityScore": 35.581,
           "target": 10
         },
         "Firmen": {
-          "rankBeforeAllocation": 22,
-          "priorityScore": 39.181,
+          "rankBeforeAllocation": 21,
+          "priorityScore": 38.581,
           "target": 10
         }
       }
@@ -5137,8 +5104,8 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "Security": {
-          "rankBeforeAllocation": 3,
-          "priorityScore": 83.022,
+          "rankBeforeAllocation": 4,
+          "priorityScore": 82.422,
           "target": 10
         }
       }
@@ -5214,7 +5181,7 @@
       "categoryRankings": {
         "Cloud": {
           "rankBeforeAllocation": 4,
-          "priorityScore": 56.802,
+          "priorityScore": 56.202,
           "target": 10
         }
       }
@@ -5233,7 +5200,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 37,
-          "priorityScore": 29.952,
+          "priorityScore": 29.352,
           "target": 10
         }
       }
@@ -5298,7 +5265,7 @@
       "categoryRankings": {
         "Markt": {
           "rankBeforeAllocation": 3,
-          "priorityScore": 53.905,
+          "priorityScore": 53.304,
           "target": 10
         }
       }
@@ -5341,21 +5308,10 @@
       "categoryRankings": {
         "Markt": {
           "rankBeforeAllocation": 1,
-          "priorityScore": 82.132,
+          "priorityScore": 81.532,
           "target": 10
         }
       }
-    },
-    {
-      "title": "Windows-3.1-Quellcode geleakt: Fluchen, Witze und Altcode - it-daily.net",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1OOEZGSklyZm1nNnRPUTA2ZWpJcFRHRzdSYmJKaGJaSkJoZl9NRmxfVG9LdkdSN3pwSFhRM09nMVpTQlhPVWF0d1VTcHVwTjBaRWhCVDRrRHVyVEpSOHg3c3B2RnBLTy1QcnNlZ2lXN1ozdw?oc=5",
-      "source": "IT-Daily",
-      "published": "2026-12-28T13:14:52+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
     },
     {
       "title": "„Grenzpartnerschaft“: Innenminister Dobrindt verhandelt mit den USA über Zugriff auf deutsche Polizeidaten - Netzpolitik.org",
@@ -5668,7 +5624,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 28,
-          "priorityScore": 45.72,
+          "priorityScore": 45.12,
           "target": 10
         }
       }
@@ -5698,7 +5654,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 22,
-          "priorityScore": 50.915,
+          "priorityScore": 50.315,
           "target": 10
         }
       }
@@ -5708,17 +5664,6 @@
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNelo3Vl9yV25MMXpaVjVoODZUSE55cTNRWHAzT2ppcEtyRDB2ZFJ5ek5RRDZ2Qm85bEp4ZGoybTlPSk9oM0RrYW9sUFNlQnlaaU5CQ2FKd3N4UFNWVW5BQ25uUDRyMHluSE83X25vTjBJeHpXbmkzVzAtM0JRWWZocE5FTFlUUU9nYm56WUJZbWhZOTJCSHY5b0RablpTQ0J4ZEtLRXp2Y3pTS1E?oc=5",
       "source": "BornCity",
       "published": "2026-12-26T23:04:40+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
-      "title": "Aus der Gruft: Windows 3.1 Quellcode-Leak - BornCity",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQRUpJcTdBQVBmSmNuREtCdWpmUmhqSVNWNEU3Z1NDTktFYXFIQmsxY0gxdE9qZTQ3aXpWdDA0and3MFRsOFVWWlIzVWVYelcxOEIxU2pzWHZjQlRNUDJ3N3ZQdmpCdThvOXRRZElDUFQwdG51V2dQcG1aeXAtMHhSTEhYZkw?oc=5",
-      "source": "BornCity",
-      "published": "2026-12-26T04:04:54+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -5843,25 +5788,6 @@
       }
     },
     {
-      "title": "Sicherheitsvorfall/Datenabfluss bei Plusnet (Dez. 2026)Borns IT- und Windows-Blog - BornCity",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVFJ0Z2VzYWJSZmZJdHQ5MUY5Y0F3LWJtaXpzSDVzQjNkSzB6dVRWN1ZOSTV3Y3B2bk82NXVJdlVybWoyZnJiRTRSTGlVdDZxMzk2dDhMS3dIWFRqbWRSS2UtNkV3eWRZNkxtaFo4dm1nUlg2QUFybG5LbmQ3YUNDX1RiX1VBdjZn?oc=5",
-      "source": "BornCity",
-      "published": "2026-12-27T19:37:22+00:00",
-      "eligibleCategories": [
-        "Security"
-      ],
-      "selectedCategories": [],
-      "status": "not_in_category_top_limit",
-      "selectionReason": "below_top_10_in_all_eligible_categories",
-      "categoryRankings": {
-        "Security": {
-          "rankBeforeAllocation": 50,
-          "priorityScore": 21.066,
-          "target": 10
-        }
-      }
-    },
-    {
       "title": "Microsoft-Bundles: Business Central und Copilot ab 95 US-⁠Dollar im Monat - BornCity",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPeE5GN2lrTHRKYVIxVWRETVFnZXpYUGlQRVRZTnJoRjdZaU5zUDNkb005aUFCYnpZeWR0dUo3NHJxem9ZMC1pajJnbXQtcUltRHZ5Rm4xRklxSmNxMkZWY0xoazVFNmhWdUF4SS1ZXzNqNm1IMTJfV3EtenRld1IzMHVEZDNyVnl4OTA5bTBZVFhJbmYtUlpVZFAyZjZ5VkE?oc=5",
       "source": "BornCity",
@@ -5908,7 +5834,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 49,
-          "priorityScore": 21.35,
+          "priorityScore": 20.749,
           "target": 10
         }
       }
@@ -6032,6 +5958,25 @@
       "categoryRankings": {}
     },
     {
+      "title": "Sicherheitsvorfall/Datenabfluss bei Plusnet (Dez. 2026)Borns IT- und Windows-Blog - BornCity",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVFJ0Z2VzYWJSZmZJdHQ5MUY5Y0F3LWJtaXpzSDVzQjNkSzB6dVRWN1ZOSTV3Y3B2bk82NXVJdlVybWoyZnJiRTRSTGlVdDZxMzk2dDhMS3dIWFRqbWRSS2UtNkV3eWRZNkxtaFo4dm1nUlg2QUFybG5LbmQ3YUNDX1RiX1VBdjZn?oc=5",
+      "source": "BornCity",
+      "published": "2026-12-27T19:37:22+00:00",
+      "eligibleCategories": [
+        "Security"
+      ],
+      "selectedCategories": [],
+      "status": "not_in_category_top_limit",
+      "selectionReason": "below_top_10_in_all_eligible_categories",
+      "categoryRankings": {
+        "Security": {
+          "rankBeforeAllocation": 50,
+          "priorityScore": 20.465,
+          "target": 10
+        }
+      }
+    },
+    {
       "title": "PentestCode: KI-⁠Angriff kompromittiert fünf Downloadportale - BornCity",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOM1UzYTVKSG1aa2IzZU02NUR6R0lVVkF4T3ZLTlJLNEFjdnRMN1NaeVNGaTUwMUJsRnpqdDk2blVYNTBhM3l1eFNDdXVQVWxIREIyQS1YTFFJUG1abFl3N2paM3BFQVNMSTJZMkxNNzlwQWw5YWVBNTdyY1M2Q3N2UmM5N3NSYXI4MV9KQ1RkYw?oc=5",
       "source": "BornCity",
@@ -6142,17 +6087,6 @@
       "categoryRankings": {}
     },
     {
-      "title": "Smartphone-Wechsel: Altes Gerät erst löschen, wenn alles funktioniert - BornCity",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONno5NE02dkNkVVBUa1FWdnJIRGk1TXFRNkpnOGhUU1ZNcllrQXNGdldVcEhhaEJBZGxGR1g5aHVWSFhGd2pjQkRyTGZ6Mmwyc3BnTVowRVdfdHJYOWRPTlRneXBieDdIZGxQWHVqc2NTYzJ3bENmQUhqQzF1UG85b19fc0xUcGhORTlNZThrSW1QQkFRQ3NnWGs0Nmw?oc=5",
-      "source": "BornCity",
-      "published": "2026-12-25T02:06:08+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
       "title": "Update zu Vorfällen bei Hanseatic Bank, easybank und mehr - BornCity",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTVZpd2ZDNnFONFpjdzlLYjVfbVk4TU8tTndha2wtd0stbVFTWTNubVR6aEdQaWVxQ1RJd2R1OEpyc2VXVEthZDZjeUljbEpVX1NZakZZNHBWdmdBempDTWF6VjdHcnJNTTRBUWVzX2pieUZqLW1zMV9XOFB6V3lnOS1iQXo2S2s1Ui1CVGFoRGhxQW10ZzRhb0VYOA?oc=5",
       "source": "BornCity",
@@ -6190,17 +6124,6 @@
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNY3lpMzRrNDBUbVRVS3MtX19yR2gzQmpyY1lFQVRiclozeWFVb3A4SGNPVnNuTGM1bXVlRXdnTFhWY3pqaEs0eUkzaXVldU9lTHo3MEVmaE4tWWpUTnBVaEl3WE80aUlpTGtGcExTM3pzeV9SMk5FWjBTenZuZmxtWWxXMlFhV0ZVemlJdF8ta1BIQlU?oc=5",
       "source": "BornCity",
       "published": "2026-12-25T05:35:07+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
-      "title": "Microsoft Perception: Neue KI-⁠Abwehr gegen ARTEX startet als Vorabversion - BornCity",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZjExR2hibVJlTTFNN01pZXJ6Tnh2RE1nYTJFVDZpWkVGOTFVQ1JqT25ITmF1cXU2WVJnYkU3dEVlWTB1dTQ0Tnp4bTdzMVVqbE9hajhDZzBEVjZhNVZqTVV3Yk9qbjhTTFEtWnp3ZWYxXzBtczNWbG5GTEJlUjlqbEUzNDZQQUdtQWFNNnFrRnlfYm1DQXlmeEJYMVBtSW1y?oc=5",
-      "source": "BornCity",
-      "published": "2026-12-24T05:56:08+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -6260,10 +6183,10 @@
       "categoryRankings": {}
     },
     {
-      "title": "AMD EPYC 9006: Serienfertigung für SP8 startet mit bis zu 128 Kernen - BornCity",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObmEtTlBkVGRCQWZzZGZsR2tVUkFkOXYweTRSZEFaOXd3VmdhbWNEaWJSZklnaVRlX0Y5Z0RVdElfejBiYlZabnBmWlpvM3BKZ243R0dtc1IwSWV3amhsQUlmTDlPaWNMU2oxMVpqZFg2VnUxRGNPVGZOakxQMWxacmxucVUyQVZyZUlYT0JhZTM2aE1JSWFjSG5YZw?oc=5",
+      "title": "Seite 2418 von 2476 - Windows und IT News - BornCity",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5wNDVVR2hhVmloZVViTTRsNFdnYmdVRWE3NzE4VUFDS2xRN2NXc185MDBTcWVuQXFvdG1vdjRJeG5SNjBvVWc?oc=5",
       "source": "BornCity",
-      "published": "2026-12-24T05:35:06+00:00",
+      "published": "2026-12-26T08:00:00+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -6271,8 +6194,8 @@
       "categoryRankings": {}
     },
     {
-      "title": "Seite 2418 von 2476 - Windows und IT News - BornCity",
-      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5wNDVVR2hhVmloZVViTTRsNFdnYmdVRWE3NzE4VUFDS2xRN2NXc185MDBTcWVuQXFvdG1vdjRJeG5SNjBvVWc?oc=5",
+      "title": "RTX 6080: 20 GB GDDR7 und 320-Bit-Anbindung laut unbestätigten Berichten - BornCity",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE00MlRkX1ZtQ1k1WE1sbWp3ZFlzMlotT0hRN2g0bzFadGtrVWZOMVhJWXBNM3c4ejVQS2VfZFJCRWkxUHBjMHc?oc=5",
       "source": "BornCity",
       "published": "2026-12-26T08:00:00+00:00",
       "eligibleCategories": [],
@@ -6403,6 +6326,50 @@
       "categoryRankings": {}
     },
     {
+      "title": "Mistral Vibe: Nano steigt ohne Modellumbau von 31 auf 42 Coding-Punkte - BornCity",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxORGtReGdvZWFWSmY5V0Z0WXQxdDZubnBXQWEwX3cxd29DTEREZ3JEZVdCT0hITjRWazg2WnZQeTFBUzloaHYzZG5nYWJXbWNwVF9GYURZQ2NzTll3T1VHUTBYb29OSXNVYzRQZEhUSjJRcDJYUUVjU0g0M0JBY19ob21hTUdqSG5xZGxEMVBFSWVqUGlVLVJ1bUFOOXk?oc=5",
+      "source": "BornCity",
+      "published": "2026-12-25T11:31:07+00:00",
+      "eligibleCategories": [],
+      "selectedCategories": [],
+      "status": "topic_filter",
+      "selectionReason": "no_eligible_category",
+      "categoryRankings": {}
+    },
+    {
+      "title": "Seite 2424 von 2475 - Windows und IT News - BornCity",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE8yN29FckNvRzh4cTZyUFdoNllVTi0yQmFJVzVTQjNKQkNjWENKMUhpQnFXSDltNjcwaGRvS0prUTBBdU9DdGc?oc=5",
+      "source": "BornCity",
+      "published": "2026-12-26T08:00:00+00:00",
+      "eligibleCategories": [],
+      "selectedCategories": [],
+      "status": "topic_filter",
+      "selectionReason": "no_eligible_category",
+      "categoryRankings": {}
+    },
+    {
+      "title": "Seite 2465 von 2475 - Windows und IT News - BornCity",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5Xa1lCWUJra05sdHpfbU4tdGFhdHVpOWtUV3h3QnVoX2pZTGotaC1ScGEtREJmMzdlNWtNU3pVMG5RYzdveEE?oc=5",
+      "source": "BornCity",
+      "published": "2026-12-26T08:00:00+00:00",
+      "eligibleCategories": [],
+      "selectedCategories": [],
+      "status": "topic_filter",
+      "selectionReason": "no_eligible_category",
+      "categoryRankings": {}
+    },
+    {
+      "title": "iPhone-Wechsel: Apple stellt kostenlos iCloud-Speicher fürs Backup bereit - BornCity",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdGY0dUhwaThDWDNkLWx3MGxDUG1nS0tfTFFvRXh2Vk5WU1ViMmJ6YXNPbl9fc1l4Z2ZnUGZwUWJzcEs5NDZOVFNXaUNndm9NYngwbzJZM0I1Y2hFVy14RVFLemZ4b0lLc3JHVVNheWRqa01sOG1TY3didlBDRnZUYVh4dTNrcUg0ZURTQWlTUWtqRnRTTnd2WFRVanJBTTBQeVE?oc=5",
+      "source": "BornCity",
+      "published": "2026-12-26T09:19:08+00:00",
+      "eligibleCategories": [],
+      "selectedCategories": [],
+      "status": "topic_filter",
+      "selectionReason": "no_eligible_category",
+      "categoryRankings": {}
+    },
+    {
       "title": "Inhaltsverzeichnis - Swiss IT Magazine - Augabe 2026/12 - Swiss IT Magazine",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPbXh3cFU5VnpnMTBiZmtxSk5FdW1HR0s5QXA1ZjJxdloycW9QRHpkOUlNN0VsR3JKblRiU3B5ZXY5VDM0aG1BeEdFWTM0clRRZVhiRnFUek41aHJ0NnJ0MVhpT3FFRXBBa1p1ZjJMMkFfNkltV3F2Tm96LVhGNEN6SA?oc=5",
       "source": "IT Magazine Schweiz",
@@ -6436,6 +6403,17 @@
       "categoryRankings": {}
     },
     {
+      "title": "«Winterhart» zielt auf Zwischenmenschliches im vermeintlich Kleinen - SWI swissinfo.ch",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQa2NkaW0zczZ5ZGtpZW81SWdRV0FnUnFjcHBVYWRlSnVVbG1XM0kxZlZWcWhjQ1J3U3JBQk9TVGhoaW1UZVhsUjA0TUJ1UWw1WnhKNENHeU5zR2pYTkxkVXVlNl9fZWRYcU11OHFwbmgwNU9BeklveFl0WVdiWEUyd25YT0I1MkxIaFYtYWJIR3ZSemdzNUQzeHFZekpOaVR0dDZ4SlZvVEFiWVZfMlE?oc=5",
+      "source": "SWI swissinfo.ch",
+      "published": "2026-12-31T05:30:00+00:00",
+      "eligibleCategories": [],
+      "selectedCategories": [],
+      "status": "topic_filter",
+      "selectionReason": "no_eligible_category",
+      "categoryRankings": {}
+    },
+    {
       "title": "Merz wirbt für Zuversicht und Zutrauen in die Koalition - SWI swissinfo.ch",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPdExpOUJuVjVhanVteVJZa00yZlI1MmVKVWVCaGZ3a0UtS052VXlxZzFBSkVEQUpzbjhRVnFOTDl6dDhfREtuOWk2X2J6Q2xGR0R0b0JWR0tUampSMnoyNi1Vc1RZUF91bHpmcmJGbmtzVmZ5NC1OZDlha3BUYktnejdEczNtd3NiWFZoNVpEWk85Q2diTXdDdTZTUnNKeFU?oc=5",
       "source": "SWI swissinfo.ch",
@@ -6451,6 +6429,17 @@
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPYl9tNHJNNGRsdWlwWU4tdlBQdHNvTWhMTXJKSTk5SERiYUNySmhhajVsTF9oZzRwNWdldGFZM0NyZW9MMFh4SGRhUjZCZnF5NkxDblplNG9sel9NY3NERmdKRENHanlHTEpIc2VpTmlOYVJ4MzZkMFk0WXFZMlNKMl81d3lFWjBUWFJZQWx1X2FDNDFVYUk1Y1BsZHhqYmNud3c?oc=5",
       "source": "SWI swissinfo.ch",
       "published": "2026-12-31T04:25:00+00:00",
+      "eligibleCategories": [],
+      "selectedCategories": [],
+      "status": "topic_filter",
+      "selectionReason": "no_eligible_category",
+      "categoryRankings": {}
+    },
+    {
+      "title": "Die Schweiz und ihre eine Romcom - SWI swissinfo.ch",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBDaWxBU0xVclJtYkJtWk9SYjB4aHhpZWZqMGJsWFR3eW9tbUU4Y0x6TWhjSG11aUVObWdURlBoZEZrN2d3akZvUHZZd29CZVNVeXJnbmFzZUdySUxsZVZtSFdyMVpIMGgzUzBkVVU2M0w5VkRMWXdxNXNB?oc=5",
+      "source": "SWI swissinfo.ch",
+      "published": "2026-12-31T05:30:00+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -6478,6 +6467,34 @@
       "status": "topic_filter",
       "selectionReason": "no_eligible_category",
       "categoryRankings": {}
+    },
+    {
+      "title": "Künstliche Intelligenz in der Schweiz: vier Herausforderungen für 2027 - SWI swissinfo.ch",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNa2lHZGx0NEdfbWRjS3NZa3I5ci1ZNTQyTUp2RU1TM1hacXduN2lSRFRIaEk1U1hibGh1LTJPclc2ZXNJQWl6UXA1WGc0dGNEZGxoSXkycERnZnZTZUdsREhwUVlJbjZ0WWptZTFoczRfanRwZUJqckltZVhuTVJ1ZGRYRjNSZERRd2ttYWc3cEF5Y2VxSllfTUd0X3R6NWxmQ0lGdTZGTnFGQlAyVjFrOTdKMEUzR2pQYnBUcE55cW1YZ1ROMURnbWV3?oc=5",
+      "source": "SWI swissinfo.ch",
+      "published": "2026-12-31T05:00:00+00:00",
+      "eligibleCategories": [
+        "IT Schweiz",
+        "Trends"
+      ],
+      "selectedCategories": [
+        "IT Schweiz",
+        "Trends"
+      ],
+      "status": "selected",
+      "selectionReason": "selected_for_category",
+      "categoryRankings": {
+        "IT Schweiz": {
+          "rankBeforeAllocation": 1,
+          "priorityScore": 104.292,
+          "target": 10
+        },
+        "Trends": {
+          "rankBeforeAllocation": 1,
+          "priorityScore": 94.292,
+          "target": 10
+        }
+      }
     },
     {
       "title": "Der Kulturausblick 2027: Nach der Avantgarde der Algorithmus - SWI swissinfo.ch",
@@ -6669,7 +6686,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 15,
-          "priorityScore": 61.058,
+          "priorityScore": 60.458,
           "target": 10
         }
       }
@@ -6719,10 +6736,10 @@
       "categoryRankings": {}
     },
     {
-      "title": "Grosser Gefangenenaustausch im Ukraine-Krieg läuft an - SWI swissinfo.ch",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNM1ptM1B5Y0F5YXVmSmZkcEZHOEdBRVN5RlpqZS1TWnZwWm9jLUNUTVAwU0N2TWhuZWhDamt2Y0praEJUcm1sQi1rSHRpdHBVTExiR05pWFpsYTd1aHozbUxTOVQzcVotUW1VMzVXbi00bmtHTjItLUxZUXNObDNTdVVENTlWcmJGeElBaWpmcHdMZUVSZjQ3aVg2NFY?oc=5",
+      "title": "Heute in der Schweiz - SWI swissinfo.ch",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOczNwQzkwRDNZSlRlektxelVPbHJoTTUxaTJDSFJYNE1pRnBOcWFSbERfblVnN1MxZS1HalpCUWdnR1E5UTdGUFczdzRZanRfYVI0TVVBcEtxT0NvTjk2dlJkck80M3hrN0p0Uk40NDJ3OGlUSTZmYmIyam0wNk9QcU1FVDVYajlvaUtQeXN4cHAwdw?oc=5",
       "source": "SWI swissinfo.ch",
-      "published": "2026-12-30T12:55:13+00:00",
+      "published": "2026-12-30T16:00:00+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -6730,10 +6747,10 @@
       "categoryRankings": {}
     },
     {
-      "title": "Heute in der Schweiz - SWI swissinfo.ch",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOczNwQzkwRDNZSlRlektxelVPbHJoTTUxaTJDSFJYNE1pRnBOcWFSbERfblVnN1MxZS1HalpCUWdnR1E5UTdGUFczdzRZanRfYVI0TVVBcEtxT0NvTjk2dlJkck80M3hrN0p0Uk40NDJ3OGlUSTZmYmIyam0wNk9QcU1FVDVYajlvaUtQeXN4cHAwdw?oc=5",
+      "title": "Grosser Gefangenenaustausch im Ukraine-Krieg läuft an - SWI swissinfo.ch",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNM1ptM1B5Y0F5YXVmSmZkcEZHOEdBRVN5RlpqZS1TWnZwWm9jLUNUTVAwU0N2TWhuZWhDamt2Y0praEJUcm1sQi1rSHRpdHBVTExiR05pWFpsYTd1aHozbUxTOVQzcVotUW1VMzVXbi00bmtHTjItLUxZUXNObDNTdVVENTlWcmJGeElBaWpmcHdMZUVSZjQ3aVg2NFY?oc=5",
       "source": "SWI swissinfo.ch",
-      "published": "2026-12-30T16:00:00+00:00",
+      "published": "2026-12-30T12:55:13+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -6763,10 +6780,10 @@
       "categoryRankings": {}
     },
     {
-      "title": "Türkei: Russisches Abwehrsystem ausser Landes gebracht - SWI swissinfo.ch",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNDhhSEhaUDJkcjlmY1RTX1RRdVB6SE5jUXRwMy1LX1Z0UzlrOVFrUFVaNkk2TUEtbzl2T2pQeWtzMm9WTWZwNzFwWm9ldmt0dXptZ2ZRZmpXUGpfc2lLME9PeC1iMloteFd6eVpFNHNBX0JGeXpRamF5NFFQV05XakxhQWEzTjBTNFd4VWxuVnJ3MXBVWEFjQTBlOWhsaV9r?oc=5",
+      "title": "Neue Freiburger Kantonsregierung startet im Zeichen des Umbruchs - SWI swissinfo.ch",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSHhiMkwtcjJDTTJ1NkQ4S0JFcVRCb19kcC1QdzJ6X0xpbGRLdDJldzhYVkZnSzlhcnJFX0ZzcHV6d3plaTN3c0NzYXJCREJrcjI3dW5ULUJrODBLaUlSLW1VN2ZmWjNhODY1aVdwYUVjM0RPd0d0UF9BandvWFdOcl9OU0dsVWpGRzZQcXozcW5NYVNsUnVwWEpIUEs4Q3E0WWpwcQ?oc=5",
       "source": "SWI swissinfo.ch",
-      "published": "2026-12-30T11:05:30+00:00",
+      "published": "2026-12-30T13:24:29+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -6774,10 +6791,10 @@
       "categoryRankings": {}
     },
     {
-      "title": "Neue Freiburger Kantonsregierung startet im Zeichen des Umbruchs - SWI swissinfo.ch",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSHhiMkwtcjJDTTJ1NkQ4S0JFcVRCb19kcC1QdzJ6X0xpbGRLdDJldzhYVkZnSzlhcnJFX0ZzcHV6d3plaTN3c0NzYXJCREJrcjI3dW5ULUJrODBLaUlSLW1VN2ZmWjNhODY1aVdwYUVjM0RPd0d0UF9BandvWFdOcl9OU0dsVWpGRzZQcXozcW5NYVNsUnVwWEpIUEs4Q3E0WWpwcQ?oc=5",
+      "title": "Türkei: Russisches Abwehrsystem ausser Landes gebracht - SWI swissinfo.ch",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNDhhSEhaUDJkcjlmY1RTX1RRdVB6SE5jUXRwMy1LX1Z0UzlrOVFrUFVaNkk2TUEtbzl2T2pQeWtzMm9WTWZwNzFwWm9ldmt0dXptZ2ZRZmpXUGpfc2lLME9PeC1iMloteFd6eVpFNHNBX0JGeXpRamF5NFFQV05XakxhQWEzTjBTNFd4VWxuVnJ3MXBVWEFjQTBlOWhsaV9r?oc=5",
       "source": "SWI swissinfo.ch",
-      "published": "2026-12-30T13:24:29+00:00",
+      "published": "2026-12-30T11:05:30+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -7071,17 +7088,6 @@
       "categoryRankings": {}
     },
     {
-      "title": "Rubio nach Schlag gegen Kuba: «Wir wollen keine Herrschaft» - SWI swissinfo.ch",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOaUx0SWZ6NUo1MDNPVmlFbDFQT2Z3U3MwTm1sT2ZpMGJySlJ1R3dBZDVNQTNYcEl6M0tLZ3RRWlZ5NzM4UTJ6N0hsR3EwWWNuVi00a185QmN6akJLaGxmdzZWMzBMWEh6WlFuQ1VESVBKY01YdWpJZWx6Y1FuU0xIMWVZQnMwcVZrOTFGcXg4SnFoeXBEUkE0Tkp0c1E5ZlFIRTNoYk53?oc=5",
-      "source": "SWI swissinfo.ch",
-      "published": "2026-12-30T02:17:57+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
       "title": "Nato rüstet sich gegen mögliche russische Atomwaffen im All - SWI swissinfo.ch",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNWkM2V2l5TDNnSDhDOXhPd0FwUVk1SnBQeVgxVkNIRlBlVGozR01PVEo5ZmlPeVZOS3pkQ05Ua0RxQzYyT3I4dHRndDJJTER0Yk5GNUpyLVFXQjUyTUVycE9lYjJfVTBkSXd1c3VJQ2lweHJpNTFoLWpGQkFtR2ZaSGhRRldfWVpxZ2h2V243OXpiRmxDcXNVcUNjby00T0JXYzlxRHFxd2xCSXM?oc=5",
       "source": "SWI swissinfo.ch",
@@ -7093,43 +7099,21 @@
       "categoryRankings": {}
     },
     {
+      "title": "Rubio nach Schlag gegen Kuba: «Wir wollen keine Herrschaft» - SWI swissinfo.ch",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOaUx0SWZ6NUo1MDNPVmlFbDFQT2Z3U3MwTm1sT2ZpMGJySlJ1R3dBZDVNQTNYcEl6M0tLZ3RRWlZ5NzM4UTJ6N0hsR3EwWWNuVi00a185QmN6akJLaGxmdzZWMzBMWEh6WlFuQ1VESVBKY01YdWpJZWx6Y1FuU0xIMWVZQnMwcVZrOTFGcXg4SnFoeXBEUkE0Tkp0c1E5ZlFIRTNoYk53?oc=5",
+      "source": "SWI swissinfo.ch",
+      "published": "2026-12-30T02:17:57+00:00",
+      "eligibleCategories": [],
+      "selectedCategories": [],
+      "status": "topic_filter",
+      "selectionReason": "no_eligible_category",
+      "categoryRankings": {}
+    },
+    {
       "title": "Fünfte Leiche nach Hauseinsturz in Leverkusen geborgen - SWI swissinfo.ch",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZERRMFNwTWdpVHNHdmEwVHhuanlaTDk4aFlweXQxNlVxczRLOWVab1ZySktZQW9tWllLWHNGUXBHVDJMQW43Si1mb01BTTctQkRacXgtcVgyLTBQS3N3OVBhTjNTaVNqVGxreDB2SFhjM19RNWhWN1o2MWstOW9UaFQ1SklrRjFKTlJrY2prQUp6VVUwbndjbXFQaUVRUQ?oc=5",
       "source": "SWI swissinfo.ch",
       "published": "2026-12-30T00:28:36+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
-      "title": "US-Behörde weitet Untersuchung von Teslas Türschlössern aus - SWI swissinfo.ch",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNN2E3eTBNRnIwZlhmcjFOcEdvVzlIRktpWHFLd1l5Q25XZUg4aXNCZU5zWVRGaWZpSHNPV0ZLWG9XWkkxVWFRdTVneHBicDVTVHYwcXVSeWU3ZmtORjEzM1A0ekdhSmZUUWpJNG1IX3oxeFZwcTZpS1R0V0h4c2JvSHpNNm0xbC1wUzUtb0M4Mzk0NnV5WFBnM3pNUXNjenAxR1h5Y1lBZU9XUGlMSHQtVHpB?oc=5",
-      "source": "SWI swissinfo.ch",
-      "published": "2026-12-29T23:30:25+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
-      "title": "Nach drei Ausseneinsätzen ist der Kühlkreislauf der ISS repariert - SWI swissinfo.ch",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdXhyMGRobllBMVFjeWxTSmc5cjBsdWluUkM3ckFfdXBzbVA4SWhOSDlDSmh1YWU5eE5nNGZZdnJ2OW9ycEJBOU5ZU0tPaWJZaTdhZjM3eWJ5elctRXg1bk1fT0lBZ1VNeWhvS1drUlIzSDd1eUFUSG9RR3NsXzVLMzNEYkxaUkxmQ1BqV3laVDd3YVVkTkYyQWVKejZZMWtqdjJwU1Y5UzNYTlJfU0daTExVZw?oc=5",
-      "source": "SWI swissinfo.ch",
-      "published": "2026-12-29T22:20:58+00:00",
-      "eligibleCategories": [],
-      "selectedCategories": [],
-      "status": "topic_filter",
-      "selectionReason": "no_eligible_category",
-      "categoryRankings": {}
-    },
-    {
-      "title": "Selenskyj warnt erneut vor russischem Grossangriff - SWI swissinfo.ch",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSzZKdHRkSThBVFl3UmgyU055SzRlb0p4VWd0YV9aZmZ2T2Rqd0NDdkRHR0FrOEdjUTE4YWZCenlOOWpfSzZ5MHlDTmpBbGg0bTV0Z0FLdTlJYW8xM1RXT0d1XzNCZzNiUzNIYndmSDQ1QWJacFo5aGRQMTdraDhjSmlCRV81cnZxN3RLUWpvYl9mUQ?oc=5",
-      "source": "SWI swissinfo.ch",
-      "published": "2026-12-29T20:27:39+00:00",
       "eligibleCategories": [],
       "selectedCategories": [],
       "status": "topic_filter",
@@ -7238,7 +7222,7 @@
       "categoryRankings": {
         "Security": {
           "rankBeforeAllocation": 15,
-          "priorityScore": 61.736,
+          "priorityScore": 61.136,
           "target": 10
         }
       }
@@ -7311,7 +7295,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 48,
+          "rankBeforeAllocation": 49,
           "priorityScore": 35,
           "target": 10
         }
@@ -7331,7 +7315,26 @@
       "categoryRankings": {
         "IT Schweiz": {
           "rankBeforeAllocation": 15,
-          "priorityScore": 60.844,
+          "priorityScore": 60.243,
+          "target": 10
+        }
+      }
+    },
+    {
+      "title": "\"Wir sind und bleiben Spezialisten\" - Swiss IT Reseller",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPa0NYbms0SUFJLUhJMkkxLXhBWW8yNEMzS1oxS0p6ajU3V3FNbkhaSldJYzdoQllJZVd6Y3V3V2hCUUo0d3lNcGR1MjNfWVdxMzVnRzQ4UnMyN3J4RmxMQ002VWxUWndzNTVsWGFrRmpwTC03Q3Y3cHBJUlhFN0FlWmxqX0JNZw?oc=5",
+      "source": "IT Reseller / Firmen",
+      "published": "2026-12-25T18:55:55+00:00",
+      "eligibleCategories": [
+        "IT Schweiz"
+      ],
+      "selectedCategories": [],
+      "status": "not_in_category_top_limit",
+      "selectionReason": "below_top_10_in_all_eligible_categories",
+      "categoryRankings": {
+        "IT Schweiz": {
+          "rankBeforeAllocation": 72,
+          "priorityScore": 35,
           "target": 10
         }
       }
@@ -7350,7 +7353,7 @@
       "categoryRankings": {
         "IT Schweiz": {
           "rankBeforeAllocation": 16,
-          "priorityScore": 60.091,
+          "priorityScore": 59.491,
           "target": 10
         }
       }
@@ -7368,7 +7371,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 48,
+          "rankBeforeAllocation": 49,
           "priorityScore": 35,
           "target": 10
         }
@@ -7387,7 +7390,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 71,
+          "rankBeforeAllocation": 72,
           "priorityScore": 35,
           "target": 10
         }
@@ -7407,7 +7410,7 @@
       "categoryRankings": {
         "IT Schweiz": {
           "rankBeforeAllocation": 16,
-          "priorityScore": 60.091,
+          "priorityScore": 59.491,
           "target": 10
         }
       }
@@ -7426,7 +7429,7 @@
       "categoryRankings": {
         "IT Schweiz": {
           "rankBeforeAllocation": 15,
-          "priorityScore": 60.844,
+          "priorityScore": 60.243,
           "target": 10
         }
       }
@@ -7445,7 +7448,7 @@
       "categoryRankings": {
         "IT Schweiz": {
           "rankBeforeAllocation": 15,
-          "priorityScore": 60.844,
+          "priorityScore": 60.243,
           "target": 10
         }
       }
@@ -7474,7 +7477,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 70,
+          "rankBeforeAllocation": 71,
           "priorityScore": 35,
           "target": 10
         }
@@ -7496,7 +7499,7 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 5,
+          "rankBeforeAllocation": 6,
           "priorityScore": 80,
           "target": 10
         },
@@ -7520,7 +7523,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 50,
+          "rankBeforeAllocation": 51,
           "priorityScore": 35,
           "target": 10
         }
@@ -7539,7 +7542,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 79,
+          "rankBeforeAllocation": 80,
           "priorityScore": 35,
           "target": 10
         }
@@ -7558,7 +7561,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 74,
+          "rankBeforeAllocation": 75,
           "priorityScore": 35,
           "target": 10
         }
@@ -7577,7 +7580,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 67,
+          "rankBeforeAllocation": 68,
           "priorityScore": 35,
           "target": 10
         }
@@ -7596,7 +7599,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 33,
+          "rankBeforeAllocation": 34,
           "priorityScore": 35,
           "target": 10
         }
@@ -7615,7 +7618,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 69,
+          "rankBeforeAllocation": 70,
           "priorityScore": 35,
           "target": 10
         }
@@ -7637,7 +7640,7 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 4,
+          "rankBeforeAllocation": 5,
           "priorityScore": 80,
           "target": 10
         },
@@ -7661,7 +7664,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 69,
+          "rankBeforeAllocation": 70,
           "priorityScore": 35,
           "target": 10
         }
@@ -7683,7 +7686,7 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 63,
+          "rankBeforeAllocation": 64,
           "priorityScore": 35,
           "target": 10
         },
@@ -7734,7 +7737,7 @@
           "target": 10
         },
         "Firmen": {
-          "rankBeforeAllocation": 15,
+          "rankBeforeAllocation": 14,
           "priorityScore": 45,
           "target": 10
         }
@@ -7753,7 +7756,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 44,
+          "rankBeforeAllocation": 45,
           "priorityScore": 35,
           "target": 10
         }
@@ -7772,7 +7775,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 46,
+          "rankBeforeAllocation": 47,
           "priorityScore": 35,
           "target": 10
         }
@@ -7797,7 +7800,7 @@
           "target": 10
         },
         "IT Schweiz": {
-          "rankBeforeAllocation": 53,
+          "rankBeforeAllocation": 54,
           "priorityScore": 35,
           "target": 10
         }
@@ -7816,7 +7819,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 57,
+          "rankBeforeAllocation": 58,
           "priorityScore": 35,
           "target": 10
         }
@@ -7835,7 +7838,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 64,
+          "rankBeforeAllocation": 65,
           "priorityScore": 35,
           "target": 10
         }
@@ -7854,7 +7857,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 67,
+          "rankBeforeAllocation": 68,
           "priorityScore": 35,
           "target": 10
         }
@@ -7876,7 +7879,7 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 40,
+          "rankBeforeAllocation": 41,
           "priorityScore": 35,
           "target": 10
         },
@@ -7900,7 +7903,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 50,
+          "rankBeforeAllocation": 51,
           "priorityScore": 35,
           "target": 10
         }
@@ -7919,7 +7922,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 45,
+          "rankBeforeAllocation": 46,
           "priorityScore": 35,
           "target": 10
         }
@@ -7938,7 +7941,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 60,
+          "rankBeforeAllocation": 61,
           "priorityScore": 35,
           "target": 10
         }
@@ -7958,7 +7961,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 38,
+          "rankBeforeAllocation": 39,
           "priorityScore": 35,
           "target": 10
         },
@@ -7982,7 +7985,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 81,
+          "rankBeforeAllocation": 82,
           "priorityScore": 35,
           "target": 10
         }
@@ -8002,7 +8005,7 @@
       "selectionReason": "same_or_similar_story_already_selected",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 5,
+          "rankBeforeAllocation": 6,
           "priorityScore": 80,
           "target": 10
         },
@@ -8026,7 +8029,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 79,
+          "rankBeforeAllocation": 80,
           "priorityScore": 35,
           "target": 10
         }
@@ -8045,7 +8048,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 50,
+          "rankBeforeAllocation": 51,
           "priorityScore": 35,
           "target": 10
         }
@@ -8064,7 +8067,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 70,
+          "rankBeforeAllocation": 71,
           "priorityScore": 35,
           "target": 10
         }
@@ -8084,12 +8087,12 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 29,
+          "rankBeforeAllocation": 30,
           "priorityScore": 35,
           "target": 10
         },
         "Firmen": {
-          "rankBeforeAllocation": 25,
+          "rankBeforeAllocation": 24,
           "priorityScore": 25,
           "target": 10
         }
@@ -8108,7 +8111,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 44,
+          "rankBeforeAllocation": 45,
           "priorityScore": 35,
           "target": 10
         }
@@ -8133,7 +8136,7 @@
           "target": 10
         },
         "Firmen": {
-          "rankBeforeAllocation": 20,
+          "rankBeforeAllocation": 19,
           "priorityScore": 45,
           "target": 10
         }
@@ -8152,7 +8155,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 66,
+          "rankBeforeAllocation": 67,
           "priorityScore": 35,
           "target": 10
         }
@@ -8171,7 +8174,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 74,
+          "rankBeforeAllocation": 75,
           "priorityScore": 35,
           "target": 10
         }
@@ -8190,7 +8193,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 51,
+          "rankBeforeAllocation": 52,
           "priorityScore": 35,
           "target": 10
         }
@@ -8209,7 +8212,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 27,
+          "rankBeforeAllocation": 28,
           "priorityScore": 35,
           "target": 10
         }
@@ -8228,7 +8231,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 67,
+          "rankBeforeAllocation": 68,
           "priorityScore": 35,
           "target": 10
         }
@@ -8277,7 +8280,7 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 6,
+          "rankBeforeAllocation": 7,
           "priorityScore": 80,
           "target": 10
         },
@@ -8301,7 +8304,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 54,
+          "rankBeforeAllocation": 55,
           "priorityScore": 35,
           "target": 10
         }
@@ -8320,7 +8323,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 69,
+          "rankBeforeAllocation": 70,
           "priorityScore": 35,
           "target": 10
         }
@@ -8411,7 +8414,7 @@
       "selectionReason": "same_or_similar_story_already_selected",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 63,
+          "rankBeforeAllocation": 64,
           "priorityScore": 35,
           "target": 10
         },
@@ -8435,7 +8438,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 48,
+          "rankBeforeAllocation": 49,
           "priorityScore": 35,
           "target": 10
         }
@@ -8454,7 +8457,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 37,
+          "rankBeforeAllocation": 38,
           "priorityScore": 35,
           "target": 10
         }
@@ -8481,7 +8484,7 @@
           "target": 10
         },
         "Firmen": {
-          "rankBeforeAllocation": 16,
+          "rankBeforeAllocation": 15,
           "priorityScore": 45,
           "target": 10
         }
@@ -8500,7 +8503,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 35,
+          "rankBeforeAllocation": 36,
           "priorityScore": 35,
           "target": 10
         }
@@ -8525,7 +8528,7 @@
           "target": 10
         },
         "Firmen": {
-          "rankBeforeAllocation": 15,
+          "rankBeforeAllocation": 14,
           "priorityScore": 45,
           "target": 10
         }
@@ -8544,7 +8547,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 46,
+          "rankBeforeAllocation": 47,
           "priorityScore": 35,
           "target": 10
         }
@@ -8563,7 +8566,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 43,
+          "rankBeforeAllocation": 44,
           "priorityScore": 35,
           "target": 10
         }
@@ -8588,7 +8591,7 @@
           "target": 10
         },
         "IT Schweiz": {
-          "rankBeforeAllocation": 53,
+          "rankBeforeAllocation": 54,
           "priorityScore": 35,
           "target": 10
         }
@@ -8607,7 +8610,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 52,
+          "rankBeforeAllocation": 53,
           "priorityScore": 35,
           "target": 10
         }
@@ -8626,7 +8629,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 31,
+          "rankBeforeAllocation": 32,
           "priorityScore": 35,
           "target": 10
         }
@@ -8653,7 +8656,7 @@
           "target": 10
         },
         "Firmen": {
-          "rankBeforeAllocation": 17,
+          "rankBeforeAllocation": 16,
           "priorityScore": 45,
           "target": 10
         }
@@ -8678,7 +8681,7 @@
           "target": 10
         },
         "IT Schweiz": {
-          "rankBeforeAllocation": 68,
+          "rankBeforeAllocation": 69,
           "priorityScore": 35,
           "target": 10
         }
@@ -8697,7 +8700,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 42,
+          "rankBeforeAllocation": 43,
           "priorityScore": 35,
           "target": 10
         }
@@ -8716,7 +8719,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 61,
+          "rankBeforeAllocation": 62,
           "priorityScore": 35,
           "target": 10
         }
@@ -8736,12 +8739,12 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 32,
+          "rankBeforeAllocation": 33,
           "priorityScore": 35,
           "target": 10
         },
         "Firmen": {
-          "rankBeforeAllocation": 26,
+          "rankBeforeAllocation": 25,
           "priorityScore": 25,
           "target": 10
         }
@@ -8764,12 +8767,12 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 3,
+          "rankBeforeAllocation": 4,
           "priorityScore": 80,
           "target": 10
         },
         "Firmen": {
-          "rankBeforeAllocation": 5,
+          "rankBeforeAllocation": 4,
           "priorityScore": 70,
           "target": 10
         }
@@ -8788,7 +8791,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 64,
+          "rankBeforeAllocation": 65,
           "priorityScore": 35,
           "target": 10
         }
@@ -8807,7 +8810,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 49,
+          "rankBeforeAllocation": 50,
           "priorityScore": 35,
           "target": 10
         }
@@ -8832,7 +8835,7 @@
           "target": 10
         },
         "IT Schweiz": {
-          "rankBeforeAllocation": 39,
+          "rankBeforeAllocation": 40,
           "priorityScore": 35,
           "target": 10
         }
@@ -8854,7 +8857,7 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 47,
+          "rankBeforeAllocation": 48,
           "priorityScore": 35,
           "target": 10
         },
@@ -8884,7 +8887,7 @@
           "target": 10
         },
         "Firmen": {
-          "rankBeforeAllocation": 18,
+          "rankBeforeAllocation": 17,
           "priorityScore": 45,
           "target": 10
         }
@@ -8904,7 +8907,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 36,
+          "rankBeforeAllocation": 37,
           "priorityScore": 35,
           "target": 10
         },
@@ -8931,7 +8934,7 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 56,
+          "rankBeforeAllocation": 57,
           "priorityScore": 35,
           "target": 10
         },
@@ -8958,7 +8961,7 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 59,
+          "rankBeforeAllocation": 60,
           "priorityScore": 35,
           "target": 10
         },
@@ -8982,35 +8985,8 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 65,
+          "rankBeforeAllocation": 66,
           "priorityScore": 35,
-          "target": 10
-        }
-      }
-    },
-    {
-      "title": "Sabine Bührer übernimmt DACH-Vertrieb bei Dynatrace - Swiss IT Reseller",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOR19NbXc3UTl5UW9GSzk4UlF6ZjJKQnFJUl9JaWM2VjYxM3Z4UkZkXy10b0lmM1BhTVRmOHVaR0EyUF9HRXRTSkYwSnlhVjdwNlJJc2ZUSVBBMDNvZE1DeThFa19QOEZpcmpjYW1YNTZ2M3M1LWdsRFNWNEEwdmw1ODFTWnlVOGhSNVZpamtaWjlSZUVobXBqN3drcGhyaGQ5?oc=5",
-      "source": "IT Reseller / Personen",
-      "published": "2026-12-18T08:00:00+00:00",
-      "eligibleCategories": [
-        "IT Schweiz",
-        "Firmen"
-      ],
-      "selectedCategories": [
-        "IT Schweiz"
-      ],
-      "status": "selected",
-      "selectionReason": "selected_for_category",
-      "categoryRankings": {
-        "IT Schweiz": {
-          "rankBeforeAllocation": 7,
-          "priorityScore": 80,
-          "target": 10
-        },
-        "Firmen": {
-          "rankBeforeAllocation": 14,
-          "priorityScore": 45,
           "target": 10
         }
       }
@@ -9028,7 +9004,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 33,
+          "rankBeforeAllocation": 34,
           "priorityScore": 35,
           "target": 10
         }
@@ -9048,7 +9024,7 @@
       "selectionReason": "same_or_similar_story_already_selected",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 40,
+          "rankBeforeAllocation": 41,
           "priorityScore": 35,
           "target": 10
         },
@@ -9072,7 +9048,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 72,
+          "rankBeforeAllocation": 73,
           "priorityScore": 35,
           "target": 10
         }
@@ -9094,7 +9070,7 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 28,
+          "rankBeforeAllocation": 29,
           "priorityScore": 35,
           "target": 10
         },
@@ -9192,7 +9168,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 62,
+          "rankBeforeAllocation": 63,
           "priorityScore": 35,
           "target": 10
         },
@@ -9216,7 +9192,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 58,
+          "rankBeforeAllocation": 59,
           "priorityScore": 35,
           "target": 10
         }
@@ -9236,7 +9212,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 75,
+          "rankBeforeAllocation": 76,
           "priorityScore": 35,
           "target": 10
         },
@@ -9260,7 +9236,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 55,
+          "rankBeforeAllocation": 56,
           "priorityScore": 35,
           "target": 10
         }
@@ -9280,7 +9256,7 @@
       "categoryRankings": {
         "IT Schweiz": {
           "rankBeforeAllocation": 16,
-          "priorityScore": 60.091,
+          "priorityScore": 59.491,
           "target": 10
         }
       }
@@ -9298,7 +9274,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 78,
+          "rankBeforeAllocation": 79,
           "priorityScore": 35,
           "target": 10
         }
@@ -9318,7 +9294,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 41,
+          "rankBeforeAllocation": 42,
           "priorityScore": 35,
           "target": 10
         },
@@ -9342,7 +9318,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 34,
+          "rankBeforeAllocation": 35,
           "priorityScore": 35,
           "target": 10
         }
@@ -9361,7 +9337,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 45,
+          "rankBeforeAllocation": 46,
           "priorityScore": 35,
           "target": 10
         }
@@ -9380,7 +9356,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 82,
+          "rankBeforeAllocation": 83,
           "priorityScore": 20,
           "target": 10
         }
@@ -9402,13 +9378,32 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 30,
+          "rankBeforeAllocation": 31,
           "priorityScore": 35,
           "target": 10
         },
         "Markt": {
           "rankBeforeAllocation": 7,
           "priorityScore": 25,
+          "target": 10
+        }
+      }
+    },
+    {
+      "title": "Mobilfunknetztest Schweiz: Swisscom, Salt und Sunrise überragend - Swiss IT Reseller",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWUw2aHk3WnByR0gxMk5nUkdPZjVCZG04SnJnSjBVNnM1UkszR2xma2FHOVRpeDc5WDBKdm50OFhORVNmSjRSV1ExRGwyZ2l0M0U2ZHRCc1ZLeUJBRUF6ZDlEWDFZVWVPUno3eklrSnhxR2JBSHNBMXBJTkFIUGN0dWFwUGxMbjFUX2JKNmZfYmlOcE5NRWp2RXNwTDVRckpJR19QdjlseHRwSS1TdGc?oc=5",
+      "source": "IT Reseller / Personen",
+      "published": "2026-12-01T08:00:00+00:00",
+      "eligibleCategories": [
+        "IT Schweiz"
+      ],
+      "selectedCategories": [],
+      "status": "not_in_category_top_limit",
+      "selectionReason": "below_top_10_in_all_eligible_categories",
+      "categoryRankings": {
+        "IT Schweiz": {
+          "rankBeforeAllocation": 26,
+          "priorityScore": 35,
           "target": 10
         }
       }
@@ -9575,7 +9570,7 @@
           "target": 10
         },
         "Firmen": {
-          "rankBeforeAllocation": 19,
+          "rankBeforeAllocation": 18,
           "priorityScore": 45,
           "target": 10
         },
@@ -9659,7 +9654,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 73,
+          "rankBeforeAllocation": 74,
           "priorityScore": 35,
           "target": 10
         }
@@ -9729,7 +9724,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 73,
+          "rankBeforeAllocation": 74,
           "priorityScore": 35,
           "target": 10
         }
@@ -9854,7 +9849,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 76,
+          "rankBeforeAllocation": 77,
           "priorityScore": 35,
           "target": 10
         }
@@ -9884,7 +9879,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "Firmen": {
-          "rankBeforeAllocation": 27,
+          "rankBeforeAllocation": 26,
           "priorityScore": 25,
           "target": 10
         }
@@ -9925,7 +9920,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 80,
+          "rankBeforeAllocation": 81,
           "priorityScore": 35,
           "target": 10
         }
@@ -9944,7 +9939,7 @@
       "selectionReason": "below_top_10_in_all_eligible_categories",
       "categoryRankings": {
         "IT Schweiz": {
-          "rankBeforeAllocation": 77,
+          "rankBeforeAllocation": 78,
           "priorityScore": 35,
           "target": 10
         }
@@ -9980,7 +9975,7 @@
           "target": 10
         },
         "IT Schweiz": {
-          "rankBeforeAllocation": 26,
+          "rankBeforeAllocation": 27,
           "priorityScore": 35,
           "target": 10
         }
@@ -10013,12 +10008,12 @@
       "selectionReason": "selected_for_category",
       "categoryRankings": {
         "Trends": {
-          "rankBeforeAllocation": 3,
+          "rankBeforeAllocation": 4,
           "priorityScore": 25,
           "target": 10
         },
         "Firmen": {
-          "rankBeforeAllocation": 28,
+          "rankBeforeAllocation": 27,
           "priorityScore": 25,
           "target": 10
         }
@@ -10092,7 +10087,7 @@
       "categoryRankings": {
         "Microsoft 365": {
           "rankBeforeAllocation": 4,
-          "priorityScore": 58.093,
+          "priorityScore": 57.493,
           "target": 10
         }
       }
@@ -10121,12 +10116,12 @@
     }
   ],
   "note": "Nur aus RSS/Atom erfolgreich extrahierte Artikel; nicht alle Artikel der Verlagswebseiten.",
-  "archiveCount": 1980,
+  "archiveCount": 1982,
   "archiveFile": "news_archive.json",
   "archiveDisplayMetadata": {
     "updated": true,
-    "items": 1980,
+    "items": 1982,
     "currentlyOnHomepage": 63,
-    "everOnHomepage": 1273
+    "everOnHomepage": 1275
   }
 }
