@@ -66,9 +66,9 @@ jobs:
           path: |
             .radar-cache
             ~/.local/share/argos-translate/packages
-          key: v7-cve-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: v741-cve-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            v7-cve-${{ github.ref_name }}-
+            v741-cve-${{ github.ref_name }}-
       - name: Offline-Uebersetzung vorbereiten (Englisch nach Deutsch)
         if: steps.guard.outputs.should_run == 'true'
         run: |
@@ -99,14 +99,14 @@ jobs:
           path: |
             .radar-cache
             ~/.local/share/argos-translate/packages
-          key: v7-cve-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: v741-cve-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: CVE-Daten veroeffentlichen
         if: steps.guard.outputs.should_run == 'true'
         shell: bash
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add cves.json cve_archive.json translation_cache.json historical_progress.json nvd_watermark.json radar_metrics.json
+          git add cve_archive_parts/ cves.json cve_archive.json translation_cache.json historical_progress.json nvd_watermark.json radar_metrics.json
           if ! git diff --cached --quiet; then
             git commit -m "CVE-Daten aktualisieren (${CVE_MODE})"
             for attempt in 1 2 3; do
