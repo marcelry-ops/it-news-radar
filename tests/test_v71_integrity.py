@@ -63,8 +63,10 @@ class V71Integrity(unittest.TestCase):
             target=Path(tmp)/'cve_archive.json'
             radar_archive.cve_archive([{'id':'CVE-2024-12345','score':9}],path=target)
             radar_archive.cve_archive([{'id':'CVE-2026-99999','score':7}],path=target)
-            data=json.loads(target.read_text())
+            data=radar_archive.read_cve_archive(target)
+            self.assertEqual(data['count'],2)
             self.assertEqual({x['id'] for x in data['items']},{'CVE-2024-12345','CVE-2026-99999'})
+            self.assertEqual({x['id']:x['score'] for x in data['items']},{'CVE-2024-12345':9,'CVE-2026-99999':7})
 
     def test_historical_progress_resumes_after_success(self):
         with tempfile.TemporaryDirectory() as tmp:
