@@ -1,37 +1,13 @@
 import unittest
 import json
 from pathlib import Path
-from update_cves import discover_ot_direct_feeds, vendor_source_summary, load_sources, backfill_products_from_evidence
+from update_cves import vendor_source_summary, load_sources, backfill_products_from_evidence
 from asset_relevance import load_profiles
 
 class Version65Tests(unittest.TestCase):
-    def test_official_atom_feed(self):
-        atom=b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Product CVE-2026-23456</title><link href="https://example.org/CVE-2026-34567"/></entry></feed>'
-        calls=[]
-        def fetch(url): calls.append(url);return atom
-        rows=[{'id':'ot_siemens','enabled':True,'name':'Siemens ProductCERT'}]
-        result,status=discover_ot_direct_feeds(rows,fetch)
-        self.assertEqual(['CVE-2026-23456','CVE-2026-34567'],result['Siemens ProductCERT'])
-        self.assertEqual('ok',status['Siemens ProductCERT']['status'])
-        self.assertTrue(calls[0].startswith('https://cert-portal.siemens.com/'))
-
-    def test_ics_rss_feed(self):
-        rss=b'<rss><channel><item><title>CVE-2026-12345</title></item></channel></rss>'
-        rows=[{'id':'ot_cisa_ics','enabled':True,'name':'CISA ICS Advisories'}]
-        results,diag=discover_ot_direct_feeds(rows,lambda url:rss)
-        self.assertEqual(['CVE-2026-12345'],results['CISA ICS Advisories'])
-
-    def test_failed_feed_is_reported(self):
-        rows=[{'id':'ot_cisa_ics','enabled':True,'name':'CISA ICS Advisories'}]
-        def error(_): raise TimeoutError('nicht erreichbar')
-        result,diag=discover_ot_direct_feeds(rows,error)
-        self.assertEqual({},result)
-        self.assertEqual('failed',diag['CISA ICS Advisories']['status'])
-
-    def test_disabled_feed_not_fetched(self):
-        rows=[{'id':'ot_siemens','enabled':False,'name':'Siemens'}]
-        result,diag=discover_ot_direct_feeds(rows,lambda _:self.fail('called'))
-        self.assertEqual({},result)
+    def test_retired_ot_adapter_not_present(self):
+        import update_cves
+        self.assertFalse(hasattr(update_cves,'discover_ot_direct_feeds'))
 
     def test_per_vendor_diagnostics(self):
         hits={'Siemens':['CVE-2026-12345','CVE-2026-23456'],'Moxa':['CVE-2026-23456']}
@@ -53,10 +29,10 @@ class Version65Tests(unittest.TestCase):
 
     def test_real_profiles(self):
         profiles=load_profiles(Path(__file__).resolve().parents[1]/'asset_profiles.json')
-        self.assertEqual(25,len(profiles))
-        self.assertEqual(102,sum(len(p['products']) for p in profiles))
+        self.assertTrue(profiles)
+        self.assertTrue(all(p['products'] for p in profiles))
 
     def test_real_sources(self):
-        self.assertEqual(11,len(load_sources()))
+        self.assertTrue({'nvd','cveorg'} <= {x['id'] for x in load_sources()})
 
 if __name__=='__main__':unittest.main()

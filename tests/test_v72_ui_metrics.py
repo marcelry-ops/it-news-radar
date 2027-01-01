@@ -50,7 +50,7 @@ class UiTests(unittest.TestCase):
 
     def test_dashboard_preserves_header_links(self):
         src = (ROOT / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('class="header-utility"', src)
+        self.assertIn('class="header-meta"', src)
         self.assertIn('news-archiv.html', src)
         self.assertIn('systemstatus.html', src)
         self.assertIn('Letzte Aktualisierung:', src)

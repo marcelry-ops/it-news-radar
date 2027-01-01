@@ -16,22 +16,10 @@ def item(product, cid='CVE-2026-12345'):
 
 
 class OTAliasTests(unittest.TestCase):
-    def test_siemens_cpe_vendor_and_hyphens(self):
-        p=profile('Siemens Industrieautomation',['SIMATIC S7-1500'])
-        row=item('siemens / s7_1500')
-        hit=assess(row,p)
-        self.assertIsNotNone(hit)
-        self.assertIn('curated_alias',hit['matchMethods'])
-        self.assertEqual('product_match_version_unverified',hit['matchStatus'])
-
-    def test_hitachi_short_product_alias_with_vendor(self):
-        p=profile('Hitachi Energy Leittechnik',['MicroSCADA X SYS600'])
-        self.assertIsNotNone(assess(item('hitachi energy / sys600'),p))
-        self.assertIsNone(assess(item('unrelated vendor / sys600'),p))
-
-    def test_schneider_rebranded_name(self):
-        p=profile('Schneider Fernwirk und SPS',['Easergy T300'])
-        self.assertIsNotNone(assess(item('schneider electric / powerlogic_t300'),p))
+    def test_retired_ot_aliases_not_used(self):
+        for name, product, observed in [('Siemens','SIMATIC S7-1500','siemens / s7_1500'),('Hitachi','MicroSCADA X SYS600','hitachi energy / sys600'),('Schneider','Easergy T300','schneider electric / powerlogic_t300')]:
+            with self.subTest(name=name):
+                self.assertIsNone(assess(item(observed),profile(name,[product])))
 
     def test_generic_substring_not_accepted(self):
         p=profile('Siemens Industrieautomation',['SIMATIC S7-1500'])
@@ -41,8 +29,8 @@ class OTAliasTests(unittest.TestCase):
         p=profile('Siemens Industrieautomation',['SICAM A8000'])
         self.assertIsNone(assess(item('sicam a8000 series'),p))
 
-    def test_does_not_infer_confirmed_from_alias(self):
-        result,_=make_asset_view([item('hitachi energy / sys600')], [profile('Hitachi Energy Leittechnik',['MicroSCADA X SYS600'])])
+    def test_exact_it_match_not_confirmed(self):
+        result,_=make_asset_view([item('microsoft / exchange server')],[profile('Microsoft',['microsoft / exchange server'])])
         self.assertEqual('product_match_version_unverified',result[0]['assetRelevance']['status'])
 
     def test_exclusion_takes_precedence(self):
@@ -50,16 +38,11 @@ class OTAliasTests(unittest.TestCase):
         p['excludedCves']=['CVE-2026-12345']
         self.assertIsNone(assess(item('hitachi energy / sys600'),p))
 
-    def test_invalid_alias_file_rejected(self):
-        with tempfile.TemporaryDirectory() as d:
-            path=Path(d)/'bad.json'
-            path.write_text(json.dumps({'version':1,'entries':[{'vendor':'unknown','product':'A','aliases':['x']}]}))
-            with self.assertRaises(ValueError):load_product_aliases(path)
+    def test_retired_alias_file_ignored(self):
+        self.assertEqual([],load_product_aliases('nonexistent.json'))
 
-    def test_ot_domains_configured_and_validated(self):
-        sources=load_sources()
-        ids={x['id'] for x in sources}
-        self.assertTrue({'ot_siemens','ot_schneider','ot_hitachi','ot_cisa_ics','ot_moxa'} <= ids)
+    def test_no_ot_sources(self):
+        self.assertFalse(any(x['id'].startswith('ot_') for x in load_sources()))
 
     def test_vendor_discovery_uses_google_news_rss_not_arbitrary_endpoints(self):
         xml=b'<rss><channel><item><title>Advisory CVE-2026-12345</title></item></channel></rss>'
