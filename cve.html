@@ -259,8 +259,19 @@ async function loadArchive(){
   const response=await fetch('./cve_archive.json?t='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw Error('HTTP '+response.status);
   const payload=await response.json();
-  if(!Array.isArray(payload.items))throw Error('Ungültiges Archivformat');
-  state.archive=payload.items;
+  let items=payload.items;
+  if(payload.version===2){
+   if(!Array.isArray(payload.parts))throw Error('Ungültiger Archivindex');
+   items=[];
+   for(const part of payload.parts){
+    if(!/^cve_archive_parts\/[a-f0-9]{64}\.json$/.test(part.file))throw Error('Ungültiger Archivpfad');
+    const r=await fetch('./'+part.file);if(!r.ok)throw Error('HTTP '+r.status);
+    const chunk=await r.json();if(!Array.isArray(chunk.items)||chunk.items.length!==part.count)throw Error('Unvollständige Archivdatei');
+    items.push(...chunk.items);
+   }
+  }
+  if(!Array.isArray(items)||items.length!==payload.count||new Set(items.map(x=>x.id)).size!==items.length)throw Error('Ungültiges Archivformat');
+  state.archive=items;
   $('status').hidden=true;
  }catch(error){
   state.archiveError=error.message;

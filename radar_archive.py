@@ -87,19 +87,71 @@ def news_archive(raw, chosen, *, path='news_archive.json', now=None, eligible=No
     return len(items)
 
 
+def read_cve_archive(path='cve_archive.json'):
+    path = Path(path)
+    body = read(path, 'items') if not path.exists() else json.loads(path.read_text(encoding='utf-8'))
+    if not body:
+        return body
+    if body.get('version') == 2:
+        items = []
+        for part in body['parts']:
+            name = part['file']
+            if not __import__('re').fullmatch(r'cve_archive_parts/[a-f0-9]{64}\.json', name):
+                raise ValueError('Invalid archive part')
+            raw = (path.parent / name).read_bytes()
+            if __import__('hashlib').sha256(raw).hexdigest() != Path(name).stem:
+                raise ValueError('Archive checksum mismatch')
+            chunk = json.loads(raw)['items']
+            if len(chunk) != part['count']:
+                raise ValueError('Archive part count mismatch')
+            items.extend(chunk)
+        body = dict(body, items=items)
+    if not isinstance(body.get('items'), list) or len(body['items']) != body.get('count') or len({r['id'] for r in body['items']}) != body['count']:
+        raise ValueError('Invalid CVE archive count or IDs')
+    return body
+
+
+def write_cve_archive(path, values, now):
+    import hashlib
+    path = Path(path)
+    parts = []
+    batch = []
+    size = 0
+    def flush():
+        if not batch:
+            return
+        payload = {'items': list(batch)}
+        raw = (json.dumps(payload, ensure_ascii=False, separators=(',', ':'))+'\n').encode('utf-8')
+        name = 'cve_archive_parts/' + hashlib.sha256(raw).hexdigest() + '.json'
+        atomic_write(path.parent / name, payload)
+        parts.append({'file': name, 'count': len(batch)})
+    for row in values:
+        n = len(json.dumps(row, ensure_ascii=False, separators=(',', ':')).encode('utf-8')) + 1
+        if batch and size+n > 8_000_000:
+            flush(); batch.clear(); size = 0
+        batch.append(row); size += n
+    flush()
+    atomic_write(path, {'version':2,'updatedAt':now,'count':len(values),'parts':parts})
+
+
 def cve_archive(rows, *, path='cve_archive.json', now=None):
     now = now or dt.datetime.now(dt.timezone.utc).isoformat()
-    old = read(path,'items')
+    old = read_cve_archive(path)
     indexed={r['id']:r for r in old.get('items',[]) if isinstance(r,dict) and r.get('id')}
     for row in rows:
         cid = row.get('id','')
         if not isinstance(cid,str) or not cid.startswith('CVE-'):
             continue
         prev=indexed.get(cid,{})
-        updated = {k:row.get(k) for k in ('id','score','severity','published','modified','title','description','products','references','sources','knownExploited','epss','url')}
+        updated = dict(prev)
+        for k in ('id','score','severity','published','modified','title','description','products','references','sources','knownExploited','epss','url'):
+            if row.get(k) is not None and row.get(k) != []:
+                updated[k] = row[k]
+        if isinstance(updated.get('references'), list):
+            updated['references'] = list(dict.fromkeys(updated['references']))
         updated['firstSeen']=prev.get('firstSeen',now)
         updated['lastSeen']=now
         indexed[cid]=updated
     values=sorted(indexed.values(),key=lambda r:r['id'])
-    atomic_write(path, {'version':1,'updatedAt':now,'count':len(values),'items':values})
+    write_cve_archive(path, values, now)
     return len(values)

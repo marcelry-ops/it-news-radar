@@ -24,7 +24,7 @@ from radar_quality import (load_kev, load_epss, enrich_risks, merge_kev_records,
 from nvd_incremental import read_snapshot, modified_query_start, write_snapshot, read_watermark, write_watermark
 from nvd_historical_cache import fingerprint, read_history, write_history
 from historical_resume import run as resume_history
-from radar_archive import cve_archive, atomic_write
+from radar_archive import cve_archive, atomic_write, read_cve_archive
 
 UTC = dt.timezone.utc
 MODE = os.getenv('CVE_MODE', 'fast').strip().lower()
@@ -315,6 +315,7 @@ def translate_descriptions(items):
         translator = None
     stats={'hits':0,'misses':0,'translated':0,'untranslated':0}
     def translate(text, limit):
+        nonlocal translator
         source=text[:limit]
         key=hashlib.sha256((version+'\0'+source).encode('utf-8')).hexdigest()
         cached=cache.get(key)
@@ -328,6 +329,8 @@ def translate_descriptions(items):
             rendered=translator.translate(source)
         except Exception as exc:
             print('WARN: Übersetzung fehlgeschlagen:',type(exc).__name__)
+            if type(exc).__name__ == 'UnpicklingError':
+                translator = None
             return None
         if not rendered or rendered==source:
             return None
@@ -957,7 +960,7 @@ def build():
             # Without the evictable snapshot, seed the current window from the
             # published CVE archive so unchanged CVEs remain available.
             try:
-                for row in json.loads(Path('cve_archive.json').read_text(encoding='utf-8')).get('items',[]):
+                for row in read_cve_archive().get('items',[]):
                     if isinstance(row,dict) and row.get('id') and (
                         (row.get('published') or '') >= iso(start.isoformat()) or
                         (row.get('modified') or '') >= iso(start.isoformat())):
