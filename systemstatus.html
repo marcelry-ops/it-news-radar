@@ -3,7 +3,7 @@
 .site-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px;color:#667986;margin:0 0 24px}.site-links a{color:#667986;text-decoration:underline;text-underline-offset:2px}.site-links a[aria-current="page"]{color:#183044;font-weight:700}.site-links a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #005f93;outline-offset:3px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:600px){.wrap{padding:20px 14px}.site-links{gap:12px}.control{gap:8px}.control>*{max-width:100%}}
 
 .kpi{display:flex;align-items:baseline;gap:10px}.kpi strong{font-size:25px}.small{font-size:13px;color:#657886}.section-title{font-size:19px;margin:27px 0 12px}.detail{overflow-x:auto}.detail table{border-collapse:collapse;width:100%;font-size:13px}.detail th,.detail td{padding:10px;text-align:left;border-bottom:1px solid #e0e8eb}.detail th{color:#4d6574}.detail td.num{text-align:right;font-variant-numeric:tabular-nums}.detail th.num{text-align:right}caption{caption-side:bottom;text-align:left;color:#657886;padding-top:10px}
-</style></head><body><main class="wrap"><nav class="site-links" aria-label="Seitennavigation"><a href="./index.html">IT News Dashboard</a><a href="./news-archiv.html">News-Archiv</a><a aria-current="page" href="./systemstatus.html">Systemstatus</a><a href="./cybervorfaelle.html">Cybervorfälle</a><a href="./cve.html">CVE</a></nav><h1>Systemstatus</h1><p id="updated">Diagnose wird geladen …</p><section class="grid" id="grid" aria-label="Aktuelle Systemkennzahlen"></section><h2 class="section-title">Qualitätsprüfung der News-Auswahl</h2><div id="news-quality" class="card detail">Qualitätswerte werden geladen …</div><h2 class="section-title">Cybervorfälle – Quellen und Erfassung</h2><div id="cyber-health" class="card detail">Vorfall-Diagnose wird geladen …</div><h2 class="section-title">Performance der letzten CVE-Läufe</h2><div id="history" class="card detail">Noch keine Verlaufsmessung verfügbar.</div></main><script>
+</style></head><body><main class="wrap"><nav class="site-links" aria-label="Seitennavigation"><a href="./index.html">IT News Dashboard</a><a href="./news-archiv.html">News-Archiv</a><a aria-current="page" href="./systemstatus.html">Systemstatus</a><a href="./cybervorfaelle.html">Cybervorfälle</a><a href="./cve.html">CVE</a></nav><h1>Systemstatus</h1><p id="updated">Diagnose wird geladen …</p><section class="grid" id="grid" aria-label="Aktuelle Systemkennzahlen"></section><h2 class="section-title">Aktualität und Betrieb</h2><div id="freshness" class="card detail">Aktualität wird geprüft …</div><h2 class="section-title">Qualitätsprüfung der News-Auswahl</h2><div id="news-quality" class="card detail">Qualitätswerte werden geladen …</div><h2 class="section-title">Cybervorfälle – Quellen und Erfassung</h2><div id="cyber-health" class="card detail">Vorfall-Diagnose wird geladen …</div><h2 class="section-title">Performance der letzten CVE-Läufe</h2><div id="history" class="card detail">Noch keine Verlaufsmessung verfügbar.</div></main><script>
 const $=id=>document.getElementById(id);
 function dateCH(value){if(!value||Number.isNaN(Date.parse(value)))return 'unbekannt';return new Date(value).toLocaleString('de-CH',{timeZone:'Europe/Zurich',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})}
 const card=(title,value,note,bad=false)=>{const box=document.createElement('section');box.className='card';const h=document.createElement('h2');h.textContent=title;h.style.fontSize='16px';const v=document.createElement('p');v.textContent=String(value);v.className='status '+(bad?'warn':'ok');const n=document.createElement('p');n.textContent=note;n.className='muted';box.append(h,v,n);return box};
@@ -16,7 +16,7 @@ function renderNewsQuality(diag){
  const articles=Array.isArray(diag.articles)?diag.articles:[];
  const possible=articles.filter(x=>x.status==='topic_filter'&&/(?:cve[- ]?\d{4}|sicherheitslück|schwachstelle|sicherheitsprobleme|security advisory|hackerangriff|angriff auf|werden attackiert|entwicklerkonten)/i.test(x.title||''));
  const lines=[
-  `Eindeutige Kandidaten: ${diag.uniqueCandidates??'–'} · Auf Startseite: ${selected} · Archiviert: ${diag.archiveCount??'–'}`,
+  `Eindeutige Kandidaten: ${diag.uniqueCandidates??'–'} · Kategorieplätze: ${selected} · Archiviert: ${diag.archiveCount??'–'}`,
   missing.length?`Kategorien unter Zielwert: ${missing.join(' · ')}`:'Alle Kategorien mit Zielwert 10/10 (gemäss Diagnose)',
   `Möglicherweise falsch gefilterte Security-Titel: ${possible.length} (heuristische Prüfliste, keine bestätigten Fehler)`
  ];
@@ -36,11 +36,26 @@ Promise.all([fetchData('news_diagnostics.json'),fetchData('cves.json'),fetchData
  $('updated').textContent='News-Diagnose: '+dateCH(n.updatedAt)+' · CVE: '+dateCH(c.updatedAt);
  const rows=[
  card('News-Quellen',failures.length?`${failures.length} auffällige Quellen`:'Keine Fehler gemeldet',failures.length?failures.join(' · '):'Gemäss letztem News-Diagnoselauf',!!failures.length),
- card('News-Kandidaten',n.uniqueCandidates??'–','Auf Startseite ausgewählt: '+Object.values(n.selectedPerCategory||{}).reduce((a,b)=>a+Number(b||0),0)),
+ card('News-Kandidaten',n.uniqueCandidates??'–','Kategorieplätze: '+Object.values(n.selectedPerCategory||{}).reduce((a,b)=>a+Number(b||0),0)),
  card('News-Archiv',na?.count??'Noch nicht erzeugt','Archivierte, als relevant klassifizierte Meldungen'),
  card('CVE-Archiv',ca?.count??'Noch nicht erzeugt','Bisher archivierte CVE-Datensätze'),
  card('Letzter CVE-Lauf',perf.mode||'–','Python-Dauer: '+(perf.totalSeconds??'unbekannt')+' Sekunden'),
  card('Letzter Vertiefungslauf',c.lastDeepAt?dateCH(c.lastDeepAt):'Noch nicht dokumentiert','Historische Anreicherung im Deep-Modus')
  ];$('grid').replaceChildren(...rows);renderNewsQuality(n);renderCyberHealth(ci);renderHistory(m)
 }).catch(e=>{$('updated').textContent='Diagnose nicht verfügbar: '+e.message;renderHistory(null);renderCyberHealth(null)});
+async function renderFreshness(){
+ const target=$('freshness');target.replaceChildren();
+ const specs=[['News','news.json','updatedAt',90,150],['CVE','cves.json','updatedAt',180,270],['CVE Deep','cves.json','lastDeepAt',1440,1860],['Cybervorfälle','cyber_incidents.json','updatedAt',240,390]];
+ const cache=new Map();
+ for(const [name,file,field,warn,limit] of specs){
+  if(!cache.has(file))cache.set(file,fetchData(file).catch(()=>null));
+  const data=await cache.get(file),stamp=data?.[field],age=(Date.now()-Date.parse(stamp))/60000;
+  const valid=Number.isFinite(age)&&age>=-30;
+  const status=!valid||age>limit?'Fehler':age>warn?'Warnung':'OK';
+  const p=document.createElement('p');p.textContent=`${name}: ${status} · ${valid?Math.max(0,Math.round(age))+' Min. · '+dateCH(stamp):'Zeitstempel fehlt oder ist ungültig'} · Fehlergrenze ${limit} Min.`;p.className=status==='OK'?'ok':'warn';target.append(p);
+ }
+ const note=document.createElement('p');note.className='small';note.textContent='Prüfung der veröffentlichten JSON-Zeitstempel im Browser; kein Nachweis des letzten GitHub-Workflow-Ergebnisses. Qualitätsberichte sind unter GitHub Actions als Artefakte verfügbar.';target.append(note);
+ const a=document.createElement('a');a.href='https://github.com/marcelry-ops/it-news-radar/actions';a.textContent='GitHub Actions öffnen';target.append(a);
+}
+renderFreshness();
 </script></body></html>

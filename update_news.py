@@ -290,7 +290,7 @@ def score(item, category):
  if category == 'Microsoft 365' and M365.search(title): points += 30
  # Product retirement/deprecation is an operationally important M365 change.
  if category == 'Microsoft 365' and re.search(r'\b(microsoft to[ -]?do|microsoft planner)\b', title, re.I) and re.search(r'\b(eingestellt|einstellung|abschaltung|abgek[uü]ndigt|ende|retired|retirement|discontinued)\b', text, re.I): points += 45
- if category == 'Security' and SECURITY.search(title): points += 22
+ if category == 'Security' and (SECURITY.search(title) or CYBER_INCIDENT.search(title)): points += 22
  if category == 'Cloud' and CLOUD.search(title): points += 25
  if category == 'Trends' and TRENDS.search(title): points += 25
  if category == 'Markt' and MARKT.search(title): points += 25
@@ -514,7 +514,7 @@ def select(items):
   eligible_categories = [cat for cat in TARGETS
                          if any(eligible(row, cat) for row in related_raw)]
   record = {k: v for k, v in representative.items() if k not in ('feedHint', 'feedSource')}
-  record['category'] = selected_categories[0] if selected_categories else None  # legacy compatibility
+  record['category'] = 'Personen' if 'Personen' in selected_categories else (selected_categories[0] if selected_categories else None)  # legacy compatibility
   record['categories'] = selected_categories
   record['selectedCategories'] = selected_categories
   record['eligibleCategories'] = eligible_categories
@@ -809,14 +809,54 @@ def sync_archive_display_metadata(raw_items, current_items, now=None):
          'currentlyOnHomepage': sum(bool(x.get('currentlyOnHomepage')) for x in data['items'] if isinstance(x, dict)),
          'everOnHomepage': sum(bool(x.get('everOnHomepage')) for x in data['items'] if isinstance(x, dict))}
 
+def feed_key(feed):
+ # Distinguishes repeated searches bearing the same visible publisher name.
+ return hashlib.sha256(feed[1].encode('utf-8')).hexdigest()[:20]
+
+
+def update_feed_history(feeds, failed_records, now=None, history_path='news_feed_health.json'):
+ """Track consecutive failures across committed News runs, per feed URL."""
+ now = now or NOW
+ path = Path(history_path)
+ try:
+  previous = json.loads(path.read_text(encoding='utf-8'))
+  if not isinstance(previous, dict): previous = {}
+ except (OSError, ValueError, TypeError):
+  previous = {}
+ previous_entries = previous.get('feeds', {})
+ if not isinstance(previous_entries, dict): previous_entries = {}
+ failed = {row['key']: row for row in failed_records}
+ updated = {}
+ for feed in feeds:
+  key = feed_key(feed)
+  old = previous_entries.get(key, {})
+  if not isinstance(old, dict): old = {}
+  old_count = old.get('consecutiveFailures', 0)
+  if not isinstance(old_count, int) or old_count < 0: old_count = 0
+  problem = failed.get(key)
+  count = min(old_count + 1, 9999) if problem else 0
+  updated[key] = {
+   'source': feed[0], 'consecutiveFailures': count,
+   'lastSuccessAt': old.get('lastSuccessAt') if problem else now.isoformat(),
+   'lastFailureAt': now.isoformat() if problem else old.get('lastFailureAt'),
+   'lastError': problem['error'] if problem else None,
+  }
+ payload = {'updatedAt': now.isoformat(), 'totalSources': len(updated),
+            'failedSources': sum(row['consecutiveFailures'] > 0 for row in updated.values()),
+            'feeds': updated}
+ path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+ return payload
+
+
 def main():
- results = []; failures = []
+ results = []; failures = []; failed_records = []
  with ThreadPoolExecutor(max_workers=6) as executor:
   futures = [executor.submit(extract, f) for f in FEEDS]
   for feed, future in zip(FEEDS, futures):
    try: results.extend(future.result())
    except Exception as exc:
-    failures.append(feed[0]); print('Feed failed:', feed[0], str(exc)[:150])
+    failures.append(feed[0]); failed_records.append({'key':feed_key(feed),'source':feed[0],'error':str(exc)[:300]}); print('Feed failed:', feed[0], str(exc)[:150])
+ feed_health = update_feed_history(FEEDS, failed_records)
  chosen, counts = select(results)
  # Archive previously published headlines as well as this run's discoveries.
  # A new deployment should not lose articles already published in news.json.
@@ -832,6 +872,7 @@ def main():
  print('Archivierte relevante Meldungen:', archive_count)
  print('Archiv-Metadaten:', archive_meta)
  diagnostics=build_diagnostics(results, effective_current, failures)
+ diagnostics['feedHealth'] = {k:feed_health[k] for k in ('totalSources','failedSources')}
  diagnostics['archiveCount']=archive_count
  diagnostics['archiveFile']='news_archive.json'
  diagnostics['archiveDisplayMetadata']=archive_meta

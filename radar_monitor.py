@@ -35,7 +35,7 @@ def assess(news, cves, now=None):
     invalid_cve_ids = sorted(set(cid for cid in cve_ids if not CVE_ID.fullmatch(cid)))
     news_age = age_hours(news.get('updatedAt'), now)
     cve_age = age_hours(cves.get('updatedAt'), now)
-    news_counts = Counter(r.get('category') for r in news_rows)
+    news_counts = Counter(cat for r in news_rows for cat in set(r.get('selectedCategories') if isinstance(r.get('selectedCategories'), list) else [r.get('category')]) if cat)
     targets = news.get('targets', {})
     below_target = {str(cat): {'actual': news_counts.get(cat,0), 'target': target}
                     for cat,target in targets.items() if isinstance(target,int) and news_counts.get(cat,0) < target}
