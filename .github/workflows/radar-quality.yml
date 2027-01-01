@@ -10,18 +10,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Python-Syntax und Tests
         run: |
           python -m py_compile radar_quality.py radar_monitor.py nvd_incremental.py radar_guard.py update_news.py update_cves.py
-          python -m unittest discover -s tests -v
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee regression-tests.log
       - name: Qualitaetsbericht generieren
-        run: python radar_monitor.py --output radar_quality_report.json
+        if: always()
+        run: python radar_monitor.py --strict --output radar_quality_report.json
       - name: Bericht als Artefakt bereitstellen
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: radar-quality-report
-          path: radar_quality_report.json
+          path: |
+            radar_quality_report.json
+            regression-tests.log

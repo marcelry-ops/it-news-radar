@@ -2,6 +2,11 @@ name: IT News Radar - Cybervorfaelle aktualisieren
 
 on:
   workflow_dispatch:
+    inputs:
+      trigger:
+        type: choice
+        options: [manual, external]
+        default: manual
   schedule:
     - cron: '47 */2 * * *'
 
@@ -17,15 +22,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: true
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
+      - name: Aktuellen Branch laden
+        run: git pull --ff-only origin "${GITHUB_REF_NAME}"
+      - name: Frische pruefen
+        id: guard
+        env:
+          TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || inputs.trigger }}
+        run: python freshness_guard.py cyber_incidents.json updatedAt 110 "$TRIGGER"
       - name: Cybervorfaelle erfassen und konsolidieren
+        if: steps.guard.outputs.should_run == 'true'
         run: python update_cyber_incidents.py
       - name: JSON-Struktur pruefen
+        if: steps.guard.outputs.should_run == 'true'
         run: |
           python - <<'PY'
           import json
@@ -36,6 +50,7 @@ jobs:
               print(name, 'OK')
           PY
       - name: Ergebnisse speichern
+        if: steps.guard.outputs.should_run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
